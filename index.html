@@ -320,7 +320,9 @@ dialog::backdrop{background:rgba(3,7,1,.66);-webkit-backdrop-filter:blur(8px);ba
   .quote{grid-template-columns:1fr}
   .summary{position:static}
   .steps{grid-template-columns:1fr}
-  .nav nav a:not(.keep){display:none}
+  .nav{flex-wrap:wrap;border-radius:28px}
+  .nav nav{order:3;width:100%;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+  .nav nav a{white-space:nowrap}
 }
 @media(max-width:560px){
   .wrap{padding:0 16px}
@@ -573,6 +575,19 @@ header .nav{animation:assemble .7s cubic-bezier(.22,.9,.3,1) both}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+@media(max-width:900px){
+ .nav{display:block;padding:14px;border-radius:26px}
+ .nav .logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+ .nav nav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .nav nav::-webkit-scrollbar{display:none}
+ .nav nav a,.nav nav button{flex:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(143,215,40,.35);transition:transform .15s,background .2s,box-shadow .2s}
+ .nav nav a:active,.nav nav button:active{transform:scale(.94);background:rgba(143,215,40,.35);box-shadow:0 0 18px rgba(143,215,40,.55)}
+ .nav nav a.btn-green{background:linear-gradient(135deg,#C7F45B,#8FD728);color:#12240A;box-shadow:0 4px 18px rgba(143,215,40,.45)}
+}
+.btn{transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:active{transform:scale(.96);filter:brightness(1.15)}
+.btn:hover{box-shadow:0 6px 24px rgba(143,215,40,.45)}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
