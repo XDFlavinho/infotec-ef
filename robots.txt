@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://xdflavinho.github.io/infotec-ef/sitemap.xml
