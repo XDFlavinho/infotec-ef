@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="InfoTec EF — Informática em Franca e Patrocínio Paulista">
 <meta name="twitter:description" content="Monte seu orçamento com preço na tela e envie pelo Telegram, Instagram, Facebook ou TikTok.">
-<script>try{if(localStorage.getItem("infotecef-tema")==="claro")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+<script>try{localStorage.removeItem("infotecef-tema");}catch(e){}document.documentElement.setAttribute("data-theme","light");</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"InfoTec EF","description":"Serviços de informática em Franca e Patrocínio Paulista: formatação, PC lento, montagem de PC gamer, upgrade SSD, backup, impressora e Wi-Fi.","priceRange":"R$ 49–R$ 239","currenciesAccepted":"BRL","paymentAccepted":"Pix, cartão, dinheiro","areaServed":[{"@type":"City","name":"Franca","addressRegion":"SP","addressCountry":"BR"},{"@type":"City","name":"Patrocínio Paulista","addressRegion":"SP","addressCountry":"BR"}],"sameAs":["https://www.instagram.com/_xd_flavio_","https://www.facebook.com/profile.php?id=61594462633504","https://www.tiktok.com/@xdflavio"]}
 </script>
@@ -342,9 +342,6 @@ dialog::backdrop{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(8
 .skip{position:fixed;left:16px;top:-70px;z-index:100;background:var(--light);color:#FFFFFF;font-weight:800;
   padding:12px 20px;border-radius:999px;text-decoration:none;transition:top .2s}
 .skip:focus{top:16px}
-.theme-btn{border:1px solid var(--edge-soft);background:rgba(255,255,255,.08);color:var(--ink);
-  min-width:44px;min-height:44px;border-radius:999px;font-weight:700;font-size:.85rem;padding:9px 14px;transition:background .2s}
-.theme-btn:hover{background:rgba(255,255,255,.16)}
 html[data-theme="light"]{
   --bg:#FFFFFF;--ink:#000000;--muted:rgba(255,255,255,.74);--faint:rgba(255,255,255,.58);
   --pale:#000000;--light:#000000;--accent:#000000;
@@ -376,7 +373,6 @@ html[data-theme="light"] .pill span{background:rgba(255,255,255,.55)}
 html[data-theme="light"] .status-card .from,html[data-theme="light"] .paste-note{background:rgba(255,255,255,.55)}
 html[data-theme="light"] .send{background:rgba(255,255,255,.55)}
 html[data-theme="light"] .foot nav button,html[data-theme="light"] .foot nav a{background:rgba(255,255,255,.55)}
-html[data-theme="light"] .theme-btn{background:rgba(255,255,255,.6)}
 html[data-theme="light"] .err-msg{color:#0047FF}
 html[data-theme="light"] .card.selected{box-shadow:0 20px 44px rgba(0,71,255,.18),0 0 0 1px var(--accent),0 0 26px rgba(95,174,18,.28)}
 section:not(#orcamento){content-visibility:auto;contain-intrinsic-size:auto 600px}
@@ -597,7 +593,7 @@ header .nav{animation:assemble .7s cubic-bezier(.22,.9,.3,1) both}
 
 <style id="brutalista-azul">
 /* Moderno: fundo branco, preto e azul elétrico. */
-:root,html[data-theme="light"],html[data-theme="dark"]{
+:root,html[data-theme="light"]{
  --bg:#fff!important;--deep:#fff!important;--mid:#0047FF!important;--accent:#0047FF!important;
  --light:#0047FF!important;--pale:#fff!important;--white:#fff!important;--black:#000!important;
  --ink:#0a0a0a!important;--muted:#3d4451!important;--faint:#6b7280!important;
@@ -622,7 +618,7 @@ a{color:#0047FF}
 .card.selected{border-color:#0047FF!important;box-shadow:0 12px 34px rgba(0,71,255,.22)!important}
 .btn,.btn-green,.filter.on,.card.selected .add{
  background:#0047FF!important;color:#fff!important;border:1px solid #0047FF!important;border-radius:999px!important;box-shadow:0 8px 22px rgba(0,71,255,.30)!important;font-weight:800}
-.btn-ghost,.filter,.chip,.tag,.theme-btn,.nav nav a,.nav nav button{
+.btn-ghost,.filter,.chip,.tag,.nav nav a,.nav nav button{
  background:#fff!important;color:#0a0a0a!important;border:1px solid #d7e1f5!important;border-radius:999px!important;box-shadow:none!important}
 .chips,.hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
 .chip{white-space:normal!important}
@@ -671,10 +667,10 @@ img{max-width:100%}
 .paste-note strong{color:#0047FF!important}
 .nav,.glass,.card,.status-card,.panel,.summary,.combo,.step,.art-tile,.trust,.ba-card,.hero-art,.testi,.review-card,.google-reviews,.reviews-summary,.review-form,.reviews-list-wrap,details,.cookies,.modal,.dock{border:2px solid var(--neon-azul)!important;box-shadow:0 0 0 1px var(--neon),0 0 16px rgba(0,194,255,.42),6px 6px 0 rgba(0,0,0,.92)!important}
 .card.selected{border:3px solid var(--neon)!important;box-shadow:0 0 0 2px #000,0 0 24px rgba(0,194,255,.75),7px 7px 0 #000!important}
-.btn,.btn-ghost,.add,.filter,.chip,.tag,.theme-btn,.nav nav a,.nav nav button,.pill span,.save-badge,.ba-tag,.testi .ex,.city-pill,.float-quote,input[type=text],input[type=search],input[type=email],input[type=tel],select,textarea,.searchbox input{border:2px solid var(--neon-azul)!important;box-shadow:0 0 0 1px rgba(0,194,255,.90),0 0 12px rgba(0,194,255,.48)!important}
+.btn,.btn-ghost,.add,.filter,.chip,.tag,.nav nav a,.nav nav button,.pill span,.save-badge,.ba-tag,.testi .ex,.city-pill,.float-quote,input[type=text],input[type=search],input[type=email],input[type=tel],select,textarea,.searchbox input{border:2px solid var(--neon-azul)!important;box-shadow:0 0 0 1px rgba(0,194,255,.90),0 0 12px rgba(0,194,255,.48)!important}
 .btn,.btn-green,.filter.on,.card.selected .add,.city-pill,.float-quote{color:#fff!important}
 .btn span,.btn-green span,.filter.on span,.city-pill span,.float-quote span{color:#fff!important}
-.btn-ghost,.filter,.chip,.tag,.theme-btn,.nav nav a{color:#000!important;background:#fff!important}
+.btn-ghost,.filter,.chip,.tag,.nav nav a{color:#000!important;background:#fff!important}
 .btn-ghost span,.filter span,.chip span,.tag span{color:#000!important}
 input[type=text],input[type=search],input[type=email],input[type=tel],select,textarea,.searchbox input{background:#fff!important;color:#000!important;font-weight:650}
 input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid var(--neon)!important;outline-offset:1px;border-color:#000!important;box-shadow:0 0 0 2px #000,0 0 20px rgba(0,194,255,.85)!important}
@@ -744,6 +740,25 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
 .send[data-send="instagram"] svg,.send[data-send="instagram"] svg rect,.send[data-send="instagram"] svg circle{fill:none!important;stroke:#ffffff!important}
 .send[data-send="instagram"] svg circle:last-child{fill:#ffffff!important;stroke:none!important}
 </style>
+
+<style id="restaurado-neon">
+.anuncio-topo{display:none;background:#0047FF;color:#fff;border:3px solid #00C2FF;border-radius:16px;padding:14px 18px;margin:14px 0;font-weight:950;text-align:center;box-shadow:0 0 18px rgba(0,194,255,.55),5px 5px 0 #000}
+.anuncio-topo.show{display:block}.anuncio-topo a{color:#fff}
+.noticia-card{display:none;background:#fff;color:#000;border:3px solid #0047FF;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 0 0 1px #00C2FF,0 0 18px rgba(0,194,255,.45),6px 6px 0 #000}
+.noticia-card.show{display:block}.noticia-card b{color:#0047FF}
+.restore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px}
+.restore-card{background:#fff;color:#000;border:3px solid #0047FF;border-radius:20px;padding:20px;box-shadow:0 0 0 1px #00C2FF,0 0 16px rgba(0,194,255,.42),6px 6px 0 #000}
+.restore-card h3{color:#000;font-weight:950}.restore-card p,.restore-card li{color:#111;font-weight:650;line-height:1.55}
+.restore-card ul{padding-left:18px}.restore-card .price-big{font-size:1.6rem;font-weight:950;color:#0047FF}
+.montador-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.montador-grid label{display:grid;gap:7px;font-weight:950;color:#000}
+.montador-grid select,.admin-card select,.admin-card textarea{width:100%;min-width:0;background:#fff;color:#000;border:2px solid #0047FF;border-radius:14px;padding:13px;font:800 16px inherit;box-shadow:0 0 10px rgba(0,194,255,.35)}
+.admin-card textarea{min-height:90px}.admin-check{display:flex!important;align-items:center;gap:10px}.admin-check input{width:auto!important}
+.price-row,.promo-row,.extra-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:2px solid #0047FF;color:#000;font-weight:800}
+.price-row input{max-width:130px}.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.promo-badge{display:inline-block;background:#0047FF;color:#fff;border:2px solid #00C2FF;border-radius:999px;padding:4px 10px;font-weight:950;margin:6px 0}
+.price s{color:#111;font-size:.85em}
+</style>
 </head>
 <body>
 <a class="skip" href="#servicos">Pular para os serviços</a>
@@ -760,16 +775,18 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
     <nav aria-label="Navegação principal">
       <a href="#servicos">Serviços</a>
       <a href="#como-funciona">Como funciona</a>
+      <a href="#montar">Montar PC</a>
       <a href="#combos">Combos</a>
+      <a href="https://achadinhos-xdflavio.netlify.app" target="_blank" rel="noopener">Achadinhos</a>
       <a href="#garantia">Garantia</a>
       <a href="#depoimentos">Avaliações</a>
       <a href="#duvidas">Dúvidas</a>
-      <button type="button" class="theme-btn" id="themeBtn" aria-label="Alternar entre tema claro e escuro" aria-pressed="false">Claro</button>
       <a class="keep btn btn-green" href="#orcamento">Orçamento</a>
     </nav>
   </div>
 </header>
 
+<div class="anuncio-topo" id="anuncioTopo" role="status"></div><article class="noticia-card" id="noticiaCard"><b>Novidade</b><h2 id="noticiaTitulo"></h2><p id="noticiaTexto"></p><time id="noticiaData"></time></article>
 <main id="topo">
   <div class="hero">
     <div>
@@ -798,7 +815,7 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
       </dl>
       <div class="from">
         <span>Não sabe o que o PC tem?<br>Diagnóstico abatido se fechar o serviço.</span>
-        <div><strong>R$ 49</strong><small>diagnóstico</small></div>
+        <div><strong>R$ 60</strong><small>diagnóstico</small></div>
       </div>
     </aside></div>
   </div>
@@ -814,7 +831,7 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
   <section id="servicos">
     <div class="sec-head">
       <h2>Serviços e preços, sem letra miúda</h2>
-      <p>Toque em <strong style="color:var(--light)">Adicionar</strong> nos serviços que você quer e o orçamento monta sozinho aqui embaixo. Onde está escrito “somente mão de obra”, a peça é à parte.</p>
+      <p>Toque em <strong style="color:var(--light)">Adicionar</strong> nos serviços que você quer e o orçamento monta sozinho aqui embaixo. Onde está escrito “somente mão de obra”, a peça é à parte — aqui ninguém enfia a mão no seu bolso sem avisar o tamanho da conta antes.</p>
     </div>
     <div class="toolbar">
       <div class="searchbox" id="searchBox">
@@ -850,44 +867,26 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
     <p class="note glass"><strong>Valor final confirmado no diagnóstico.</strong> Os preços daqui são a base do orçamento; se o equipamento tiver algo a mais (peça com defeito, notebook difícil de abrir), você fica sabendo antes de qualquer serviço começar. Nada é feito sem a sua aprovação.</p>
   </section>
 
-  <section id="combos">
+  
+<section id="recomendacoes"><div class="sec-head"><h2>PCs que eu recomendo você montar</h2><p>Quatro PCs pré-montados compatíveis: Escritório, Gamer, Intermediário e Monstro. Clicou, a config completa encaixa no montador — peça que não combina não entra, igual parente em foto de família. Peça é à parte; confira promoções no Achadinhos. Mão de obra a partir de R$ 200, garantia de 90 dias.</p></div><div class="restore-grid"><article class="restore-card reveal"><h3>Escritório — estudos e trabalho</h3><ul><li><b>Processador:</b> AMD Ryzen 5 5600G (vídeo integrado)</li><li><b>Placa-mãe:</b> A520M (AM4)</li><li><b>Memória:</b> 16GB DDR4 3200MHz (2x8GB)</li><li><b>Armazenamento:</b> SSD NVMe 500GB</li><li><b>Placa de vídeo:</b> Vídeo integrado</li><li><b>Fonte:</b> 450W 80 Plus Bronze</li><li><b>Gabinete:</b> Mid tower ventilado</li><li><b>Cooler:</b> Cooler box</li></ul><p>Peças à parte — mão de obra de montagem a partir de <span class="price-big">R$ 200</span></p><button type="button" class="btn btn-green" data-config="basico">Quero montar esse</button></article><article class="restore-card reveal"><h3>Gamer — 1080p</h3><ul><li><b>Processador:</b> AMD Ryzen 5 5600</li><li><b>Placa-mãe:</b> B550M (AM4)</li><li><b>Memória:</b> 16GB DDR4 3200MHz (2x8GB)</li><li><b>Armazenamento:</b> SSD NVMe 1TB</li><li><b>Placa de vídeo:</b> Radeon RX 6600 8GB</li><li><b>Fonte:</b> 550W 80 Plus Bronze</li><li><b>Gabinete:</b> Mid tower airflow</li><li><b>Cooler:</b> Cooler box ou torre simples</li></ul><p>Peças à parte — mão de obra de montagem a partir de <span class="price-big">R$ 200</span></p><button type="button" class="btn btn-green" data-config="gamer-entrada">Quero montar esse</button></article><article class="restore-card reveal"><h3>Intermediário — 1080p alto / 1440p</h3><ul><li><b>Processador:</b> AMD Ryzen 7 5700X</li><li><b>Placa-mãe:</b> B550M (AM4)</li><li><b>Memória:</b> 32GB DDR4 3200MHz (2x16GB)</li><li><b>Armazenamento:</b> SSD NVMe 1TB</li><li><b>Placa de vídeo:</b> GeForce RTX 4060 8GB</li><li><b>Fonte:</b> 650W 80 Plus Bronze ou Gold</li><li><b>Gabinete:</b> Mid tower airflow</li><li><b>Cooler:</b> Cooler torre 120mm</li></ul><p>Peças à parte — mão de obra de montagem a partir de <span class="price-big">R$ 200</span></p><button type="button" class="btn btn-green" data-config="gamer-intermediario">Quero montar esse</button></article><article class="restore-card reveal"><h3>MONSTRO — o PC mais forte daqui 🔥</h3><ul><li><b>Processador:</b> AMD Ryzen 7 9800X3D</li><li><b>Placa-mãe:</b> X870E (AM5, DDR5)</li><li><b>Memória:</b> 64GB DDR5 6000MHz (2x32GB)</li><li><b>Armazenamento:</b> SSD NVMe 2TB Gen5</li><li><b>Placa de vídeo:</b> GeForce RTX 5090 32GB</li><li><b>Fonte:</b> 1200W 80 Plus Platinum ATX 3.1</li><li><b>Gabinete:</b> Full tower</li><li><b>Cooler:</b> Water cooler 360mm</li></ul><p>Peças à parte — mão de obra de montagem a partir de <span class="price-big">R$ 200</span></p><button type="button" class="btn btn-green" data-config="monstro">Quero montar esse MONSTRO</button></article></div></section>
+<section id="montar"><div class="sec-head"><h2>Monte seu PC peça por peça</h2><p>Você escolhe as peças aqui (ou marca “me ajuda a escolher”) e escolhe como comprar: <strong>Opção 1 — eu compro pra você:</strong> eu passo o valor total das peças + a montagem, você paga/garante esse valor antes, aí eu compro as peças e monto o PC completo. Não compro peça com dinheiro meu — meu bolso já tem os próprios boletos pra sustentar. <strong>Opção 2 — você compra direto:</strong> eu mando os links das peças com o melhor valor que eu encontrar, você compra direto na loja e eu só monto, cobrando só a mão de obra.</p></div><div id="precoLegenda" style="display:flex;gap:16px;flex-wrap:wrap;font-weight:900;margin:10px 0">
+<span><span class="dot-live"></span> ao vivo = preço conferido agora na loja</span>
+<span><span class="dot-est">✕</span> valor estimado = preço médio de referência (18/12/2026), conferir na loja antes de comprar</span></div>
+<style>.dot-live{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e00;vertical-align:-2px;animation:pulseLive 1s infinite}
+@keyframes pulseLive{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(238,0,0,.6)}50%{opacity:.35;box-shadow:0 0 0 6px rgba(238,0,0,0)}}
+.dot-est{display:inline-flex;width:14px;height:14px;border-radius:50%;background:#333;color:#fff;font-size:10px;font-weight:950;align-items:center;justify-content:center;vertical-align:-2px}</style><div class="montador-grid"><div class="restore-card"><label>Processador<select data-piece="0"><option value="">Me ajuda a escolher</option><optgroup label="AMD AM4 (DDR4)"><option>AMD Ryzen 5 5500 (AM4)</option><option>AMD Ryzen 5 5600 (AM4)</option><option>AMD Ryzen 5 5600G (AM4, vídeo integrado)</option><option>AMD Ryzen 5 5600GT (AM4, vídeo integrado)</option><option>AMD Ryzen 5 5600X (AM4)</option><option>AMD Ryzen 7 5700 (AM4)</option><option>AMD Ryzen 7 5700G (AM4, vídeo integrado)</option><option>AMD Ryzen 7 5700X (AM4)</option><option>AMD Ryzen 7 5700X3D (AM4)</option><option>AMD Ryzen 7 5800X (AM4)</option><option>AMD Ryzen 9 5900X (AM4)</option><option>AMD Ryzen 9 5950X (AM4)</option></optgroup><optgroup label="AMD AM5 (DDR5)"><option>AMD Ryzen 5 7500F (AM5)</option><option>AMD Ryzen 5 7600 (AM5)</option><option>AMD Ryzen 5 7600X (AM5)</option><option>AMD Ryzen 5 8400F (AM5)</option><option>AMD Ryzen 5 8500G (AM5, vídeo integrado)</option><option>AMD Ryzen 5 8600G (AM5, vídeo integrado)</option><option>AMD Ryzen 7 7700 (AM5)</option><option>AMD Ryzen 7 7700X (AM5)</option><option>AMD Ryzen 7 7800X3D (AM5)</option><option>AMD Ryzen 7 8700G (AM5, vídeo integrado)</option><option>AMD Ryzen 7 8700F (AM5)</option><option>AMD Ryzen 9 7900 (AM5)</option><option>AMD Ryzen 9 7900X (AM5)</option><option>AMD Ryzen 9 7950X (AM5)</option><option>AMD Ryzen 9 7950X3D (AM5)</option><option>AMD Ryzen 5 9600X (AM5)</option><option>AMD Ryzen 7 9700X (AM5)</option><option>AMD Ryzen 7 9800X3D (AM5)</option><option>AMD Ryzen 9 9900X (AM5)</option><option>AMD Ryzen 9 9900X3D (AM5)</option><option>AMD Ryzen 9 9950X (AM5)</option><option>AMD Ryzen 9 9950X3D (AM5)</option></optgroup><optgroup label="Intel LGA1700 (DDR4 ou DDR5 conforme placa)"><option>Intel Core i3-12100F (LGA1700)</option><option>Intel Core i3-12100 (LGA1700)</option><option>Intel Core i5-12400F (LGA1700)</option><option>Intel Core i5-12400 (LGA1700)</option><option>Intel Core i5-12600KF (LGA1700)</option><option>Intel Core i7-12700 (LGA1700)</option><option>Intel Core i7-12700K (LGA1700)</option><option>Intel Core i5-13400F (LGA1700)</option><option>Intel Core i5-13400 (LGA1700)</option><option>Intel Core i5-13600KF (LGA1700)</option><option>Intel Core i7-13700K (LGA1700)</option><option>Intel Core i9-13900K (LGA1700)</option><option>Intel Core i3-14100F (LGA1700)</option><option>Intel Core i5-14400F (LGA1700)</option><option>Intel Core i5-14600KF (LGA1700)</option><option>Intel Core i7-14700K (LGA1700)</option><option>Intel Core i9-14900K (LGA1700)</option></optgroup><optgroup label="Intel LGA1851 (DDR5)"><option>Intel Core Ultra 5 225F (LGA1851)</option><option>Intel Core Ultra 5 245KF (LGA1851)</option><option>Intel Core Ultra 5 245K (LGA1851)</option><option>Intel Core Ultra 7 265KF (LGA1851)</option><option>Intel Core Ultra 7 265K (LGA1851)</option><option>Intel Core Ultra 9 285K (LGA1851)</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Placa-mãe<select data-piece="1"><option value="">Me ajuda a escolher</option><optgroup label="AMD AM4"><option>Placa-mãe A520M (AM4, DDR4)</option><option>Placa-mãe B450M (AM4, DDR4)</option><option>Placa-mãe B550M (AM4, DDR4)</option><option>Placa-mãe B550 (AM4, DDR4)</option><option>Placa-mãe X570 (AM4, DDR4)</option></optgroup><optgroup label="AMD AM5"><option>Placa-mãe A620M (AM5, DDR5)</option><option>Placa-mãe B650M (AM5, DDR5)</option><option>Placa-mãe A620I (AM5, DDR5)</option><option>Placa-mãe B650I (AM5, DDR5)</option><option>Placa-mãe B650 (AM5, DDR5)</option><option>Placa-mãe B850M (AM5, DDR5)</option><option>Placa-mãe B850 (AM5, DDR5)</option><option>Placa-mãe X670 (AM5, DDR5)</option><option>Placa-mãe X670E (AM5, DDR5)</option><option>Placa-mãe X870 (AM5, DDR5)</option><option>Placa-mãe X870E (AM5, DDR5)</option></optgroup><optgroup label="Intel LGA1700"><option>Placa-mãe H610M (LGA1700, DDR4)</option><option>Placa-mãe B660M (LGA1700, DDR4)</option><option>Placa-mãe B760M (LGA1700, DDR4)</option><option>Placa-mãe B760M (LGA1700, DDR5)</option><option>Placa-mãe B760I (LGA1700, DDR5)</option><option>Placa-mãe B760 (LGA1700, DDR5)</option><option>Placa-mãe Z690 (LGA1700, DDR4)</option><option>Placa-mãe Z690 (LGA1700, DDR5)</option><option>Placa-mãe Z790 (LGA1700, DDR4)</option><option>Placa-mãe Z790 (LGA1700, DDR5)</option></optgroup><optgroup label="Intel LGA1851"><option>Placa-mãe B860M (LGA1851, DDR5)</option><option>Placa-mãe B860 (LGA1851, DDR5)</option><option>Placa-mãe Z890 (LGA1851, DDR5)</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Memória<select data-piece="2"><option value="">Me ajuda a escolher</option><optgroup label="DDR4"><option>8GB DDR4 3200MHz (1x8GB)</option><option>16GB DDR4 3200MHz (2x8GB)</option><option>16GB DDR4 3600MHz (2x8GB)</option><option>32GB DDR4 3200MHz (2x16GB)</option><option>32GB DDR4 3600MHz (2x16GB)</option><option>64GB DDR4 3200MHz (2x32GB)</option></optgroup><optgroup label="DDR5"><option>16GB DDR5 5200MHz (2x8GB)</option><option>16GB DDR5 5600MHz (2x8GB)</option><option>32GB DDR5 5200MHz (2x16GB)</option><option>32GB DDR5 5600MHz (2x16GB)</option><option>32GB DDR5 6000MHz EXPO/XMP (2x16GB)</option><option>32GB DDR5 6400MHz (2x16GB)</option><option>64GB DDR5 5600MHz (2x32GB)</option><option>64GB DDR5 6000MHz (2x32GB)</option><option>96GB DDR5 5600MHz (2x48GB)</option><option>128GB DDR5 5600MHz (2x64GB)</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Armazenamento<select data-piece="3"><option value="">Me ajuda a escolher</option><optgroup label="SSD NVMe"><option>SSD NVMe 500GB Gen3</option><option>SSD NVMe 1TB Gen3</option><option>SSD NVMe 500GB Gen4</option><option>SSD NVMe 1TB Gen4</option><option>SSD NVMe 2TB Gen4</option><option>SSD NVMe 4TB Gen4</option><option>SSD NVMe 1TB Gen5</option><option>SSD NVMe 2TB Gen5</option><option>SSD NVMe 4TB Gen5</option></optgroup><optgroup label="SSD SATA e HD"><option>SSD SATA 480GB</option><option>SSD SATA 960GB/1TB</option><option>SSD SATA 2TB</option><option>HD 1TB 7200rpm</option><option>HD 2TB 7200rpm</option><option>HD 4TB</option><option>HD 8TB</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Placa de vídeo<select data-piece="4"><option value="">Me ajuda a escolher</option><optgroup label="Sem placa dedicada"><option>Vídeo integrado do processador</option></optgroup><optgroup label="NVIDIA GeForce"><option>GeForce RTX 3050 6GB</option><option>GeForce RTX 3050 8GB</option><option>GeForce RTX 3060 12GB</option><option>GeForce RTX 4060 8GB</option><option>GeForce RTX 4060 Ti 8GB</option><option>GeForce RTX 4060 Ti 16GB</option><option>GeForce RTX 4070 12GB</option><option>GeForce RTX 4070 Super 12GB</option><option>GeForce RTX 4070 Ti Super 16GB</option><option>GeForce RTX 4080 Super 16GB</option><option>GeForce RTX 4090 24GB</option><option>GeForce RTX 5060 8GB</option><option>GeForce RTX 5060 Ti 8GB</option><option>GeForce RTX 5060 Ti 16GB</option><option>GeForce RTX 5070 12GB</option><option>GeForce RTX 5070 Ti 16GB</option><option>GeForce RTX 5080 16GB</option><option>GeForce RTX 5090 32GB</option></optgroup><optgroup label="AMD Radeon"><option>Radeon RX 6600 8GB</option><option>Radeon RX 6650 XT 8GB</option><option>Radeon RX 6700 XT 12GB</option><option>Radeon RX 7600 8GB</option><option>Radeon RX 7600 XT 16GB</option><option>Radeon RX 7700 XT 12GB</option><option>Radeon RX 7800 XT 16GB</option><option>Radeon RX 7900 GRE 16GB</option><option>Radeon RX 7900 XT 20GB</option><option>Radeon RX 7900 XTX 24GB</option><option>Radeon RX 9060 XT 8GB</option><option>Radeon RX 9060 XT 16GB</option><option>Radeon RX 9070 16GB</option><option>Radeon RX 9070 XT 16GB</option></optgroup><optgroup label="Intel Arc"><option>Intel Arc B570 10GB</option><option>Intel Arc B580 12GB</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Fonte<select data-piece="5"><option value="">Me ajuda a escolher</option><optgroup label="Fontes ATX"><option>Fonte 450W 80 Plus Bronze</option><option>Fonte 500W 80 Plus Bronze</option><option>Fonte 550W 80 Plus Bronze</option><option>Fonte 600W 80 Plus Bronze</option><option>Fonte 650W 80 Plus Bronze</option><option>Fonte 650W 80 Plus Gold modular</option><option>Fonte 750W 80 Plus Bronze</option><option>Fonte 750W 80 Plus Gold modular</option><option>Fonte 850W 80 Plus Gold modular ATX 3.1</option><option>Fonte 1000W 80 Plus Gold modular ATX 3.1</option><option>Fonte 1200W 80 Plus Platinum modular ATX 3.1</option></optgroup><optgroup label="Formato compacto"><option>Fonte SFX 650W 80 Plus Gold</option><option>Fonte SFX 750W 80 Plus Gold</option><option>Fonte SFX 850W 80 Plus Gold</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Gabinete<select data-piece="6"><option value="">Me ajuda a escolher</option><optgroup label="Gabinetes"><option>Gabinete mid tower airflow (frente mesh)</option><option>Gabinete mid tower vidro temperado</option><option>Gabinete aquário vidro panorâmico</option><option>Gabinete mini tower mATX</option><option>Gabinete mini-ITX compacto</option><option>Gabinete full tower</option><option>Gabinete Montech X3 Mesh</option><option>Gabinete Husky mid tower</option><option>Gabinete Gamemax mid tower</option><option>Gabinete Pichau mid tower</option><option>Gabinete Corsair 4000D Airflow</option><option>Gabinete NZXT H5 Flow</option><option>Gabinete NZXT H7 Flow</option><option>Gabinete Lian Li Lancool 216</option><option>Gabinete DeepCool CH370</option><option>Gabinete DeepCool CH560</option><option>Gabinete Cooler Master TD500 Mesh</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Cooler<select data-piece="7"><option value="">Me ajuda a escolher</option><optgroup label="Ar (air cooler)"><option>Cooler box do processador</option><option>Cooler torre 90mm</option><option>Cooler torre 120mm</option><option>Cooler torre 120mm dual tower</option><option>DeepCool AG400</option><option>DeepCool AK400</option><option>DeepCool AK620</option><option>Thermalright Peerless Assassin 120</option></optgroup><optgroup label="Water cooler"><option>Water cooler 120mm</option><option>Water cooler 240mm</option><option>Water cooler 280mm</option><option>Water cooler 360mm</option><option>Water cooler 420mm</option></optgroup><optgroup label="Ventoinhas"><option>Kit 3 ventoinhas 120mm</option><option>Kit 5 ventoinhas 120mm ARGB</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div></div><div class="restore-card" style="margin-top:16px"><h3>Sua montagem</h3><div id="montadorAviso" role="status" style="font-weight:900;margin-bottom:10px"></div><div id="montadorResumo">Nenhuma peça escolhida ainda.</div><fieldset style="border:2px solid #0047FF;border-radius:14px;padding:12px;margin:12px 0"><legend style="font-weight:950;padding:0 6px">Como você quer comprar as peças?</legend><label style="display:block;font-weight:900;margin:8px 0"><input type="radio" name="montadorCompra" value="flavio-compra" checked> Opção 1: Flavio compra — ele passa o valor total, eu pago/garanto antes e ele compra e monta.</label><label style="display:block;font-weight:900;margin:8px 0"><input type="radio" name="montadorCompra" value="links"> Opção 2: eu compro direto — Flavio manda os links das peças com o melhor valor, eu compro na loja e ele só monta, cobrando só a mão de obra.</label></fieldset><div class="admin-actions"><button type="button" class="btn btn-green" id="montadorAdd">Adicionar montagem ao orçamento</button><button type="button" class="btn btn-ghost" id="montadorLimpar">Limpar montagem</button></div></div></section>
+<section id="combos">
     <div class="sec-head">
-      <h2>Combo ou avulso? Compare</h2>
-      <p>Os mesmos serviços, lado a lado. No combo você paga menos e resolve tudo de uma vez só.</p>
+      <h2>9 combos: junto sai mais barato</h2>
+      <p>Os mesmos serviços, lado a lado. No combo você paga menos e resolve tudo de uma vez só: junto sai mais barato, e o PC para de pedir socorro em parcelas.</p>
     </div>
-    <div class="combo-grid">
-      <article class="combo glass reveal">
-        <span class="save-badge">Economize R$ 48</span>
-        <h3>Combo Essencial</h3>
-        <p class="incl">Pra quem vai formatar e quer sair com tudo pronto e protegido.</p>
-        <table>
-          <tr><td>Formatação + Windows + programas</td><td>R$ 129</td></tr>
-          <tr><td>Remoção de vírus e malware</td><td>R$ 89</td></tr>
-          <tr><td>Instalação de programas</td><td>R$ 49</td></tr>
-          <tr><td>Avulso, somando tudo</td><td>R$ 267</td></tr>
-          <tr class="total"><td>No Combo Essencial</td><td>R$ 219</td></tr>
-        </table>
-        <button type="button" class="btn btn-green" data-add-combo="combo-essencial">Adicionar Combo Essencial</button>
-      </article>
-      <article class="combo glass reveal">
-        <span class="save-badge">Economize R$ 29</span>
-        <h3>Combo Upgrade</h3>
-        <p class="incl">SSD ou memória nova + sistema limpo: o PC volta outro. Somente mão de obra, peça à parte.</p>
-        <table>
-          <tr><td>Upgrade de SSD ou memória</td><td>R$ 79</td></tr>
-          <tr><td>Formatação + Windows + programas</td><td>R$ 129</td></tr>
-          <tr><td>Avulso, somando tudo</td><td>R$ 208</td></tr>
-          <tr class="total"><td>No Combo Upgrade</td><td>R$ 179</td></tr>
-        </table>
-        <button type="button" class="btn btn-green" data-add-combo="combo-upgrade">Adicionar Combo Upgrade</button>
-      </article>
-    </div>
+    <div class="combo-grid"><article class="combo glass reveal"><h3>Combo Essencial</h3><p class="incl">Formatação + remoção de vírus + programas, tudo de uma vez.</p><p class="price-big" style="font-size:1.7rem;font-weight:950;color:#0047FF">R$ 260</p><button type="button" class="btn btn-green" data-add-combo="combo-essencial">Adicionar Combo Essencial</button></article><article class="combo glass reveal"><h3>Combo Upgrade</h3><p class="incl">Upgrade de SSD ou memória + formatação completa. Mão de obra.</p><p class="price-big" style="font-size:1.7rem;font-weight:950;color:#0047FF">R$ 220</p><p><b>Somente mão de obra — peça à parte</b></p><button type="button" class="btn btn-green" data-add-combo="combo-upgrade">Adicionar Combo Upgrade</button></article><article class="combo glass reveal"><h3>Combo Formatação + Backup</h3><p class="incl">Backup completo antes + formatação com Windows, drivers e programas. Seus arquivos voltam pro lugar.</p><p class="price-big" style="font-size:1.7rem;font-weight:950;color:#0047FF">R$ 229</p><button type="button" class="btn btn-green" data-add-combo="combo-formatacao-backup">Adicionar Combo Formatação + Backup</button></article><article class="combo glass reveal"><h3>Combo PC Lento + Vírus</h3><p class="incl">Otimização completa + remoção de vírus e navegador limpo. O PC volta a respirar.</p><p class="price-big" style="font-size:1.7rem;font-weight:950;color:#0047FF">R$ 149</p><button type="button" class="btn btn-green" data-add-combo="combo-lento-virus">Adicionar Combo PC Lento + Vírus</button></article><article class="combo glass reveal"><h3>Combo Upgrade SSD + RAM</h3><p class="incl">SSD e memória instalados juntos, sistema clonado e teste de velocidade. Mão de obra.</p><p class="price-big" style="font-size:1.7rem;font-weight:950;color:#0047FF">R$ 169</p><p><b>Somente mão de obra — peça à parte</b></p><button type="button" class="btn btn-green" data-add-combo="combo-ssd-ram">Adicionar Combo Upgrade SSD + RAM</button></article><article class="combo glass reveal"><h3>Combo Montagem + Windows + Drivers</h3><p class="incl">Montagem completa, Windows instalado, drivers e testes. Sai daqui pronto pra jogar. Mão de obra.</p><p class="price-big" style="font-size:1.7rem;font-weight:950;color:#0047FF">R$ 299</p><p><b>Somente mão de obra — peça à parte</b></p><button type="button" class="btn btn-green" data-add-combo="combo-montagem-windows">Adicionar Combo Montagem + Windows + Drivers</button></article><article class="combo glass reveal"><h3>Combo Notebook Renovado</h3><p class="incl">Formatação de notebook + limpeza física com pasta térmica nova.</p><p class="price-big" style="font-size:1.7rem;font-weight:950;color:#0047FF">R$ 319</p><button type="button" class="btn btn-green" data-add-combo="combo-notebook">Adicionar Combo Notebook Renovado</button></article><article class="combo glass reveal"><h3>Combo Notebook Gamer Frio e Rápido</h3><p class="incl">Limpeza gamer completa + configuração de desempenho e drivers.</p><p class="price-big" style="font-size:1.7rem;font-weight:950;color:#0047FF">R$ 279</p><button type="button" class="btn btn-green" data-add-combo="combo-gamer">Adicionar Combo Notebook Gamer Frio e Rápido</button></article><article class="combo glass reveal"><h3>Combo Casa Conectada</h3><p class="incl">Wi-Fi configurado + impressora no Wi-Fi + 1 câmera no celular.</p><p class="price-big" style="font-size:1.7rem;font-weight:950;color:#0047FF">R$ 229</p><p><b>Somente mão de obra — peça à parte</b></p><button type="button" class="btn btn-green" data-add-combo="combo-casa">Adicionar Combo Casa Conectada</button></article></div>
   </section>
 
   <section id="como-funciona">
     <div class="sec-head">
       <h2>Como funciona</h2>
-      <p>Sem cadastro, sem robô de atendimento. Você monta o pedido aqui e fala direto com o técnico.</p>
+      <p>Sem cadastro e sem robô fingindo que entendeu. Você monta o pedido aqui e fala direto com o técnico — humano, com nome e garantia.</p>
     </div>
     <div class="steps">
       <div class="step glass">
@@ -1133,7 +1132,7 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
     </div>
   </section>
 
-  <section id="duvidas">
+  <section id="achadinhos"><div class="sec-head"><h2>Achadinhos XD-Flavio — peças que eu recomendo</h2><p>Preço pode mudar na loja, confira antes de fechar. Links de afiliado: você não paga nada a mais e eu ganho uma comissão.</p></div><div class="restore-grid"><article class="restore-card reveal"><h3>SSD Kingston NV3 500GB NVMe</h3><p>KaBuM</p><p class="price-big">R$ 799,99</p><a class="btn btn-green" href="https://www.awin1.com/cread.php?awinmid=17729&awinaffid=3189456&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F621161" target="_blank" rel="noopener sponsored">Ver oferta</a></article><article class="restore-card reveal"><h3>RAM DDR4 Kingston ValueRAM 16GB 3200</h3><p>Mercado Livre</p><p class="price-big">R$ 789,49</p><a class="btn btn-green" href="https://meli.la/17oJ4HY" target="_blank" rel="noopener sponsored">Ver oferta</a></article><article class="restore-card reveal"><h3>Fonte MSI 650W</h3><p>KaBuM</p><p class="price-big">R$ 289,99</p><a class="btn btn-green" href="https://www.awin1.com/cread.php?awinmid=17729&awinaffid=3189456&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1051918" target="_blank" rel="noopener sponsored">Ver oferta</a></article><article class="restore-card reveal"><h3>Ryzen 5 5500</h3><p>KaBuM</p><p class="price-big">R$ 599,99</p><a class="btn btn-green" href="https://www.awin1.com/cread.php?awinmid=17729&awinaffid=3189456&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F320799" target="_blank" rel="noopener sponsored">Ver oferta</a></article><article class="restore-card reveal"><h3>Placa-Mãe Gigabyte B550M K</h3><p>Mercado Livre</p><p class="price-big">R$ 699</p><a class="btn btn-green" href="https://meli.la/1Us9hk3" target="_blank" rel="noopener sponsored">Ver oferta</a></article><article class="restore-card reveal"><h3>RX 580 Husky</h3><p>KaBuM</p><p class="price-big">R$ 929,99</p><a class="btn btn-green" href="https://www.awin1.com/cread.php?awinmid=17729&awinaffid=3189456&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F692461" target="_blank" rel="noopener sponsored">Ver oferta</a></article></div><p style="margin-top:16px"><a class="btn btn-green" href="https://achadinhos-xdflavio.netlify.app" target="_blank" rel="noopener">Ver todas as ofertas no Achadinhos</a></p></section><section id="duvidas">
     <div class="sec-head">
       <h2>Dúvidas frequentes</h2>
     </div>
@@ -1170,7 +1169,7 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
         <summary>O serviço tem garantia?</summary>
         <p>Tem: 90 dias de garantia na mão de obra. Se o mesmo defeito que foi consertado voltar nesse prazo, a gente refaz o serviço sem cobrar a mão de obra de novo. Peças novas seguem a garantia do fabricante ou da loja. A garantia não cobre defeito diferente, queda, líquido derramado, mau uso ou vírus novo depois da entrega.</p>
       </details>
-      <details class="glass">
+      <details class="glass"><summary>Preciso comprar a peça antes?</summary><p>Não necessariamente. No upgrade e na montagem eu te ajudo a escolher a peça certa pro seu PC e orçamento, pra você não gastar com peça incompatível.</p></details><details class="glass"><summary>Você faz suporte remoto?</summary><p>Não. O atendimento é presencial: em casa ou com coleta e entrega em Franca e Patrocínio Paulista. Assim eu testo a máquina de verdade antes de entregar.</p></details><details class="glass">
         <summary>Como pago?</summary>
         <p>Pix, cartão ou dinheiro, combinado na conversa. Você escolhe a forma no pedido aqui do site pra já adiantar.</p>
       </details>
@@ -1195,7 +1194,6 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
       <button type="button" data-open="modalPrivacidade">Privacidade</button>
       <button type="button" data-open="modalCookies">Cookies</button>
       <button type="button" data-open="modalTermos">Termos de uso</button>
-      <a href="#admin">Admin</a>
     </nav>
   </div>
 </footer>
@@ -1311,53 +1309,13 @@ function icon(name){
 }
 
 /* id, nome, descrição, preço, categoria, ícone, somente mão de obra, sufixo */
-var SERVICES=[
- ["diagnostico","Diagnóstico completo","Descobrimos o defeito e passamos o orçamento fechado. Se fechar o serviço, o diagnóstico sai de graça.",49,"sistema","diag",false,""],
- ["formatacao","Formatação com busca e entrega","Sistema limpo, drivers e programas. Busco e levo de volta.",180,"sistema","format",false,""],
- ["formatacao-note","Formatação na sua casa","Faço o serviço na casa do cliente.",120,"sistema","format",false,""],
- ["otimizacao","Otimização — PC lento","Limpeza do sistema, inicialização enxuta e ajustes pra máquina voltar a responder rápido.",69,"sistema","gauge",false,""],
- ["virus","Remoção de vírus e malware","Varredura completa, remoção das pragas e revisão do que ficou pra trás.",89,"sistema","shield",false,""],
- ["programas","Instalação de programas","Um programa instalado e configurado do jeito que você usa.",49,"sistema","apps",false,""],
- ["programas-pacote","Pacote com 3 ou mais programas","Três ou mais programas instalados e configurados de uma vez.",89,"sistema","apps",false,""],
- ["antivirus","Antivírus e proteção","Antivírus instalado, atualizado e configurado pra proteger sem travar a máquina.",49,"sistema","shield",false,""],
- ["email-nuvem","E-mail e nuvem","E-mail configurado e backup na nuvem funcionando, sem você se preocupar.",49,"sistema","mail",false,""],
- ["senha","Remoção de senha do Windows","Esqueceu a senha? A gente destrava sem formatar e sem perder seus arquivos.",59,"sistema","lock",false,""],
- ["backup","Backup e cópia de arquivos","Cópia segura das suas fotos, documentos e trabalhos antes de qualquer serviço.",89,"sistema","backup",false,""],
- ["backup-dificil","Backup — caso difícil","HD com problema, sistema que não abre ou muitos arquivos: resgate com calma e cuidado.",169,"sistema","backup",false,"a partir de"],
- ["limpeza-pc","Limpeza física + pasta térmica (PC)","Poeira fora, pasta térmica nova e temperatura sob controle.",129,"hardware","sparkle",false,""],
- ["limpeza-note","Limpeza física + pasta térmica (notebook)","Abertura cuidadosa, limpeza completa e pasta térmica nova.",169,"hardware","sparkle",false,""],
- ["limpeza-gamer","Limpeza notebook gamer ou difícil de abrir","Modelos gamer e carcaças complicadas, com desmontagem completa e teste de temperatura.",219,"hardware","fan",false,"a partir de"],
- ["upgrade","Upgrade de SSD ou memória","Instalação e teste do SSD ou da memória nova. O jeito mais rápido de reviver um PC.",79,"hardware","chip",true,""],
- ["montagem","Montagem de PC","Montagem completa com organização de cabos, testes e Windows pronto pra usar.",179,"hardware","build",true,""],
- ["tela","Troca de tela de notebook","Tela nova instalada e testada, sem folga e sem mancha.",129,"hardware","screen",true,""],
- ["teclado","Troca de teclado de notebook","Teclado novo instalado, todas as teclas testadas.",99,"hardware","keyboard",true,""],
- ["bateria","Troca de bateria de notebook","Bateria nova instalada e calibrada pra durar o dia todo de novo.",69,"hardware","battery",true,""],
- ["cooler","Troca de cooler ou ventoinha","Cooler novo, silêncio de volta e temperatura no lugar.",89,"hardware","fan",true,""],
- ["revisao","Revisão completa","Limpeza, pasta térmica, otimização, vírus e checagem geral: o PC sai como novo.",239,"hardware","check",false,""],
- ["impressora","Instalação de impressora","Impressora instalada no PC ou no Wi-Fi, imprimindo e digitalizando.",59,"rede","printer",false,""],
- ["wifi","Configuração de rede e Wi-Fi","Roteador configurado, sinal forte nos cômodos certos e senha segura.",79,"rede","wifi",false,""],
- ["cameras","Câmeras Wi-Fi","Câmera instalada e configurada no seu celular, por unidade.",79,"rede","camera",false,"por câmera"],
- ["combo-essencial","Combo Essencial","Formatação + remoção de vírus + programas. Avulso sairia R$ 267.",219,"combos","box",false,""],
- ["combo-upgrade","Combo Upgrade","Upgrade de SSD ou memória + formatação completa. Avulso sairia R$ 208.",179,"combos","box",true,""]
-];
+var SERVICES=[["diagnostico", "Diagnóstico completo", "Descobrimos o defeito e passamos o orçamento fechado. Se fechar o serviço, sai de graça.", 60, "sistema", "diag", false, ""], ["formatacao", "Formatação com busca e entrega", "Sistema limpo, drivers e programas. Busco e levo de volta.", 180, "sistema", "format", false, ""], ["formatacao-note", "Formatação na sua casa", "Formatação completa feita na casa do cliente, com drivers e programas.", 120, "sistema", "format", false, ""], ["otimizacao", "Otimização — PC lento", "Limpeza do sistema, inicialização enxuta e ajustes pra voltar a responder rápido.", 80, "sistema", "gauge", false, ""], ["virus", "Remoção de vírus e malware", "Varredura completa, remoção das pragas e revisão do que ficou pra trás.", 100, "sistema", "shield", false, ""], ["programas", "Instalação de programas", "Um programa instalado e configurado do jeito que você usa.", 60, "sistema", "apps", false, ""], ["programas-pacote", "Pacote com 3 ou mais programas", "Três ou mais programas instalados e configurados de uma vez.", 100, "sistema", "apps", false, ""], ["antivirus", "Antivírus e proteção", "Instalado, atualizado e configurado pra proteger sem travar a máquina.", 60, "sistema", "shield", false, ""], ["email-nuvem", "E-mail e nuvem", "E-mail configurado e backup na nuvem funcionando, sem você se preocupar.", 60, "sistema", "mail", false, ""], ["senha", "Remoção de senha do Windows", "Esqueceu a senha? Destrava sem formatar e sem perder seus arquivos.", 80, "sistema", "lock", false, ""], ["backup", "Backup e cópia de arquivos", "Cópia segura das suas fotos, documentos e trabalhos antes de qualquer serviço.", 120, "sistema", "backup", false, ""], ["backup-dificil", "Backup — caso difícil", "HD com problema, sistema que não abre ou muitos arquivos: resgate com calma.", 200, "sistema", "backup", false, "a partir de"], ["limpeza-pc", "Limpeza física + pasta térmica (PC)", "Poeira fora, pasta térmica nova e temperatura sob controle.", 150, "hardware", "sparkle", false, ""], ["limpeza-note", "Limpeza física + pasta térmica (notebook)", "Abertura cuidadosa, limpeza completa e pasta térmica nova.", 200, "hardware", "sparkle", false, ""], ["limpeza-gamer", "Limpeza notebook gamer / difícil de abrir", "Desmontagem completa e teste de temperatura em modelos gamer.", 250, "hardware", "fan", false, "a partir de"], ["upgrade", "Upgrade de SSD ou memória", "Instalação e teste. O jeito mais rápido de reviver um PC. Mão de obra.", 100, "hardware", "chip", true, ""], ["montagem", "Montagem de PC", "Completa, cabos organizados, testes e Windows pronto. Mão de obra.", 200, "hardware", "build", true, "a partir de"], ["tela", "Troca de tela de notebook", "Tela nova instalada e testada, sem folga e sem mancha. Mão de obra.", 150, "hardware", "screen", true, ""], ["teclado", "Troca de teclado de notebook", "Teclado novo instalado, todas as teclas testadas. Mão de obra.", 120, "hardware", "keyboard", true, ""], ["bateria", "Troca de bateria de notebook", "Bateria nova instalada e calibrada. Mão de obra.", 80, "hardware", "battery", true, ""], ["cooler", "Troca de cooler ou ventoinha", "Cooler novo, silêncio de volta e temperatura no lugar. Mão de obra.", 100, "hardware", "fan", true, ""], ["revisao", "Revisão completa", "Limpeza, pasta térmica, otimização, vírus e checagem geral: sai como novo.", 280, "hardware", "check", false, ""], ["impressora", "Instalação de impressora", "No PC ou no Wi-Fi, imprimindo e digitalizando.", 80, "rede", "printer", false, ""], ["wifi", "Configuração de rede e Wi-Fi", "Roteador configurado, sinal forte nos cômodos certos e senha segura.", 100, "rede", "wifi", false, ""], ["cameras", "Câmeras Wi-Fi", "Instalada e configurada no seu celular, por unidade.", 100, "rede", "camera", true, "por câmera"], ["combo-essencial", "Combo Essencial", "Formatação + remoção de vírus + programas, tudo de uma vez.", 260, "combos", "box", false, ""], ["combo-upgrade", "Combo Upgrade", "Upgrade de SSD ou memória + formatação completa. Mão de obra.", 220, "combos", "box", true, ""], ["fonte", "Troca de fonte do PC", "Fonte nova instalada, cabos conferidos e teste de estabilidade. Mão de obra.", 89, "hardware", "chip", true, ""], ["placa-video", "Instalação de placa de vídeo", "GPU instalada, drivers limpos e teste em jogo/benchmark. Mão de obra.", 69, "hardware", "chip", true, ""], ["placa-mae", "Troca de placa-mãe ou processador", "Troca completa com testes, BIOS e drivers conferidos. Mão de obra.", 149, "hardware", "chip", true, ""], ["clonagem", "Clonagem HD para SSD", "Sistema e arquivos clonados pro SSD novo, sem reinstalar nada.", 99, "hardware", "backup", false, ""], ["recuperacao", "Recuperação de arquivos apagados", "Tentativa de resgate de fotos e documentos apagados ou de HD com problema.", 149, "sistema", "backup", false, "a partir de"], ["linux", "Instalação de Linux / dual boot", "Linux instalado sozinho ou junto do Windows, com drivers e programas.", 129, "sistema", "apps", false, ""], ["pc-gamer-setup", "Configuração PC gamer completa", "Drivers, BIOS, XMP/EXPO, Windows e ajustes pra extrair o FPS da máquina.", 99, "sistema", "gauge", false, ""], ["cabos-setup", "Organização de cabos e setup", "Cable management do PC e da mesa, visual limpo e ar circulando.", 79, "hardware", "check", false, ""], ["smart-tv", "Configuração Smart TV e streaming", "Apps, contas e rede configurados na TV, pronto pra assistir.", 59, "rede", "screen", false, ""], ["celular-pc", "Backup do celular pro PC", "Fotos e arquivos do celular copiados e organizados no computador.", 59, "sistema", "backup", false, ""], ["combo-formatacao-backup", "Combo Formatação + Backup", "Backup completo antes + formatação com Windows, drivers e programas. Seus arquivos voltam pro lugar.", 229, "combos", "box", false, ""], ["combo-lento-virus", "Combo PC Lento + Vírus", "Otimização completa + remoção de vírus e navegador limpo. O PC volta a respirar.", 149, "combos", "box", false, ""], ["combo-ssd-ram", "Combo Upgrade SSD + RAM", "SSD e memória instalados juntos, sistema clonado e teste de velocidade. Mão de obra.", 169, "combos", "box", true, ""], ["combo-montagem-windows", "Combo Montagem + Windows + Drivers", "Montagem completa, Windows instalado, drivers e testes. Sai daqui pronto pra jogar. Mão de obra.", 299, "combos", "box", true, ""], ["combo-notebook", "Combo Notebook Renovado", "Formatação de notebook + limpeza física com pasta térmica nova.", 319, "combos", "box", false, ""], ["combo-gamer", "Combo Notebook Gamer Frio e Rápido", "Limpeza gamer completa + configuração de desempenho e drivers.", 279, "combos", "box", false, ""], ["combo-casa", "Combo Casa Conectada", "Wi-Fi configurado + impressora no Wi-Fi + 1 câmera no celular.", 229, "combos", "box", true, ""]];
 /* tempo estimado em minutos [mínimo, máximo] — confirmado no diagnóstico */
-var TIMES={diagnostico:[30,60],formatacao:[120,240],"formatacao-note":[120,240],otimizacao:[60,120],
- virus:[60,180],programas:[30,60],"programas-pacote":[60,120],antivirus:[30,60],"email-nuvem":[30,60],
- senha:[30,60],backup:[60,180],"backup-dificil":[180,480],"limpeza-pc":[60,120],"limpeza-note":[60,180],
- "limpeza-gamer":[120,240],upgrade:[60,120],montagem:[180,300],tela:[60,120],teclado:[60,120],
- bateria:[40,60],cooler:[60,120],revisao:[180,300],impressora:[40,60],wifi:[60,120],cameras:[40,60],
- "combo-essencial":[180,300],"combo-upgrade":[180,300]};
+var TIMES={"diagnostico": [30, 60], "formatacao": [120, 240], "formatacao-note": [120, 240], "otimizacao": [60, 120], "virus": [60, 180], "programas": [30, 60], "programas-pacote": [60, 120], "antivirus": [30, 60], "email-nuvem": [30, 60], "senha": [30, 60], "backup": [60, 180], "backup-dificil": [180, 480], "limpeza-pc": [60, 120], "limpeza-note": [60, 180], "limpeza-gamer": [120, 240], "upgrade": [60, 120], "montagem": [180, 300], "tela": [60, 120], "teclado": [60, 120], "bateria": [40, 60], "cooler": [60, 120], "revisao": [180, 300], "impressora": [40, 60], "wifi": [60, 120], "cameras": [40, 60], "combo-essencial": [180, 300], "combo-upgrade": [180, 300], "fonte": [60, 120], "placa-video": [40, 60], "placa-mae": [120, 240], "clonagem": [60, 180], "recuperacao": [120, 360], "linux": [120, 240], "pc-gamer-setup": [60, 120], "cabos-setup": [60, 120], "smart-tv": [40, 60], "celular-pc": [40, 60], "combo-formatacao-backup": [180, 360], "combo-lento-virus": [120, 240], "combo-ssd-ram": [120, 180], "combo-montagem-windows": [240, 420], "combo-notebook": [180, 360], "combo-gamer": [180, 300], "combo-casa": [120, 240]};
 /* palavras que o cliente usa pra procurar cada serviço */
-var KEYWORDS={diagnostico:"defeito problema nao liga quebrou orcamento",formatacao:"windows formatar sistema limpo",
- "formatacao-note":"windows formatar notebook",otimizacao:"lento travando demora acelerar desempenho",
- virus:"malware infectado protecao",programas:"instalar aplicativo app",antivirus:"virus protecao seguranca",
- "email-nuvem":"gmail outlook drive nuvem",senha:"esqueci bloqueado login destrava",backup:"arquivos fotos copia salvar",
- "limpeza-pc":"poeira quente temperatura pasta termica",upgrade:"ssd memoria ram velocidade",
- montagem:"gamer montar pc novo",tela:"display quebrada notebook",impressora:"imprimir scanner epson hp",
- wifi:"internet roteador rede sinal",cameras:"camera seguranca vigilancia",
- "combo-essencial":"formatacao virus programas pacote","combo-upgrade":"ssd memoria formatacao pacote"};
+var KEYWORDS={"diagnostico": "defeito problema nao liga quebrou orcamento sem video", "formatacao": "windows formatar sistema limpo", "formatacao-note": "windows formatar notebook", "otimizacao": "lento travando demora acelerar desempenho", "virus": "malware infectado protecao propaganda", "programas": "instalar aplicativo app", "programas-pacote": "instalar aplicativos pacote", "antivirus": "virus protecao seguranca", "email-nuvem": "gmail outlook drive nuvem", "senha": "esqueci bloqueado login destrava", "backup": "arquivos fotos copia salvar", "backup-dificil": "arquivos hd resgate recuperar", "limpeza-pc": "poeira quente temperatura pasta termica", "limpeza-note": "poeira quente notebook temperatura", "limpeza-gamer": "gamer quente poeira notebook", "upgrade": "ssd memoria ram velocidade", "montagem": "gamer montar pc novo", "tela": "display quebrada notebook", "teclado": "tecla quebrada notebook", "bateria": "bateria viciada notebook", "cooler": "barulho quente ventoinha fan", "revisao": "completa geral manutencao", "impressora": "imprimir scanner epson hp", "wifi": "internet roteador rede sinal", "cameras": "camera seguranca vigilancia", "combo-essencial": "formatacao virus programas pacote", "combo-upgrade": "ssd memoria formatacao pacote", "fonte": "fonte queimada nao liga energia", "placa-video": "gpu placa video fps jogo", "placa-mae": "placa mae processador cpu upgrade", "clonagem": "clonar ssd hd migrar", "recuperacao": "recuperar apagado foto arquivo hd", "linux": "linux ubuntu dual boot", "pc-gamer-setup": "gamer fps bios xmp desempenho", "cabos-setup": "cabo organizacao setup mesa", "smart-tv": "tv netflix streaming smart", "celular-pc": "celular foto backup copiar", "combo-formatacao-backup": "formatacao backup arquivos pacote", "combo-lento-virus": "lento virus otimizacao pacote", "combo-ssd-ram": "ssd ram memoria upgrade pacote", "combo-montagem-windows": "montagem windows drivers gamer pacote", "combo-notebook": "notebook formatacao limpeza pacote", "combo-gamer": "gamer limpeza fps temperatura pacote", "combo-casa": "wifi impressora camera casa pacote"};
 var byId={};
-SERVICES.forEach(function(s){byId[s[0]]={id:s[0],name:s[1],desc:s[2],price:s[3],cat:s[4],icon:s[5],labor:s[6],suffix:s[7],time:TIMES[s[0]]||[60,120],kw:KEYWORDS[s[0]]||""};});
+SERVICES.forEach(function(s){byId[s[0]]={id:s[0],name:s[1],desc:s[2],price:s[3],basePrice:s[3],cat:s[4],icon:s[5],labor:s[6],suffix:s[7],time:TIMES[s[0]]||[60,120],kw:KEYWORDS[s[0]]||""};});
 function fmtMin(m){if(m<60)return m+" min";var h=m/60;return (h%1===0?h:h.toFixed(1).replace(".",","))+"h";}
 function fmtRange(a,b){return a===b?fmtMin(a):fmtMin(a)+"–"+fmtMin(b);}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
@@ -1383,14 +1341,14 @@ function showToast(msg){
 function renderServices(){
   grid.innerHTML=SERVICES.map(function(s){
     var sv=byId[s[0]];
-    var tag=sv.labor?'<span class="tag">somente mão de obra · peça à parte</span>':"";
+    var tag=(sv.labor?'<span class="tag">somente mão de obra · peça à parte</span>':"")+(sv.promo?'<span class="promo-badge">'+sv.promo+'</span>':"");
     var suffix=sv.suffix?'<small>'+sv.suffix+' </small>':"";
     return '<article class="card glass" data-id="'+sv.id+'" data-cat="'+sv.cat+'" data-price="'+sv.price+'" data-search="'+norm(sv.name+" "+sv.desc+" "+sv.kw)+'">'
       +'<div class="icon">'+icon(sv.icon)+'</div>'
       +tag
       +'<h3>'+sv.name+'</h3><p>'+sv.desc+'</p>'
       +'<p class="prazo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Tempo estimado: '+fmtRange(sv.time[0],sv.time[1])+(sv.id==="cameras"?" por câmera":"")+'</p>'
-      +'<div class="row"><span class="price">'+suffix+money(sv.price)+'</span>'
+      +'<div class="row"><span class="price">'+suffix+(sv.oldPrice?'<s>'+money(sv.oldPrice)+'</s> ':'')+money(sv.price)+'</span>'
       +'<button type="button" class="add" data-add="'+sv.id+'" aria-pressed="false" aria-label="Adicionar '+sv.name+' ao orçamento">Adicionar</button></div>'
       +'</article>';
   }).join("");
@@ -1440,10 +1398,7 @@ function renderSummary(){
   saveDraft();
 }
 
-var COMBO_PARTS=[
- {combo:"combo-essencial",parts:["formatacao","virus","programas"]},
- {combo:"combo-upgrade",parts:["upgrade","formatacao"]}
-];
+var COMBO_PARTS=[{"combo": "combo-essencial", "parts": ["formatacao", "virus", "programas"]}, {"combo": "combo-formatacao-backup", "parts": ["formatacao", "backup"]}, {"combo": "combo-lento-virus", "parts": ["otimizacao", "virus"]}, {"combo": "combo-upgrade", "parts": ["upgrade", "formatacao"]}, {"combo": "combo-ssd-ram", "parts": ["upgrade", "clonagem"]}, {"combo": "combo-montagem-windows", "parts": ["montagem", "formatacao"]}, {"combo": "combo-notebook", "parts": ["formatacao-note", "limpeza-note"]}, {"combo": "combo-gamer", "parts": ["limpeza-gamer", "pc-gamer-setup"]}, {"combo": "combo-casa", "parts": ["wifi", "impressora", "cameras"]}];
 function renderComboHint(){
   var hint=document.getElementById("comboHint");
   if(!hint)return;
@@ -1591,6 +1546,48 @@ function loadDraft(){
 document.getElementById("quoteForm").addEventListener("input",saveDraft);
 document.getElementById("quoteForm").addEventListener("change",saveDraft);
 
+
+function escHtml(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+window.__catalogoBase=function(){return SERVICES.map(function(s){return {id:s[0],name:s[1],basePrice:byId[s[0]].basePrice,price:byId[s[0]].price};});};
+window.__applyCatalogConfig=function(cfg){
+ cfg=cfg||{};
+ var extras=Array.isArray(cfg.servicos)?cfg.servicos:[];
+ extras.forEach(function(x){
+  if(!x||!x.id||!x.nome)return;
+  var price=Math.max(1,Math.round(+x.preco||0)); if(!price)return;
+  if(!byId[x.id]){SERVICES.push([x.id,x.nome,x.descricao||"",price,x.categoria||"sistema","check",!!x.maoDeObra,""]);byId[x.id]={id:x.id,name:x.nome,desc:x.descricao||"",price:price,basePrice:price,cat:x.categoria||"sistema",icon:"check",labor:!!x.maoDeObra,suffix:"",time:[60,120],kw:x.nome};}
+  else if(x.extra){byId[x.id].name=x.nome;byId[x.id].desc=x.descricao||"";byId[x.id].basePrice=price;byId[x.id].cat=x.categoria||"sistema";byId[x.id].labor=!!x.maoDeObra;}
+  byId[x.id].extra=true;
+ });
+ var precos=(cfg.precos&&typeof cfg.precos==="object")?cfg.precos:{};
+ var promos=Array.isArray(cfg.promos)?cfg.promos:[];
+ var hoje=new Date().toISOString().slice(0,10);
+ SERVICES.forEach(function(s){var sv=byId[s[0]];sv.price=precos[sv.id]>0?Math.round(precos[sv.id]):sv.basePrice;sv.oldPrice=0;sv.promo="";
+  promos.forEach(function(p){if(p&&p.ativo!==false&&p.item===sv.id&&(!p.validade||p.validade>=hoje)){
+   var novo=p.tipo==="fixo"?Math.round(+p.valor):Math.round(sv.price*(1-(+p.valor||0)/100));
+   if(novo>=1&&novo<sv.price){sv.oldPrice=sv.price;sv.price=novo;sv.promo=p.selo||"Promoção";}
+  }});});
+ renderServices();applyFilter();renderSummary();
+ Object.keys(selected).forEach(function(id){var card=grid.querySelector('[data-id="'+id+'"]');if(card){card.classList.add("selected");var b=card.querySelector(".add");if(b){b.textContent="Adicionado ✓";b.setAttribute("aria-pressed","true");}}});
+};
+/* montador peça por peça */
+var CONFIGS_PC={"basico": ["AMD Ryzen 5 5600G (AM4, vídeo integrado)", "Placa-mãe A520M (AM4, DDR4)", "16GB DDR4 3200MHz (2x8GB)", "SSD NVMe 500GB Gen3", "Vídeo integrado do processador", "Fonte 450W 80 Plus Bronze", "Gabinete mid tower airflow (frente mesh)", "Cooler box do processador"], "gamer-entrada": ["AMD Ryzen 5 5600 (AM4)", "Placa-mãe B550M (AM4, DDR4)", "16GB DDR4 3200MHz (2x8GB)", "SSD NVMe 1TB Gen4", "Radeon RX 6600 8GB", "Fonte 550W 80 Plus Bronze", "Gabinete mid tower airflow (frente mesh)", "Cooler torre 120mm"], "gamer-intermediario": ["AMD Ryzen 7 5700X (AM4)", "Placa-mãe B550M (AM4, DDR4)", "32GB DDR4 3200MHz (2x16GB)", "SSD NVMe 1TB Gen4", "GeForce RTX 4060 8GB", "Fonte 650W 80 Plus Gold modular", "Gabinete mid tower airflow (frente mesh)", "Cooler torre 120mm"], "monstro": ["AMD Ryzen 7 9800X3D (AM5)", "Placa-mãe X870E (AM5, DDR5)", "64GB DDR5 6000MHz (2x32GB)", "SSD NVMe 2TB Gen5", "GeForce RTX 5090 32GB", "Fonte 1200W 80 Plus Platinum modular ATX 3.1", "Gabinete full tower", "Water cooler 360mm"]};
+window.CONFIGS_PC=CONFIGS_PC;
+function montadorItens(){var labels=["Processador","Placa-mãe","Memória","Armazenamento","Placa de vídeo","Fonte","Gabinete","Cooler"];var out=[];
+ document.querySelectorAll("[data-piece]").forEach(function(sel){if(sel.value)out.push(labels[+sel.dataset.piece]+": "+sel.value);});return out;}
+function renderMontador(){var itens=montadorItens();var el=document.getElementById("montadorResumo");
+ if(el)el.innerHTML=itens.length?"<ul>"+itens.map(function(x){return "<li>"+escHtml(x)+"</li>";}).join("")+"</ul><p>Peças à parte, valor a combinar. Mão de obra de montagem a partir de R$ 200.</p>":"Nenhuma peça escolhida ainda.";
+ try{localStorage.setItem("infotecef-montador",JSON.stringify(Array.from(document.querySelectorAll("[data-piece]")).map(function(x){return x.value;})));}catch(e){}}
+window.__montadorTexto=function(){var i=montadorItens();if(!i.length)return[];var op=document.querySelector("input[name=montadorCompra]:checked");var compra=op&&op.value==="links"?"Opção 2: manda os links das peças com o melhor valor que você encontrar, eu compro direto na loja e você só monta, cobrando só a mão de obra.":"Opção 1: passa o valor total das peças + montagem. Eu pago/garanto o valor antes, aí você compra as peças e monta o PC para mim.";return ["","Montagem peça por peça:"].concat(i.map(function(x){return "• "+x;})).concat([compra]);};document.querySelectorAll("input[name=montadorCompra]").forEach(function(r){r.addEventListener("change",function(){try{localStorage.setItem("infotecef-montador-compra",r.value);}catch(e){}});});try{var compraSalva=localStorage.getItem("infotecef-montador-compra");if(compraSalva){var radioCompra=document.querySelector("input[name=montadorCompra][value=\""+compraSalva+"\"]");if(radioCompra)radioCompra.checked=true;}}catch(e){}
+document.querySelectorAll("[data-piece]").forEach(function(sel){sel.addEventListener("change",renderMontador);});
+try{var salvo=JSON.parse(localStorage.getItem("infotecef-montador")||"[]");document.querySelectorAll("[data-piece]").forEach(function(sel,i){if(salvo[i])sel.value=salvo[i];});}catch(e){}
+renderMontador();
+document.querySelectorAll("[data-config]").forEach(function(btn){btn.addEventListener("click",function(){var cfg=CONFIGS_PC[btn.dataset.config];if(!cfg)return;
+ document.querySelectorAll("[data-piece]").forEach(function(sel,i){sel.value=cfg[i]||"";});renderMontador();
+ document.getElementById("montar").scrollIntoView({behavior:"smooth"});showToast("Config encaixada no montador peça por peça.");});});
+var mAdd=document.getElementById("montadorAdd");if(mAdd)mAdd.addEventListener("click",function(){if(!selected["montagem"])toggleService("montagem");document.getElementById("orcamento").scrollIntoView({behavior:"smooth"});});
+var mLimpar=document.getElementById("montadorLimpar");if(mLimpar)mLimpar.addEventListener("click",function(){document.querySelectorAll("[data-piece]").forEach(function(x){x.value="";});renderMontador();});
+
 /* mensagem do pedido */
 function radioValue(name){
   var r=document.querySelector('input[name="'+name+'"]:checked');
@@ -1615,6 +1612,7 @@ function buildMessage(){
     lines.push("• "+sv.name+(q>1?" (x"+q+")":"")+(sv.labor?" (somente mão de obra)":"")+" — "+(free?"grátis (abatido)":money(sv.price*q)));
   });
   lines.push("Total estimado: "+money(t.sum));
+  if(window.__montadorTexto)lines=lines.concat(window.__montadorTexto());
   lines.push("Tempo estimado: "+fmtRange(t.tMin,t.tMax)+" (confirmado no diagnóstico)");
   lines.push("");
   lines.push("Cidade: "+cidade+(bairro?" — bairro "+bairro:""));
@@ -1757,22 +1755,9 @@ document.getElementById("clearBtn").addEventListener("click",function(){
   showToast("Pedido limpo. Pode começar de novo.");
 });
 
-/* tema claro/escuro */
-var themeBtn=document.getElementById("themeBtn");
-function applyTheme(light){
-  if(light)document.documentElement.setAttribute("data-theme","light");
-  else document.documentElement.removeAttribute("data-theme");
-  themeBtn.textContent=light?"Escuro":"Claro";
-  themeBtn.setAttribute("aria-pressed",light?"true":"false");
-  var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute("content",light?"#FFFFFF":"#000000");
-}
-applyTheme(document.documentElement.getAttribute("data-theme")==="light");
-themeBtn.addEventListener("click",function(){
-  var light=document.documentElement.getAttribute("data-theme")!=="light";
-  applyTheme(light);
-  try{localStorage.setItem("infotecef-tema",light?"claro":"escuro");}catch(e){}
-});
+/* site somente branco: limpa preferencia antiga de tema escuro */
+try{localStorage.removeItem("infotecef-tema");}catch(e){}
+document.documentElement.setAttribute("data-theme","light");
 
 /* site se montando ao navegar: revela em cascata conforme rola */
 (function(){
@@ -1988,7 +1973,7 @@ function renderizar(docs){
 
 onSnapshot(
   query(avaliacoesRef, orderBy("criadoEm", "desc"), limit(50)),
-  snap => renderizar(snap.docs),
+  snap => renderizar(snap.docs.filter(d => d.data().oculta !== true)),
   () => {
     avgEl.textContent = "—";
     totalEl.textContent = "Não deu pra carregar as avaliações agora.";
@@ -2006,7 +1991,7 @@ onSnapshot(
       <h2 id="adminTitle">Admin <em>InfoTec EF</em></h2>
       <button type="button" class="admin-btn ghost" id="adminClose">&larr; Voltar pro site</button>
     </div>
-    <p class="admin-sub">Mude os horários de funcionamento aqui. Entrando com seu login e salvando no Firebase, vale pra todo visitante. Sem login, dá pra pré-visualizar e salvar só neste aparelho.</p>
+    <p class="admin-sub">Personaliza o site sem pedir pra ninguém: horários, anúncio, notícia, promoções, preços, serviços novos e moderação de avaliações. Entrando com seu login e salvando no Firebase, vale pra todo visitante. Sem login, dá pra pré-visualizar e salvar só neste aparelho.</p>
     <p class="admin-status" id="adminStatus" aria-live="polite"></p>
 
     <div class="admin-card" id="adminLoginCard">
@@ -2043,6 +2028,57 @@ onSnapshot(
         <button type="button" class="admin-btn ghost" id="admPadrao">Voltar ao padrão</button>
       </div>
     </div>
+
+    <div class="admin-card"><h3>Anúncio no topo</h3><p class="hint">Faixa azul no topo do site.</p>
+      <label class="admin-check"><input type="checkbox" id="admAnuncioAtivo"> Mostrar anúncio</label>
+      <label>Texto do anúncio <input type="text" id="admAnuncioTexto" maxlength="180" placeholder="Ex.: Semana do SSD: upgrade com desconto até sábado!"></label>
+      <label>Link ao tocar (opcional) <input type="url" id="admAnuncioLink" placeholder="https://..."></label></div>
+    <div class="admin-card"><h3>Notícia / novidade</h3>
+      <label class="admin-check"><input type="checkbox" id="admNoticiaAtivo"> Mostrar notícia</label>
+      <label>Título <input type="text" id="admNoticiaTitulo" maxlength="120"></label>
+      <label>Texto <textarea id="admNoticiaTexto" maxlength="600"></textarea></label>
+      <label>Data <input type="date" id="admNoticiaData"></label></div>
+    <div class="admin-card"><h3>Promoções e descontos</h3><p class="hint">Escolhe serviço/combo, desconto em % ou preço promocional e validade. Venceu, some sozinha.</p>
+      <div id="admPromoLista"></div>
+      <label>Serviço ou combo <select id="admPromoItem"></select></label>
+      <div class="admin-row"><label>Tipo <select id="admPromoTipo"><option value="percentual">Desconto em %</option><option value="fixo">Preço promocional R$</option></select></label>
+      <label>Valor <input type="number" id="admPromoValor" min="1" step="1"></label></div>
+      <div class="admin-row"><label>Texto do selo <input type="text" id="admPromoSelo" maxlength="40" placeholder="Ex.: -20% esta semana"></label>
+      <label>Válida até <input type="date" id="admPromoValidade"></label></div>
+      <div class="admin-actions"><button type="button" class="admin-btn ghost" id="admPromoAdd">+ Adicionar promoção</button></div></div>
+    <div class="admin-card"><h3>Preços dos serviços</h3><p class="hint">Muda o preço de qualquer serviço/combo. Vazio volta ao preço da tabela.</p>
+      <label>Buscar serviço <input type="search" id="admPrecoBusca" placeholder="Ex.: formatação"></label>
+      <div id="admPrecoLista"></div></div>
+    <div class="admin-card"><h3>Adicionar / editar serviço</h3><p class="hint">Serviço novo entra no catálogo e no orçamento. Para editar, toca em Editar na lista.</p>
+      <div id="admExtraLista"></div>
+      <label>Nome do serviço <input type="text" id="admExtraNome" maxlength="80"></label>
+      <label>Descrição <textarea id="admExtraDesc" maxlength="240"></textarea></label>
+      <div class="admin-row"><label>Preço R$ <input type="number" id="admExtraPreco" min="1" step="1"></label>
+      <label>Categoria <select id="admExtraCat"><option value="sistema">Sistema</option><option value="hardware">Hardware</option><option value="rede">Rede e casa</option><option value="combos">Combos</option></select></label></div>
+      <label class="admin-check"><input type="checkbox" id="admExtraMO"> Somente mão de obra (peça à parte)</label>
+      <div class="admin-actions"><button type="button" class="admin-btn ghost" id="admExtraAdd">+ Salvar serviço</button></div></div>
+    <div class="admin-card"><h3>Avaliações — moderação</h3><p class="hint">Ocultar ou apagar avaliação ofensiva/spam. Só funciona logado no admin e pede confirmação. Ocultar é reversível; apagar é definitivo.</p>
+      <div id="admReviewsLista"><p>Carregando avaliações…</p></div></div>
+    <div class="admin-card"><h3>Personalização do site</h3><p class="hint">Textos, cidades, garantia, cor, links, seções e pré-montados. Vazio = volta ao padrão do site. Salva junto no botão Publicar tudo (só logado escreve no Firebase).</p>
+      <label>Título principal (hero) <textarea id="admHeroTitulo" maxlength="140" placeholder="PC lento, travando ou nem liga? A gente resolve."></textarea></label>
+      <label>Texto abaixo do título <textarea id="admHeroTexto" maxlength="400"></textarea></label>
+      <div class="admin-row"><label>Cidades atendidas <input type="text" id="admCidades" maxlength="80" placeholder="Franca · Patrocínio Paulista"></label>
+      <label>Garantia (dias) <input type="number" id="admGarantiaDias" min="0" step="1" placeholder="90"></label></div>
+      <div class="admin-row"><label>Mão de obra montagem R$ <input type="number" id="admMaoObra" min="1" step="1" placeholder="200"></label>
+      <label>Cor de destaque <input type="color" id="admCor" value="#0047ff"></label></div>
+      <label>Link Instagram <input type="url" id="admLinkInstagram" placeholder="https://www.instagram.com/_xd_flavio_"></label>
+      <label>Link Telegram <input type="url" id="admLinkTelegram" placeholder="https://t.me/xdflavi0"></label>
+      <label>Link Facebook <input type="url" id="admLinkFacebook" placeholder="https://www.facebook.com/infotecef"></label>
+      <label>Link TikTok <input type="url" id="admLinkTiktok" placeholder="https://www.tiktok.com/@xdflavio"></label>
+      <label>Link YouTube <input type="url" id="admLinkYoutube" placeholder="https://www.youtube.com/@xd-flavio"></label>
+      <h4 style="margin-top:16px">Seções do site (desmarcado = some)</h4>
+      <div id="admSecoes"></div>
+      <h4 style="margin-top:16px">PCs pré-montados (desmarcado = some)</h4>
+      <div id="admPreMontados"></div>
+    </div>
+    <div class="admin-card"><h3>Publicar tudo</h3><p class="hint">Salva horários, anúncio, notícia, promoções, preços, serviços novos e personalização no Firebase, pra todo visitante.</p>
+      <div class="admin-actions"><button type="button" class="admin-btn" id="admSalvarTudo" disabled>Salvar e publicar tudo</button>
+      <button type="button" class="admin-btn ghost" id="admPreverTudo">Pré-visualizar tudo</button></div></div>
   </div>
 </div>
 <script>
@@ -2145,7 +2181,7 @@ onSnapshot(
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, doc, setDoc, onSnapshot }
+import { getFirestore, doc, setDoc, onSnapshot, collection, query, orderBy, limit, updateDoc, deleteDoc }
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyB9d5p4FlqgmF1BN8pjCoIN57iD9Zy65DM",
@@ -2160,13 +2196,169 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const configRef = doc(db, "site", "config");
 const status = (msg, err) => { if (window.__adminStatus) window.__adminStatus(msg, err); };
+
+let cfgAtual={}, promosDraft=[], precosDraft={}, extrasDraft=[], editExtraId=null;
+const $id=id=>document.getElementById(id);
+const escA=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const SECOES=[["servicos","Serviços e preços"],["recomendacoes","PCs pré-montados"],["montar","Montador peça por peça"],["combos","Combos"],["como-funciona","Como funciona"],["garantia","Garantia"],["orcamento","Orçamento"],["depoimentos","Avaliações"],["achadinhos","Achadinhos"],["duvidas","Dúvidas"]];
+const PREMONT=[["basico","Escritório"],["gamer-entrada","Gamer"],["gamer-intermediario","Intermediário"],["monstro","MONSTRO"]];
+function renderPersonalizaChecks(){
+ const sb=$id("admSecoes");if(sb&&!sb.children.length)sb.innerHTML=SECOES.map(x=>'<label class="admin-check"><input type="checkbox" data-adm-secao="'+x[0]+'" checked> '+x[1]+"</label>").join("");
+ const pb=$id("admPreMontados");if(pb&&!pb.children.length)pb.innerHTML=PREMONT.map(x=>'<label class="admin-check"><input type="checkbox" data-adm-pre="'+x[0]+'" checked> '+x[1]+"</label>").join("");
+}
+function applyPersonaliza(cfg){
+ const p=(cfg&&cfg.personaliza)||{};
+ const h1=document.querySelector(".hero h1");
+ if(h1&&p.heroTitulo)h1.innerHTML=escA(p.heroTitulo).replace(/\n/g,"<br>");
+ const lead=document.querySelector(".hero p.lead");
+ if(lead&&p.heroTexto)lead.textContent=p.heroTexto;
+ if(p.cidades){document.querySelectorAll("dd").forEach(d=>{if(/Franca/.test(d.textContent)&&/Patroc/.test(d.textContent))d.textContent=p.cidades;});
+  document.querySelectorAll(".chip").forEach(c=>{if(/Franca e Patroc/.test(c.textContent))c.lastChild.textContent=p.cidades.replace("·","e");});}
+ const dias=Math.round(+p.garantiaDias);
+ if(dias>0){document.querySelectorAll("dd,.chip").forEach(d=>{if(/Garantia de 90 dias|90 dias na mão/.test(d.textContent))d.textContent=d.textContent.replace(/90 dias/,dias+" dias");});
+  const big=document.querySelector("#garantia .big");if(big)big.textContent=dias+" dias";}
+ const mo=Math.round(+p.maoObraMontagem);
+ if(mo>=1){window.__maoObraMontagem=mo;
+  document.querySelectorAll("#recomendacoes .price-big").forEach(e=>e.textContent="R$ "+mo);
+  if(window.__montadorPrecos){window.__montadorPrecos.aplicar();window.__montadorPrecos.precosPreMontados();}}
+ if(p.cor&&/^#[0-9a-fA-F]{6}$/.test(p.cor)){const r=document.documentElement.style;
+  r.setProperty("--accent",p.cor);r.setProperty("--mid",p.cor);r.setProperty("--neon-azul",p.cor);}
+ const links=p.links||{};
+ if(window.LINKS){["instagram","telegram","facebook","tiktok"].forEach(k=>{if(links[k])window.LINKS[k]=links[k];});}
+ document.querySelectorAll("footer nav a").forEach(a=>{
+  const t=a.textContent.trim().toLowerCase();
+  if(links[t])a.href=links[t];});
+ const secoes=p.secoes||{};
+ SECOES.forEach(x=>{const el=document.getElementById(x[0]);const show=secoes[x[0]]!==false;
+  if(el)el.style.display=show?"":"none";
+  document.querySelectorAll('a[href="#'+x[0]+'"]').forEach(a=>{if(a.closest("header,footer"))a.style.display=show?"":"none";});});
+ const pre=p.preMontados||{};
+ PREMONT.forEach(x=>{document.querySelectorAll('[data-config="'+x[0]+'"]').forEach(b=>{
+  const card=b.closest("article");if(card)card.style.display=pre[x[0]]===false?"none":"";});});
+}
+function applyDisplay(cfg){
+ const a=cfg.anuncio||{}, n=cfg.noticia||{};
+ applyPersonaliza(cfg);
+ const topo=$id("anuncioTopo");
+ if(topo){const show=!!(a.ativo&&a.texto);topo.classList.toggle("show",show);
+  topo.innerHTML=show?(a.link?'<a href="'+escA(a.link)+'" target="_blank" rel="noopener">'+escA(a.texto)+'</a>':escA(a.texto)):"";}
+ const card=$id("noticiaCard");
+ if(card){const show=!!(n.ativo&&(n.titulo||n.texto));card.classList.toggle("show",show);
+  $id("noticiaTitulo").textContent=n.titulo||"";$id("noticiaTexto").textContent=n.texto||"";
+  $id("noticiaData").textContent=n.data?new Date(n.data+"T12:00:00").toLocaleDateString("pt-BR"):"";}
+}
+function catalogo(){return window.__catalogoBase?window.__catalogoBase():[];}
+function renderPromoSelect(){const sel=$id("admPromoItem");if(!sel)return;const atual=sel.value;
+ sel.innerHTML=catalogo().map(x=>'<option value="'+escA(x.id)+'">'+escA(x.name)+" — R$ "+x.price+"</option>").join("");
+ if(atual)sel.value=atual;}
+function renderPromoLista(){const box=$id("admPromoLista");if(!box)return;
+ box.innerHTML=promosDraft.length?promosDraft.map((p,i)=>'<div class="promo-row"><span>'+escA((catalogo().find(x=>x.id===p.item)||{}).name||p.item)+" — "+(p.tipo==="fixo"?"R$ "+p.valor:p.valor+"% off")+(p.validade?" até "+escA(p.validade):"")+(p.ativo===false?" (pausada)":"")+'</span><span class="row-actions"><button type="button" class="admin-btn ghost" data-promo-toggle="'+i+'">'+(p.ativo===false?"Ativar":"Pausar")+'</button><button type="button" class="admin-btn danger" data-promo-del="'+i+'">Apagar</button></span></div>').join(""):"<p>Nenhuma promoção cadastrada.</p>";
+ box.querySelectorAll("[data-promo-toggle]").forEach(b=>b.onclick=()=>{const p=promosDraft[+b.dataset.promoToggle];p.ativo=p.ativo===false;renderPromoLista();});
+ box.querySelectorAll("[data-promo-del]").forEach(b=>b.onclick=()=>{if(confirm("Apagar esta promoção?")){promosDraft.splice(+b.dataset.promoDel,1);renderPromoLista();}});}
+function renderPrecoLista(){const box=$id("admPrecoLista");if(!box)return;const q=($id("admPrecoBusca").value||"").toLowerCase();
+ box.innerHTML=catalogo().filter(x=>x.name.toLowerCase().includes(q)).map(x=>'<div class="price-row"><span>'+escA(x.name)+'<br><small>tabela R$ '+x.basePrice+'</small></span><input type="number" min="1" step="1" data-preco="'+escA(x.id)+'" value="'+(precosDraft[x.id]!=null?precosDraft[x.id]:"")+'" placeholder="'+x.basePrice+'" aria-label="Preço de '+escA(x.name)+'"></div>').join("");
+ box.querySelectorAll("[data-preco]").forEach(inp=>inp.onchange=()=>{const v=Math.round(+inp.value);if(v>=1)precosDraft[inp.dataset.preco]=v;else delete precosDraft[inp.dataset.preco];renderPromoSelect();});}
+function renderExtraLista(){const box=$id("admExtraLista");if(!box)return;
+ box.innerHTML=extrasDraft.length?extrasDraft.map((x,i)=>'<div class="extra-row"><span>'+escA(x.nome)+" — R$ "+x.preco+'</span><span class="row-actions"><button type="button" class="admin-btn ghost" data-extra-edit="'+i+'">Editar</button><button type="button" class="admin-btn danger" data-extra-del="'+i+'">Apagar</button></span></div>').join(""):"<p>Nenhum serviço extra cadastrado.</p>";
+ box.querySelectorAll("[data-extra-edit]").forEach(b=>b.onclick=()=>{const x=extrasDraft[+b.dataset.extraEdit];editExtraId=x.id;
+  $id("admExtraNome").value=x.nome;$id("admExtraDesc").value=x.descricao||"";$id("admExtraPreco").value=x.preco;$id("admExtraCat").value=x.categoria||"sistema";$id("admExtraMO").checked=!!x.maoDeObra;});
+ box.querySelectorAll("[data-extra-del]").forEach(b=>b.onclick=()=>{if(confirm("Apagar este serviço extra do site?")){extrasDraft.splice(+b.dataset.extraDel,1);renderExtraLista();}});}
+function fillAdmin(cfg){
+ cfgAtual=cfg||{};
+ const a=cfgAtual.anuncio||{},n=cfgAtual.noticia||{};
+ $id("admAnuncioAtivo").checked=!!a.ativo;$id("admAnuncioTexto").value=a.texto||"";$id("admAnuncioLink").value=a.link||"";
+ $id("admNoticiaAtivo").checked=!!n.ativo;$id("admNoticiaTitulo").value=n.titulo||"";$id("admNoticiaTexto").value=n.texto||"";$id("admNoticiaData").value=n.data||"";
+ promosDraft=Array.isArray(cfgAtual.promos)?JSON.parse(JSON.stringify(cfgAtual.promos)):[];
+ precosDraft=(cfgAtual.precos&&typeof cfgAtual.precos==="object")?{...cfgAtual.precos}:{};
+ extrasDraft=Array.isArray(cfgAtual.servicos)?JSON.parse(JSON.stringify(cfgAtual.servicos)):[];
+ renderPromoSelect();renderPromoLista();renderPrecoLista();renderExtraLista();
+ renderPersonalizaChecks();
+ const p=cfgAtual.personaliza||{},lk=p.links||{};
+ $id("admHeroTitulo").value=p.heroTitulo||"";$id("admHeroTexto").value=p.heroTexto||"";
+ $id("admCidades").value=p.cidades||"";$id("admGarantiaDias").value=p.garantiaDias||"";
+ $id("admMaoObra").value=p.maoObraMontagem||"";if(p.cor)$id("admCor").value=p.cor;
+ $id("admLinkInstagram").value=lk.instagram||"";$id("admLinkTelegram").value=lk.telegram||"";
+ $id("admLinkFacebook").value=lk.facebook||"";$id("admLinkTiktok").value=lk.tiktok||"";
+ $id("admLinkYoutube").value=lk.youtube||"";
+ document.querySelectorAll("[data-adm-secao]").forEach(c=>c.checked=(p.secoes||{})[c.dataset.admSecao]!==false);
+ document.querySelectorAll("[data-adm-pre]").forEach(c=>c.checked=(p.preMontados||{})[c.dataset.admPre]!==false);
+}
+function collectCfg(){
+ const precos={};Object.keys(precosDraft).forEach(k=>{const v=Math.round(+precosDraft[k]);if(v>=1)precos[k]=v;});
+ return {horarios:window.__lerHorariosAdmin(),anuncio:{ativo:$id("admAnuncioAtivo").checked,texto:$id("admAnuncioTexto").value.trim(),link:$id("admAnuncioLink").value.trim()},
+ noticia:{ativo:$id("admNoticiaAtivo").checked,titulo:$id("admNoticiaTitulo").value.trim(),texto:$id("admNoticiaTexto").value.trim(),data:$id("admNoticiaData").value},
+ promos:promosDraft,precos:precos,servicos:extrasDraft,
+ personaliza:{heroTitulo:$id("admHeroTitulo").value.trim(),heroTexto:$id("admHeroTexto").value.trim(),
+  cidades:$id("admCidades").value.trim(),garantiaDias:Math.round(+$id("admGarantiaDias").value)||"",
+  maoObraMontagem:Math.round(+$id("admMaoObra").value)||"",cor:$id("admCor").value,
+  links:{instagram:$id("admLinkInstagram").value.trim(),telegram:$id("admLinkTelegram").value.trim(),
+   facebook:$id("admLinkFacebook").value.trim(),tiktok:$id("admLinkTiktok").value.trim(),youtube:$id("admLinkYoutube").value.trim()},
+  secoes:Object.fromEntries(Array.from(document.querySelectorAll("[data-adm-secao]")).map(c=>[c.dataset.admSecao,c.checked])),
+  preMontados:Object.fromEntries(Array.from(document.querySelectorAll("[data-adm-pre]")).map(c=>[c.dataset.admPre,c.checked]))},
+ atualizadoEm:new Date().toISOString()};
+}
+function applyCfg(cfg){applyDisplay(cfg);if(window.__applyCatalogConfig)window.__applyCatalogConfig(cfg);
+ if(cfg.horarios&&window.__horariosValidos(cfg.horarios))window.__applyHours(cfg.horarios);renderPromoSelect();}
+$id("admPromoAdd").onclick=()=>{const item=$id("admPromoItem").value,tipo=$id("admPromoTipo").value,valor=Math.round(+$id("admPromoValor").value);
+ if(!item||!(valor>=1)){status("Escolhe o serviço e um valor de promoção válido.",true);return;}
+ promosDraft=promosDraft.filter(p=>p.item!==item);
+ promosDraft.push({item,tipo,valor,selo:$id("admPromoSelo").value.trim()||"Promoção",validade:$id("admPromoValidade").value,ativo:true});
+ renderPromoLista();status("Promoção adicionada na prévia. Salva e publica pra valer pra todo mundo.");};
+$id("admPrecoBusca").oninput=renderPrecoLista;
+$id("admExtraAdd").onclick=()=>{const nome=$id("admExtraNome").value.trim(),preco=Math.round(+$id("admExtraPreco").value);
+ if(nome.length<3||!(preco>=1)){status("Preenche nome e preço do serviço.",true);return;}
+ const id=editExtraId||("extra-"+nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
+ const item={id,nome,descricao:$id("admExtraDesc").value.trim(),preco,categoria:$id("admExtraCat").value,maoDeObra:$id("admExtraMO").checked,extra:true};
+ const ix=extrasDraft.findIndex(x=>x.id===id);if(ix>=0)extrasDraft[ix]=item;else extrasDraft.push(item);
+ editExtraId=null;$id("admExtraNome").value="";$id("admExtraDesc").value="";$id("admExtraPreco").value="";$id("admExtraMO").checked=false;
+ renderExtraLista();status("Serviço salvo na prévia. Salva e publica pra entrar no site.");};
+$id("admPreverTudo").onclick=()=>{const cfg=collectCfg();applyCfg(cfg);status("Pré-visualizando tudo no site (ainda não salvou). Fecha o admin pra ver.");};
+async function salvarTudo(){
+ if(!auth.currentUser){status("Entra no admin primeiro pra publicar pra todo mundo.",true);return;}
+ const cfg=collectCfg();
+ if(!window.__horariosValidos(cfg.horarios)){status("Confere os horários: fechamento depois da abertura.",true);return;}
+ const btn=$id("admSalvarTudo");btn.disabled=true;
+ try{await setDoc(configRef,cfg,{merge:true});applyCfg(cfg);fillAdmin(cfg);
+  status("Tudo salvo e publicado! Horários, anúncio, notícia, promoções, preços e serviços já valem pra todo visitante.");
+ }catch(e){status("Não deu pra salvar no Firebase. Confere login e regras de segurança/UID.",true);}
+ finally{btn.disabled=!auth.currentUser;}
+}
+$id("admSalvarTudo").onclick=salvarTudo;
+/* moderação de avaliações: só admin logado, com confirmação */
+function renderAdminReviews(docs){
+ const box=$id("admReviewsLista");if(!box)return;
+ if(!docs.length){box.innerHTML="<p>Nenhuma avaliação.</p>";return;}
+ box.innerHTML=docs.map(d=>{const a=d.data();const oculta=a.oculta===true;
+  return '<div class="extra-row"><span><b>'+escA(a.nome||"Cliente")+"</b> — "+escA(a.nota||0)+"★"+(oculta?" (oculta)":"")+"<br>"+escA(a.comentario||"")+'</span><span class="row-actions">'
+  +'<button type="button" class="admin-btn ghost" data-review-hide="'+d.id+'" '+(auth.currentUser?"":"disabled")+">"+(oculta?"Mostrar":"Ocultar")+"</button>"
+  +'<button type="button" class="admin-btn danger" data-review-del="'+d.id+'" '+(auth.currentUser?"":"disabled")+">Apagar</button></span></div>";}).join("")
+  +(auth.currentUser?"":"<p>Entra no admin pra ocultar/apagar avaliação ofensiva ou spam.</p>");
+ box.querySelectorAll("[data-review-hide]").forEach(b=>b.onclick=async()=>{
+  if(!auth.currentUser){status("Só admin logado pode moderar avaliação.",true);return;}
+  const d=docs.find(x=>x.id===b.dataset.reviewHide);const oculta=d.data().oculta===true;
+  if(!confirm(oculta?"Mostrar esta avaliação de novo no site?":"Ocultar esta avaliação do site? Dá pra mostrar de novo depois."))return;
+  try{await updateDoc(doc(db,"avaliacoes",d.id),{oculta:!oculta});status(oculta?"Avaliação mostrada de novo.":"Avaliação ocultada do site.");}
+  catch(e){status("Não deu pra ocultar. A regra do Firebase precisa permitir update só pro seu UID de admin.",true);}});
+ box.querySelectorAll("[data-review-del]").forEach(b=>b.onclick=async()=>{
+  if(!auth.currentUser){status("Só admin logado pode apagar avaliação.",true);return;}
+  const d=docs.find(x=>x.id===b.dataset.reviewDel);
+  if(!confirm("Apagar DEFINITIVAMENTE a avaliação de "+(d.data().nome||"Cliente")+"? Isso não tem volta. Se for só spam/ofensa, prefere Ocultar."))return;
+  try{await deleteDoc(doc(db,"avaliacoes",d.id));status("Avaliação apagada definitivamente.");}
+  catch(e){status("Não deu pra apagar. A regra do Firebase precisa permitir delete só pro seu UID de admin.",true);}});
+}
+try{onSnapshot(query(collection(db,"avaliacoes"),orderBy("criadoEm","desc"),limit(50)),
+ snap=>renderAdminReviews(snap.docs),
+ ()=>{const box=$id("admReviewsLista");if(box)box.innerHTML="<p>Não deu pra carregar as avaliações pra moderação.</p>";});}catch(e){}
+
 /* horarios publicados valem pra todo visitante; cache local cobre offline */
 try {
   onSnapshot(configRef, (snap) => {
     const data = snap.exists() ? snap.data() : null;
-    if (data && window.__horariosValidos && window.__horariosValidos(data.horarios)) {
-      try { localStorage.setItem("infotecef-horarios", JSON.stringify(data.horarios)); } catch(e) {}
-      if (window.__applyHours) window.__applyHours(data.horarios);
+    if (data) {
+      if (window.__horariosValidos && window.__horariosValidos(data.horarios)) {
+        try { localStorage.setItem("infotecef-horarios", JSON.stringify(data.horarios)); } catch(e) {}
+      }
+      applyCfg(data); fillAdmin(data);
     }
   }, () => { /* sem leitura publica ainda: fica cache/padrao */ });
 } catch(e) {}
@@ -2177,10 +2369,10 @@ const btnSair = document.getElementById("admSair");
 onAuthStateChanged(auth, (user) => {
   if (user) {
     loginState.textContent = "Logado como " + (user.email || "admin") + ". Já pode salvar e publicar.";
-    btnSalvar.disabled = false; btnSair.hidden = false; btnEntrar.hidden = true;
+    btnSalvar.disabled = false; document.getElementById("admSalvarTudo").disabled=false; btnSair.hidden = false; btnEntrar.hidden = true; document.querySelectorAll("[data-review-hide],[data-review-del]").forEach(b=>b.disabled=false);
   } else {
     loginState.textContent = "Você não está logado.";
-    btnSalvar.disabled = true; btnSair.hidden = true; btnEntrar.hidden = false;
+    btnSalvar.disabled = true; document.getElementById("admSalvarTudo").disabled=true; btnSair.hidden = true; btnEntrar.hidden = false; document.querySelectorAll("[data-review-hide],[data-review-del]").forEach(b=>b.disabled=true);
   }
 });
 btnEntrar.addEventListener("click", async () => {
@@ -2205,20 +2397,320 @@ btnEntrar.addEventListener("click", async () => {
 btnSair.addEventListener("click", async () => {
   try { await signOut(auth); status("Saiu do admin."); } catch(e) { status("Não deu pra sair agora.", true); }
 });
-btnSalvar.addEventListener("click", async () => {
-  if (!auth.currentUser) { status("Entra no admin primeiro pra publicar pra todo mundo.", true); return; }
-  const h = window.__lerHorariosAdmin ? window.__lerHorariosAdmin() : null;
-  if (!h || !window.__horariosValidos(h)) { status("Confere os horários: o fechamento tem que ser depois da abertura.", true); return; }
-  btnSalvar.disabled = true;
-  try {
-    await setDoc(configRef, { horarios: h }, { merge: true });
-    try { localStorage.setItem("infotecef-horarios", JSON.stringify(h)); } catch(e) {}
-    if (window.__applyHours) window.__applyHours(h);
-    status("Horários salvos e publicados! Já vale pra todo visitante do site.");
-  } catch (err) {
-    status("Não deu pra salvar no Firebase. Quase sempre é a regra de segurança/UID da ativação — confere o passo a passo. Neste aparelho, usa Salvar só neste aparelho por enquanto.", true);
-  } finally { btnSalvar.disabled = !auth.currentUser; }
-});
+btnSalvar.addEventListener("click", salvarTudo);
+</script>
+<script id="montador-compatibilidade">
+(function(){
+"use strict";
+function sel(i){return document.querySelector('[data-piece="'+i+'"]');}
+function sock(x){var m=(x||"").match(/AM4|AM5|LGA1700|LGA1851/);return m?m[0]:"";}
+function ramType(x){x=x||"";return x.indexOf("DDR5")>=0?"DDR5":x.indexOf("DDR4")>=0?"DDR4":"";}
+function generic(x){return !x||x.indexOf("Já tenho")===0||x.indexOf("Quero trocar")===0;}
+function cpuRam(cpu){var s=sock(cpu);if(s==="AM4")return["DDR4"];if(s==="AM5"||s==="LGA1851")return["DDR5"];if(s==="LGA1700")return["DDR4","DDR5"];return[];}
+function cpuIgpu(cpu){cpu=cpu||"";
+ if(/vídeo integrado/.test(cpu))return true;
+ if(/AM5/.test(cpu)&&!/7500F|8400F|8700F/.test(cpu))return true;
+ if(/LGA1700|LGA1851/.test(cpu)&&!/F\s*\(/.test(cpu))return true;
+ return false;}
+function semCoolerBox(cpu){return /(?:X3D|KF|K|F|X)\s*\(/.test(cpu||"")&&!/9700X/.test(cpu||"");}
+function cpuWatt(cpu){cpu=cpu||"";
+ if(/14900|13900|285K|9950|7950/.test(cpu))return 250;
+ if(/14700|13700|9900|7900X|265K|12700K/.test(cpu))return 190;
+ if(/9800X3D|7800X3D|9700X|7700X|9600X|7600X|245K|14600|13600|5800X|5700X3D|5950|5900/.test(cpu))return 140;
+ return 90;}
+function boardFF(x){if(!x||generic(x))return"";if(/[A-Z][0-9]{3}I\b/.test(x))return"ITX";
+ return /[A-Z][0-9]{3}M\b/.test(x)?"mATX":"ATX";}
+var CASE_META={
+"Gabinete mid tower airflow (frente mesh)":{ff:["ATX","mATX","ITX"],rad:360,air:160,gpu:330,psu:"ATX",psuLen:180,hd35:true},
+"Gabinete mid tower vidro temperado":{ff:["ATX","mATX","ITX"],rad:240,air:155,gpu:320,psu:"ATX",psuLen:170,hd35:true},
+"Gabinete aquário vidro panorâmico":{ff:["ATX","mATX","ITX"],rad:360,air:160,gpu:360,psu:"ATX",psuLen:180,hd35:false},
+"Gabinete mini tower mATX":{ff:["mATX","ITX"],rad:240,air:150,gpu:300,psu:"ATX",psuLen:160,hd35:true},
+"Gabinete mini-ITX compacto":{ff:["ITX"],rad:120,air:70,gpu:200,psu:"SFX",psuLen:130,hd35:false},
+"Gabinete full tower":{ff:["ATX","mATX","ITX"],rad:420,air:180,gpu:420,psu:"ATX",psuLen:220,hd35:true},
+"Gabinete Montech X3 Mesh":{ff:["ATX","mATX","ITX"],rad:240,air:160,gpu:320,psu:"ATX",psuLen:170,hd35:true},
+"Gabinete Husky mid tower":{ff:["ATX","mATX","ITX"],rad:240,air:155,gpu:320,psu:"ATX",psuLen:170,hd35:true},
+"Gabinete Gamemax mid tower":{ff:["ATX","mATX","ITX"],rad:240,air:155,gpu:320,psu:"ATX",psuLen:170,hd35:true},
+"Gabinete Pichau mid tower":{ff:["ATX","mATX","ITX"],rad:240,air:155,gpu:320,psu:"ATX",psuLen:170,hd35:true},
+"Gabinete Corsair 4000D Airflow":{ff:["ATX","mATX","ITX"],rad:360,air:170,gpu:360,psu:"ATX",psuLen:180,hd35:true},
+"Gabinete NZXT H5 Flow":{ff:["ATX","mATX","ITX"],rad:280,air:165,gpu:365,psu:"ATX",psuLen:180,hd35:true},
+"Gabinete NZXT H7 Flow":{ff:["ATX","mATX","ITX"],rad:360,air:185,gpu:400,psu:"ATX",psuLen:200,hd35:true},
+"Gabinete Lian Li Lancool 216":{ff:["ATX","mATX","ITX"],rad:360,air:180,gpu:392,psu:"ATX",psuLen:200,hd35:true},
+"Gabinete DeepCool CH370":{ff:["mATX","ITX"],rad:360,air:165,gpu:330,psu:"ATX",psuLen:170,hd35:true},
+"Gabinete DeepCool CH560":{ff:["ATX","mATX","ITX"],rad:360,air:175,gpu:380,psu:"ATX",psuLen:180,hd35:true},
+"Gabinete Cooler Master TD500 Mesh":{ff:["ATX","mATX","ITX"],rad:360,air:165,gpu:340,psu:"ATX",psuLen:180,hd35:true}};
+var COOLER_META={
+"Cooler box do processador":{air:60,cap:95},"Cooler torre 90mm":{air:120,cap:110},
+"Cooler torre 120mm":{air:155,cap:170},"Cooler torre 120mm dual tower":{air:160,cap:230},
+"DeepCool AG400":{air:150,cap:150},"DeepCool AK400":{air:155,cap:170},
+"DeepCool AK620":{air:160,cap:240},"Thermalright Peerless Assassin 120":{air:157,cap:240},
+"Water cooler 120mm":{rad:120,cap:160},"Water cooler 240mm":{rad:240,cap:260},
+"Water cooler 280mm":{rad:280,cap:290},"Water cooler 360mm":{rad:360,cap:320},
+"Water cooler 420mm":{rad:420,cap:350}};
+function caseMeta(x){return CASE_META[x]||null;}
+function coolerMeta(x){return COOLER_META[x]||null;}
+function gpuMeta(x){x=x||"";if(!x||generic(x)||x.indexOf("integrado")>=0)return{len:0,w:450,conn:""};
+ if(/5090/.test(x))return{len:360,w:1000,conn:"16 pinos ATX 3.1"};
+ if(/4090/.test(x))return{len:360,w:850,conn:"16 pinos ATX 3.1"};
+ if(/5080/.test(x))return{len:340,w:850,conn:"16 pinos ATX 3.1"};
+ if(/4080|4070 Ti Super|5070 Ti/.test(x))return{len:330,w:750,conn:"16 pinos ATX 3.1"};
+ if(/7900 XTX|7900 XT/.test(x))return{len:330,w:850,conn:"2x 8 pinos"};
+ if(/9070 XT|7800 XT|7900 GRE|4070 Super/.test(x))return{len:320,w:750,conn:"8 pinos"};
+ if(/4070|7700 XT|9060 XT|5070|5060 Ti/.test(x))return{len:300,w:650,conn:"8 pinos"};
+ if(/4060|7600|6700|B580|5060/.test(x))return{len:280,w:550,conn:"8 pinos"};
+ return{len:240,w:500,conn:"8 pinos"};}
+function psuWatt(x){var m=(x||"").match(/(\d+)W/);return m?Number(m[1]):0;}
+function psuFormato(x){return (x||"").indexOf("SFX")>=0?"SFX":"ATX";}
+function psuLen(x){var w=psuWatt(x);if(psuFormato(x)==="SFX")return 125;
+ if(w>=1200)return 180;if(w>=1000)return 170;if(w>=850)return 160;return 150;}
+function psuMinima(gpu,cpu){var w=gpuMeta(gpu).w;
+ if(cpu&&!generic(cpu)&&cpuWatt(cpu)>=190)w+=100;return w;}
+function psuServe(psu,gpu,cpu){if(!psu||generic(psu))return true;
+ if(psuWatt(psu)<psuMinima(gpu,cpu))return false;
+ if(gpuMeta(gpu).conn.indexOf("16 pinos")>=0&&psu.indexOf("ATX 3.1")<0)return false;return true;}
+function boardNvmeGen(x){x=x||"";if(/A520|B450|H610/.test(x))return 3;
+ if(/B850|X670|X870|Z890/.test(x))return 5;return 4;}
+function storageGen(x){var m=(x||"").match(/Gen([345])/);return m?Number(m[1]):0;}
+function ramGB(x){var m=(x||"").match(/^(\d+)GB/);return m?Number(m[1]):0;}
+var PRECO_DATA="18/12/2026";
+var PRECOS={
+"AMD Ryzen 5 5500 (AM4)":600,"AMD Ryzen 5 5600 (AM4)":750,"AMD Ryzen 5 5600G (AM4, vídeo integrado)":1100,
+"AMD Ryzen 5 5600GT (AM4, vídeo integrado)":1150,"AMD Ryzen 5 5600X (AM4)":1199,"AMD Ryzen 7 5700 (AM4)":1100,
+"AMD Ryzen 7 5700G (AM4, vídeo integrado)":1400,"AMD Ryzen 7 5700X (AM4)":950,"AMD Ryzen 7 5700X3D (AM4)":1800,
+"AMD Ryzen 7 5800X (AM4)":1300,"AMD Ryzen 9 5900X (AM4)":1900,"AMD Ryzen 9 5950X (AM4)":2600,
+"AMD Ryzen 5 7500F (AM5)":1100,"AMD Ryzen 5 7600 (AM5)":1250,"AMD Ryzen 5 7600X (AM5)":1400,
+"AMD Ryzen 5 8400F (AM5)":950,"AMD Ryzen 5 8500G (AM5, vídeo integrado)":1200,"AMD Ryzen 5 8600G (AM5, vídeo integrado)":1500,
+"AMD Ryzen 7 7700 (AM5)":1700,"AMD Ryzen 7 7700X (AM5)":1850,"AMD Ryzen 7 7800X3D (AM5)":2300,
+"AMD Ryzen 7 8700G (AM5, vídeo integrado)":1900,"AMD Ryzen 7 8700F (AM5)":1400,"AMD Ryzen 9 7900 (AM5)":2400,
+"AMD Ryzen 9 7900X (AM5)":2600,"AMD Ryzen 9 7950X (AM5)":3400,"AMD Ryzen 9 7950X3D (AM5)":3800,
+"AMD Ryzen 5 9600X (AM5)":1500,"AMD Ryzen 7 9700X (AM5)":1900,"AMD Ryzen 7 9800X3D (AM5)":2400,
+"AMD Ryzen 9 9900X (AM5)":3000,"AMD Ryzen 9 9900X3D (AM5)":3600,"AMD Ryzen 9 9950X (AM5)":4200,"AMD Ryzen 9 9950X3D (AM5)":4800,
+"Intel Core i3-12100F (LGA1700)":650,"Intel Core i3-12100 (LGA1700)":750,"Intel Core i5-12400F (LGA1700)":850,
+"Intel Core i5-12400 (LGA1700)":950,"Intel Core i5-12600KF (LGA1700)":1300,"Intel Core i7-12700 (LGA1700)":1700,
+"Intel Core i7-12700K (LGA1700)":1900,"Intel Core i5-13400F (LGA1700)":1200,"Intel Core i5-13400 (LGA1700)":1300,
+"Intel Core i5-13600KF (LGA1700)":1800,"Intel Core i7-13700K (LGA1700)":2400,"Intel Core i9-13900K (LGA1700)":3400,
+"Intel Core i3-14100F (LGA1700)":800,"Intel Core i5-14400F (LGA1700)":1100,"Intel Core i5-14600KF (LGA1700)":2000,
+"Intel Core i7-14700K (LGA1700)":2600,"Intel Core i9-14900K (LGA1700)":3800,
+"Intel Core Ultra 5 225F (LGA1851)":1300,"Intel Core Ultra 5 245KF (LGA1851)":1900,"Intel Core Ultra 5 245K (LGA1851)":2000,
+"Intel Core Ultra 7 265KF (LGA1851)":2600,"Intel Core Ultra 7 265K (LGA1851)":2700,"Intel Core Ultra 9 285K (LGA1851)":4200,
+"Placa-mãe A520M (AM4, DDR4)":400,"Placa-mãe B450M (AM4, DDR4)":450,"Placa-mãe B550M (AM4, DDR4)":699,
+"Placa-mãe B550 (AM4, DDR4)":800,"Placa-mãe X570 (AM4, DDR4)":1300,"Placa-mãe A620M (AM5, DDR5)":700,
+"Placa-mãe A620I (AM5, DDR5)":950,"Placa-mãe B650I (AM5, DDR5)":1300,"Placa-mãe B650M (AM5, DDR5)":950,
+"Placa-mãe B650 (AM5, DDR5)":1100,"Placa-mãe B850M (AM5, DDR5)":1200,"Placa-mãe B850 (AM5, DDR5)":1350,
+"Placa-mãe X670 (AM5, DDR5)":1600,"Placa-mãe X670E (AM5, DDR5)":1900,"Placa-mãe X870 (AM5, DDR5)":1900,
+"Placa-mãe X870E (AM5, DDR5)":2400,"Placa-mãe H610M (LGA1700, DDR4)":500,"Placa-mãe B660M (LGA1700, DDR4)":700,
+"Placa-mãe B760M (LGA1700, DDR4)":800,"Placa-mãe B760M (LGA1700, DDR5)":850,"Placa-mãe B760I (LGA1700, DDR5)":1200,
+"Placa-mãe B760 (LGA1700, DDR5)":1000,"Placa-mãe Z690 (LGA1700, DDR4)":1200,"Placa-mãe Z690 (LGA1700, DDR5)":1300,
+"Placa-mãe Z790 (LGA1700, DDR4)":1500,"Placa-mãe Z790 (LGA1700, DDR5)":1600,"Placa-mãe B860M (LGA1851, DDR5)":1100,
+"Placa-mãe B860 (LGA1851, DDR5)":1300,"Placa-mãe Z890 (LGA1851, DDR5)":2200,
+"8GB DDR4 3200MHz (1x8GB)":500,"16GB DDR4 3200MHz (2x8GB)":790,"16GB DDR4 3600MHz (2x8GB)":850,
+"32GB DDR4 3200MHz (2x16GB)":1500,"32GB DDR4 3600MHz (2x16GB)":1600,"64GB DDR4 3200MHz (2x32GB)":2900,
+"16GB DDR5 5200MHz (2x8GB)":1750,"16GB DDR5 5600MHz (2x8GB)":1899,"32GB DDR5 5200MHz (2x16GB)":3400,
+"32GB DDR5 5600MHz (2x16GB)":3600,"32GB DDR5 6000MHz EXPO/XMP (2x16GB)":4300,"32GB DDR5 6400MHz (2x16GB)":4600,
+"64GB DDR5 5600MHz (2x32GB)":6800,"64GB DDR5 6000MHz (2x32GB)":7600,"96GB DDR5 5600MHz (2x48GB)":9800,
+"128GB DDR5 5600MHz (2x64GB)":12500,
+"SSD NVMe 500GB Gen3":650,"SSD NVMe 1TB Gen3":1100,"SSD NVMe 500GB Gen4":700,"SSD NVMe 1TB Gen4":1100,
+"SSD NVMe 2TB Gen4":2000,"SSD NVMe 4TB Gen4":3800,"SSD NVMe 1TB Gen5":1600,"SSD NVMe 2TB Gen5":2900,
+"SSD NVMe 4TB Gen5":5400,"SSD SATA 480GB":550,"SSD SATA 960GB/1TB":950,"SSD SATA 2TB":1700,
+"HD 1TB 7200rpm":450,"HD 2TB 7200rpm":550,"HD 4TB":800,"HD 8TB":1400,
+"Vídeo integrado do processador":0,"GeForce RTX 3050 6GB":1600,"GeForce RTX 3050 8GB":1900,
+"GeForce RTX 3060 12GB":2500,"GeForce RTX 4060 8GB":3300,"GeForce RTX 4060 Ti 8GB":3800,
+"GeForce RTX 4060 Ti 16GB":4500,"GeForce RTX 4070 12GB":5200,"GeForce RTX 4070 Super 12GB":5800,
+"GeForce RTX 4070 Ti Super 16GB":7200,"GeForce RTX 4080 Super 16GB":9000,"GeForce RTX 4090 24GB":14000,
+"GeForce RTX 5060 8GB":4199,"GeForce RTX 5060 Ti 8GB":4800,"GeForce RTX 5060 Ti 16GB":5600,
+"GeForce RTX 5070 12GB":6500,"GeForce RTX 5070 Ti 16GB":8500,"GeForce RTX 5080 16GB":11500,
+"GeForce RTX 5090 32GB":22000,"Radeon RX 6600 8GB":1800,"Radeon RX 6650 XT 8GB":2000,
+"Radeon RX 6700 XT 12GB":2400,"Radeon RX 7600 8GB":2200,"Radeon RX 7600 XT 16GB":2600,
+"Radeon RX 7700 XT 12GB":3200,"Radeon RX 7800 XT 16GB":4200,"Radeon RX 7900 GRE 16GB":4800,
+"Radeon RX 7900 XT 20GB":6000,"Radeon RX 7900 XTX 24GB":7200,"Radeon RX 9060 XT 8GB":3800,
+"Radeon RX 9060 XT 16GB":4782,"Radeon RX 9070 16GB":6500,"Radeon RX 9070 XT 16GB":7500,
+"Intel Arc B570 10GB":2000,"Intel Arc B580 12GB":2300,
+"Fonte 450W 80 Plus Bronze":250,"Fonte 500W 80 Plus Bronze":280,"Fonte 550W 80 Plus Bronze":320,
+"Fonte 600W 80 Plus Bronze":350,"Fonte 650W 80 Plus Bronze":380,"Fonte 650W 80 Plus Gold modular":480,
+"Fonte 750W 80 Plus Bronze":450,"Fonte 750W 80 Plus Gold modular":580,
+"Fonte 850W 80 Plus Gold modular ATX 3.1":750,"Fonte 1000W 80 Plus Gold modular ATX 3.1":950,
+"Fonte 1200W 80 Plus Platinum modular ATX 3.1":1300,"Fonte SFX 650W 80 Plus Gold":600,
+"Fonte SFX 750W 80 Plus Gold":700,"Fonte SFX 850W 80 Plus Gold":850,
+"Gabinete mid tower airflow (frente mesh)":300,"Gabinete mid tower vidro temperado":350,
+"Gabinete aquário vidro panorâmico":450,"Gabinete mini tower mATX":250,"Gabinete mini-ITX compacto":350,
+"Gabinete full tower":700,"Gabinete Montech X3 Mesh":350,"Gabinete Husky mid tower":300,
+"Gabinete Gamemax mid tower":300,"Gabinete Pichau mid tower":300,"Gabinete Corsair 4000D Airflow":650,
+"Gabinete NZXT H5 Flow":600,"Gabinete NZXT H7 Flow":900,"Gabinete Lian Li Lancool 216":800,
+"Gabinete DeepCool CH370":450,"Gabinete DeepCool CH560":650,"Gabinete Cooler Master TD500 Mesh":600,
+"Cooler box do processador":0,"Cooler torre 90mm":90,"Cooler torre 120mm":150,
+"Cooler torre 120mm dual tower":220,"DeepCool AG400":130,"DeepCool AK400":180,"DeepCool AK620":320,
+"Thermalright Peerless Assassin 120":300,"Water cooler 120mm":250,"Water cooler 240mm":400,
+"Water cooler 280mm":500,"Water cooler 360mm":650,"Water cooler 420mm":850,
+"Kit 3 ventoinhas 120mm":120,"Kit 5 ventoinhas 120mm ARGB":200};
+function precoDe(x){return Object.prototype.hasOwnProperty.call(PRECOS,x)?PRECOS[x]:null;}
+function brl(v){return "R$ "+v.toLocaleString("pt-BR");}
+function maoObra(){var v=Math.round(+window.__maoObraMontagem);return v>=1?v:200;}
+function motivo(i,v,s){
+ if(generic(v))return "";
+ var cpu=s[0],board=s[1],ram=s[2],sto=s[3],gpu=s[4],psu=s[5],caso=s[6],cool=s[7];
+ var g=caseMeta(caso),cm=coolerMeta(cool);
+ if(i===0){
+  if(board&&!generic(board)&&sock(board)!==sock(v))return "placa é "+sock(board);
+  if(ram&&!generic(ram)&&cpuRam(v).indexOf(ramType(ram))<0)return "memória é "+ramType(ram);
+  if(gpu&&gpu.indexOf("integrado")>=0&&!cpuIgpu(v))return "sem vídeo integrado";
+  if(cool&&cool.indexOf("Cooler box")===0&&semCoolerBox(v))return "não acompanha cooler box";
+  if(cm&&cpuWatt(v)>cm.cap)return "cooler escolhido não aguenta esse processador";
+  if(psu&&!generic(psu)&&gpu&&!generic(gpu)&&!psuServe(psu,gpu,v))return "fonte escolhida fica fraca com essa CPU+GPU";
+ }
+ if(i===1){
+  if(cpu&&!generic(cpu)&&sock(cpu)!==sock(v))return "processador é "+sock(cpu);
+  if(ram&&!generic(ram)&&ramType(v)!==ramType(ram))return "memória é "+ramType(ram);
+  if(g&&g.ff.indexOf(boardFF(v))<0)return "placa "+boardFF(v)+" não cabe no gabinete";
+  if(ram&&ramGB(ram)>96&&!/X670E|X870E|Z790|Z890/.test(v))return "placa não suporta "+ramGB(ram)+"GB";
+ }
+ if(i===2){
+  if(cpu&&!generic(cpu)&&cpuRam(cpu).indexOf(ramType(v))<0)return "processador usa "+cpuRam(cpu).join("/");
+  if(board&&!generic(board)&&ramType(board)!==ramType(v))return "placa usa "+ramType(board);
+  if(board&&ramGB(v)>96&&!/X670E|X870E|Z790|Z890/.test(board))return "placa não suporta "+ramGB(v)+"GB";
+ }
+ if(i===3){ if(g&&v.indexOf("HD ")===0&&!g.hd35)return "gabinete sem baia 3,5\" pra HD"; }
+ if(i===4){ var gm=gpuMeta(v);
+  if(v.indexOf("integrado")>=0&&cpu&&!generic(cpu)&&!cpuIgpu(cpu))return "processador sem vídeo integrado";
+  if(g&&gm.len>g.gpu)return "GPU ~"+gm.len+"mm não cabe (gabinete até "+g.gpu+"mm)";
+  if(psu&&!generic(psu)&&!psuServe(psu,v,cpu))return "fonte escolhida é fraca/sem conector pra essa GPU";
+ }
+ if(i===5){
+  if(g&&psuFormato(v)!==g.psu)return "gabinete pede fonte "+g.psu;
+  if(g&&psuLen(v)>g.psuLen)return "fonte ~"+psuLen(v)+"mm não cabe (gabinete até "+g.psuLen+"mm)";
+  if(gpu&&!generic(gpu)&&!psuServe(v,gpu,cpu))return "fraca pra GPU: mínimo "+psuMinima(gpu,cpu)+"W"+(gpuMeta(gpu).conn?" + "+gpuMeta(gpu).conn:"");
+ }
+ if(i===6){ var cg=caseMeta(v);if(!cg)return "";
+  if(board&&!generic(board)&&cg.ff.indexOf(boardFF(board))<0)return "não aceita placa "+boardFF(board);
+  if(cm&&cm.rad&&cg.rad<cm.rad)return "radiador "+cm.rad+"mm não cabe (até "+cg.rad+"mm)";
+  if(cm&&cm.air&&cg.air<cm.air)return "cooler torre ~"+cm.air+"mm não cabe (até "+cg.air+"mm)";
+  if(gpu&&!generic(gpu)&&gpuMeta(gpu).len>cg.gpu)return "GPU ~"+gpuMeta(gpu).len+"mm não cabe (até "+cg.gpu+"mm)";
+  if(psu&&!generic(psu)&&psuFormato(psu)!==cg.psu)return "fonte escolhida é "+psuFormato(psu)+", gabinete pede "+cg.psu;
+  if(psu&&!generic(psu)&&psuLen(psu)>cg.psuLen)return "fonte ~"+psuLen(psu)+"mm não cabe (até "+cg.psuLen+"mm)";
+  if(sto&&sto.indexOf("HD ")===0&&!cg.hd35)return "sem baia 3,5\" pro HD escolhido";
+ }
+ if(i===7){ var m=coolerMeta(v);
+  if(v.indexOf("Cooler box")===0&&cpu&&!generic(cpu)&&semCoolerBox(cpu))return "processador não acompanha cooler box";
+  if(m&&cpu&&!generic(cpu)&&cpuWatt(cpu)>m.cap)return "não aguenta esse processador (confira TDP)";
+  if(g&&m&&m.rad&&g.rad<m.rad)return "radiador "+m.rad+"mm não cabe no gabinete (até "+g.rad+"mm)";
+  if(g&&m&&m.air&&g.air<m.air)return "torre ~"+m.air+"mm não cabe no gabinete (até "+g.air+"mm)";
+ }
+ return "";
+}
+function rotulo(i,o){
+ var v=o.value;
+ if(!v)return "Me ajuda a escolher";
+ if(generic(v))return v;
+ var p=precoDe(v),preco=p===null?"":(p===0?"incluso · ":brl(p)+" · ");
+ var extra="";
+ if(i===1)extra=" — "+boardFF(v);
+ if(i===6){var g=caseMeta(v);if(g)extra=" — placa "+g.ff.join("/")+", GPU até "+g.gpu+"mm, fonte "+g.psu+", radiador até "+g.rad+"mm";}
+ if(i===4){var gm=gpuMeta(v);if(gm.len)extra=" — ~"+gm.len+"mm, fonte "+gm.w+"W+";}
+ if(i===5)extra=" — "+psuFormato(v)+" ~"+psuLen(v)+"mm"+(v.indexOf("ATX 3.1")>=0?", 16 pinos":"");
+ if(i===7){var m=coolerMeta(v);if(m)extra=m.rad?" — radiador "+m.rad+"mm":" — altura ~"+m.air+"mm";
+  if(v.indexOf("Kit ")===0)extra=" — ventoinha de gabinete, não resfria a CPU";}
+ return preco+v+extra;
+}
+var selects=[];
+function valores(){return selects.map(function(x){return x?x.value:"";});}
+function aplicar(){
+ var s=valores(),mudou=true,voltas=0;
+ while(mudou&&voltas<12){
+  mudou=false;voltas++;
+  selects.forEach(function(x,i){if(x&&x.value&&motivo(i,x.value,s)){x.value="";s=valores();mudou=true;}});
+ }
+ selects.forEach(function(x,i){if(!x)return;
+  Array.prototype.forEach.call(x.options,function(o){
+   var m=o.value?motivo(i,o.value,s):"";
+   o.disabled=!!m;
+   o.textContent=rotulo(i,o)+(m?" ⛔ "+m:"");
+  });
+  Array.prototype.forEach.call(x.querySelectorAll("optgroup"),function(gr){
+   var opts=gr.querySelectorAll("option");
+   gr.disabled=opts.length>0&&Array.prototype.every.call(opts,function(o){return o.disabled;});
+  });
+ });
+ avisos(s);precosResumo(s);
+ if(typeof renderMontador==="function")renderMontador();
+}
+function avisos(s){
+ var cpu=s[0],board=s[1],sto=s[3],gpu=s[4],psu=s[5],caso=s[6],cool=s[7],msgs=[];
+ if(cpu&&!generic(cpu))msgs.push("🔒 Processador "+sock(cpu)+" só combina com placa "+sock(cpu)+" e memória "+cpuRam(cpu).join(" ou ")+". Incompatível fica desativado com o motivo.");
+ if(caso&&!generic(caso)){var g=caseMeta(caso);
+  msgs.push("🔒 Gabinete trava: placa "+g.ff.join("/")+", radiador até "+g.rad+"mm, cooler torre até "+g.air+"mm, GPU até "+g.gpu+"mm, fonte "+g.psu+" até "+g.psuLen+"mm.");}
+ if(gpu&&!generic(gpu)&&gpuMeta(gpu).len)msgs.push("🔒 GPU pede fonte de "+psuMinima(gpu,cpu)+"W ou mais"+(gpuMeta(gpu).conn?" com conector "+gpuMeta(gpu).conn:"")+".");
+ if(sto&&board&&storageGen(sto)>boardNvmeGen(board))msgs.push("⚠️ SSD Gen"+storageGen(sto)+" funciona nessa placa, mas limitado a Gen"+boardNvmeGen(board)+".");
+ if(cool&&!generic(cool)&&cool.indexOf("Cooler box")!==0&&cool.indexOf("Kit ")!==0&&sock(cpu))
+  msgs.push("Cooler: confira se a caixa traz suporte "+sock(cpu)+".");
+ if(cool&&cool.indexOf("Kit ")===0)msgs.push("⚠️ Kit de ventoinhas é do gabinete — o processador ainda precisa de cooler.");
+ var el=document.getElementById("montadorAviso");
+ if(el)el.textContent=msgs.join(" ");
+}
+function linkBusca(v){
+ var q=encodeURIComponent(v.replace(/\s*\([^)]*\)/g,"").replace(/^Placa-mãe /,"placa mãe "));
+ return '<a href="https://www.kabum.com.br/busca/'+q+'" target="_blank" rel="noopener">KaBuM</a> · '
+ +'<a href="https://www.pichau.com.br/search?q='+q+'" target="_blank" rel="noopener">Pichau</a> · '
+ +'<a href="https://www.terabyteshop.com.br/busca?str='+q+'" target="_blank" rel="noopener">Terabyte</a> · '
+ +'<a href="https://www.amazon.com.br/s?k='+q+'" target="_blank" rel="noopener">Amazon</a> · '
+ +'<a href="https://www.magazineluiza.com.br/busca/'+q+'" target="_blank" rel="noopener">Magalu</a>';
+}
+var painel=null;
+function precosResumo(s){
+ var resumo=document.getElementById("montadorResumo");if(!resumo)return;
+ if(!painel){painel=document.createElement("div");painel.id="montadorPrecos";
+  painel.style.cssText="margin-top:12px;font-weight:800;line-height:1.7";
+  resumo.parentNode.insertBefore(painel,resumo.nextSibling);}
+ var labels=["Processador","Placa-mãe","Memória","Armazenamento","Placa de vídeo","Fonte","Gabinete","Cooler"];
+ var subtotal=0,faltam=0,linhas=[];
+ s.forEach(function(v,i){if(!v)return;
+  if(generic(v)){faltam++;linhas.push(labels[i]+": "+v+" (sem preço)");return;}
+  var p=precoDe(v);if(p===null){faltam++;return;}
+  subtotal+=p;
+  linhas.push(labels[i]+": "+v+" — <b>"+(p===0?"incluso":brl(p))+"</b> <small>conferir: "+linkBusca(v)+"</small>");
+ });
+ if(!linhas.length){painel.innerHTML="";window.__montadorTotais=null;return;}
+ var mo=maoObra(),total=subtotal+mo;
+ window.__montadorTotais={subtotal:subtotal,maoObra:mo,total:total,faltam:faltam};
+ painel.innerHTML=linhas.join("<br>")
+  +"<hr><span class=\"dot-est\">✕</span> Subtotal das peças (valor estimado): <b>"+brl(subtotal)+"</b>"
+  +"<br>Mão de obra de montagem: <b>"+brl(mo)+"</b>"
+  +"<div style=\"margin-top:10px;padding:14px;border:3px solid #0047FF;border-radius:14px;background:#eaf2ff;box-shadow:0 0 14px rgba(0,194,255,.55);text-align:center\">"
+  +"<span style=\"display:block;font-weight:950\">💰 TOTAL ESTIMADO DO PC (peças + mão de obra)</span>"
+  +"<b style=\"font-size:2em;line-height:1.15\">"+brl(total)+"</b>"
+  +"<span style=\"display:block\"><small>peças "+brl(subtotal)+" + mão de obra "+brl(mo)+" · valor estimado, conferir na loja</small></span></div>"
+  +(faltam?"<br><small>"+faltam+" peça(s) sem preço entram no fechamento.</small>":"")
+  +"<br><small>Preço médio de referência de "+PRECO_DATA+" (KaBuM/Pichau/Terabyte/Amazon/Magalu e Achadinhos). Não é preço ao vivo: conferir na loja antes de comprar. Frete à parte.</small>";
+}
+function precosPreMontados(){
+ document.querySelectorAll("[data-config]").forEach(function(btn){
+  var cfg=(window.CONFIGS_PC||{})[btn.dataset.config];if(!cfg)return;
+  var total=cfg.reduce(function(a,v){var p=precoDe(v);return a+(p||0);},0);
+  var card=btn.closest("article")||btn.parentNode;
+  var el=card.querySelector(".preco-premontado");
+  if(!el){el=document.createElement("p");el.className="preco-premontado";btn.parentNode.insertBefore(el,btn);}
+  el.innerHTML='<span class="dot-est">✕</span> Peças ~<b>'+brl(total)+'</b> + mão de obra <b>'+brl(maoObra())
+   +'</b> = total estimado <b>'+brl(total+maoObra())+'</b><br><small>valor estimado de '+PRECO_DATA+', conferir na loja</small>';
+ });
+}
+/* Trava o value original de cada opção: o rótulo ganha preço na frente,
+   e sem value explícito o valor da opção mudava junto, quebrando a
+   seleção automática dos pré-montados (clique não selecionava nada). */
+document.querySelectorAll("[data-piece] option").forEach(function(o){
+ if(!o.hasAttribute("value"))o.value=o.textContent.trim();});
+for(var i=0;i<8;i++)selects.push(sel(i));
+selects.forEach(function(x){if(x)x.addEventListener("change",aplicar);});
+document.querySelectorAll("[data-config]").forEach(function(b){
+ b.addEventListener("click",function(){aplicar();});});
+var limpar=document.getElementById("montadorLimpar");
+if(limpar)limpar.addEventListener("click",function(){aplicar();});
+var textoOriginal=window.__montadorTexto;
+if(typeof textoOriginal==="function")window.__montadorTexto=function(){
+ var linhas=textoOriginal(),t=window.__montadorTotais;
+ if(linhas.length&&t)linhas=linhas.concat(["Subtotal peças (estimado): "+brl(t.subtotal),
+  "Mão de obra montagem: "+brl(t.maoObra),"Total estimado PC inteiro: "+brl(t.total)+" (preço médio "+PRECO_DATA+", conferir na loja)"]);
+ return linhas;};
+window.__montadorPrecos={precoDe:precoDe,motivo:motivo,aplicar:aplicar,precosPreMontados:precosPreMontados,data:PRECO_DATA};
+aplicar();precosPreMontados();
+})();
+
 </script>
 </body>
 </html>
