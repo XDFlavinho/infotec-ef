@@ -689,6 +689,14 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
 .dock strong{color:var(--neon)!important}
 .cookies p,.modal,.modal p,.modal li{color:#000!important}
 .foot nav a,.foot nav button{border:2px solid var(--neon-azul)!important;box-shadow:0 0 0 1px rgba(0,194,255,.85),0 0 10px rgba(0,194,255,.42)!important;color:#000!important;background:#fff!important}
+/* Cartao horarios: valores preto forte (antes branco no branco) */
+.status-card{background:#fff!important;color:#000!important}
+.status-card .live,.status-card dt,.status-card dd,.status-card .from span,.status-card .from small{color:#000!important;opacity:1!important}
+.status-card dt{font-weight:800!important}
+.status-card dd{font-weight:950!important;text-align:right}
+.status-card dl div{border-top:2px solid #d7e1f5!important}
+.status-card .from{background:#eef6ff!important;border:2px solid var(--neon-azul)!important}
+.status-card .from strong{color:#0047FF!important}
 </style>
 <style id="admin-scroll-neon">
 /* Animacao ao rolar: elementos caem/aparecem toda vez, subindo e descendo */
@@ -724,6 +732,17 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid
 .admin-status.err{color:#b00020}
 .admin-login-state{font-weight:900;color:#000}
 @media print{#adminPanel{display:none!important}}
+</style>
+<style id="send-branco-forte">
+/* Card enviar pedido: TODAS as letras branco puro forte sobre o azul, sem cinza */
+.send,.send *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.55)!important}
+.send{font-weight:950!important}
+.send span{font-weight:950!important;font-size:1.06rem!important}
+.send small{font-weight:900!important;font-size:.86rem!important}
+.send svg{color:#ffffff!important;fill:#ffffff!important;stroke:#ffffff!important;filter:drop-shadow(0 0 6px rgba(0,194,255,.95))!important}
+.send svg path,.send svg rect,.send svg circle{fill:#ffffff!important;stroke:#ffffff!important}
+.send[data-send="instagram"] svg,.send[data-send="instagram"] svg rect,.send[data-send="instagram"] svg circle{fill:none!important;stroke:#ffffff!important}
+.send[data-send="instagram"] svg circle:last-child{fill:#ffffff!important;stroke:none!important}
 </style>
 </head>
 <body>
