@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+<div id="anuncioTopo" class="anuncio-topo" hidden></div>
 <header class="topo">
   <a class="logo" href="#inicio"><span class="logo-chip">EF</span> InfoTec EF</a>
   <nav class="menu" aria-label="Seções">
@@ -21,9 +22,9 @@
 
 <main id="inicio">
 <section class="hero">
-  <p class="kicker">FRANCA · PATROCÍNIO PAULISTA · GARANTIA DE 90 DIAS</p>
-  <h1>Teu PC tá lento?<br><span class="azul">Eu deixo ele utilizável.</span></h1>
-  <p class="lead">Formatação, limpeza, upgrade e montagem sem enrolação: preço fechado antes, garantia de 90 dias na mão de obra e atendimento à noite e no fim de semana.</p>
+  <p class="kicker"><span data-cidades>FRANCA · PATROCÍNIO PAULISTA</span> · GARANTIA DE <span data-garantia>90</span> DIAS</p>
+  <h1 id="heroTitulo">Teu PC tá lento?<br><span class="azul">Eu deixo ele utilizável.</span></h1>
+  <p class="lead" id="heroTexto">Formatação, limpeza, upgrade e montagem sem enrolação: preço fechado antes, garantia de <span data-garantia>90</span> dias na mão de obra e atendimento à noite e no fim de semana.</p>
   <div class="hero-botoes">
     <a class="btn btn-azul" href="https://wa.me/5516994335780?text=Oi!%20Vi%20o%20site%20da%20InfoTec%20EF.%20Meu%20PC%2Fnotebook%20t%C3%A1%20com%20esse%20problema%3A%20" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     <a class="btn" href="#servicos">Ver preços</a>
@@ -32,15 +33,22 @@
     <li><strong>R$ 80</strong><span>PC lento a partir de</span></li>
     <li><strong>R$ 180</strong><span>Formatação com busca e entrega</span></li>
     <li><strong>R$ 120</strong><span>Formatação na sua casa</span></li>
-    <li><strong>90 dias</strong><span>Garantia na mão de obra</span></li>
+    <li><strong><span data-garantia>90</span> dias</strong><span>Garantia na mão de obra</span></li>
   </ul>
   <div class="horarios card">
     <h2>Horários de atendimento</h2>
-    <p><span>Segunda a sexta</span><strong>após as 17h</strong></p>
-    <p><span>Sábado</span><strong>a partir das 13h</strong></p>
-    <p><span>Domingo</span><strong>a partir das 8h</strong></p>
+    <p><span>Segunda a sexta</span><strong data-horario="segSex">após as 17h</strong></p>
+    <p><span>Sábado</span><strong data-horario="sab">a partir das 13h</strong></p>
+    <p><span>Domingo</span><strong data-horario="dom">a partir das 8h</strong></p>
     <p class="nota">WhatsApp (16) 99433-5780 — <strong>somente mensagens</strong>. Respondo nesses horários.</p>
   </div>
+</section>
+
+<section id="noticiaCard" class="secao faixa noticia" hidden>
+  <p class="kicker">NOVIDADE</p>
+  <h2 id="noticiaTitulo"></h2>
+  <p id="noticiaTexto"></p>
+  <p class="nota" id="noticiaData"></p>
 </section>
 
 <section id="servicos" class="secao">
@@ -82,7 +90,7 @@
 <section id="montar" class="secao">
   <p class="kicker">04 — CONFIGURADOR</p>
   <h2>Monte seu PC peça por peça</h2>
-  <p class="sub">Peça incompatível fica bloqueada com o motivo — socket, memória, fonte, gabinete e cooler conferidos em qualquer ordem. Mão de obra de montagem a partir de R$ 250.</p>
+  <p class="sub">Peça incompatível fica bloqueada com o motivo — socket, memória, fonte, gabinete e cooler conferidos em qualquer ordem. Mão de obra de montagem a partir de <span data-mao-obra>R$ 250</span>.</p>
   <div id="montador" class="montador"></div>
   <div class="card resumo-montagem">
     <h3>Sua montagem</h3>
@@ -107,13 +115,13 @@
     <li><strong>1. Você chama no WhatsApp</strong><span>Conta o que o PC tá fazendo. Orçamento grátis, sem compromisso.</span></li>
     <li><strong>2. Preço fechado antes</strong><span>Diagnóstico de R$ 60, abatido se fechar o serviço. Nada de surpresa depois.</span></li>
     <li><strong>3. Busca, entrega ou na sua casa</strong><span>Em Franca e Patrocínio Paulista. Formatação R$ 180 com busca e entrega, ou R$ 120 na sua casa.</span></li>
-    <li><strong>4. Garantia de 90 dias</strong><span>Na mão de obra. Se o mesmo problema voltar, eu refaço sem cobrar.</span></li>
+    <li><strong>4. Garantia de <span data-garantia>90</span> dias</strong><span>Na mão de obra. Se o mesmo problema voltar, eu refaço sem cobrar.</span></li>
   </ol>
 </section>
 
 <section id="garantia" class="secao faixa">
-  <h2>Garantia de 90 dias na mão de obra</h2>
-  <p>Serviço feito, testado na sua frente e com garantia. Atendo Franca e Patrocínio Paulista: segunda a sexta após as 17h, sábado a partir das 13h e domingo a partir das 8h.</p>
+  <h2>Garantia de <span data-garantia>90</span> dias na mão de obra</h2>
+  <p>Serviço feito, testado na sua frente e com garantia. Atendo <span data-cidades>Franca e Patrocínio Paulista</span>: <span data-horarios-texto>segunda a sexta após as 17h, sábado a partir das 13h e domingo a partir das 8h</span>.</p>
 </section>
 
 <section id="orcamento" class="secao">
@@ -169,23 +177,23 @@
 <section id="duvidas" class="secao">
   <p class="kicker">08 — DÚVIDAS</p>
   <h2>Perguntas frequentes</h2>
-  <details><summary>Você atende em quais horários?</summary><p>Segunda a sexta após as 17h, sábado a partir das 13h e domingo a partir das 8h, em Franca e Patrocínio Paulista.</p></details>
+  <details><summary>Você atende em quais horários?</summary><p><span data-horarios-texto>Segunda a sexta após as 17h, sábado a partir das 13h e domingo a partir das 8h</span>, em <span data-cidades>Franca e Patrocínio Paulista</span>.</p></details>
   <details><summary>Formatação apaga meus arquivos?</summary><p>Só se você quiser. Com backup antes (R$ 120), suas fotos e documentos voltam pro lugar.</p></details>
   <details><summary>Preciso comprar a peça antes?</summary><p>Não. Ou você paga/garante antes e eu compro, ou eu mando os links e você compra direto na loja — aí cobro só a mão de obra.</p></details>
-  <details><summary>Tem garantia?</summary><p>90 dias na mão de obra. Peça nova segue a garantia da loja/fabricante.</p></details>
+  <details><summary>Tem garantia?</summary><p><span data-garantia>90</span> dias na mão de obra. Peça nova segue a garantia da loja/fabricante.</p></details>
   <details><summary>Como pago?</summary><p>Pix ou dinheiro na entrega do serviço. Peças compradas por mim são pagas/garantidas antes.</p></details>
 </section>
 </main>
 
 <footer class="rodape">
-  <p><strong>InfoTec EF</strong> = XD-Flavio · Informática em Franca e Patrocínio Paulista</p>
-  <p>WhatsApp <a href="https://wa.me/5516994335780" target="_blank" rel="noopener">(16) 99433-5780</a> (somente mensagens) · Seg–sex após 17h · Sáb 13h · Dom 8h</p>
+  <p><strong>InfoTec EF</strong> = XD-Flavio · Informática em <span data-cidades>Franca e Patrocínio Paulista</span></p>
+  <p>WhatsApp <a href="https://wa.me/5516994335780" target="_blank" rel="noopener">(16) 99433-5780</a> (somente mensagens) · <span data-horarios-curto>Seg–sex após 17h · Sáb 13h · Dom 8h</span></p>
   <nav class="redes" aria-label="Redes sociais">
-    <a href="https://www.instagram.com/_xd_flavio_" target="_blank" rel="noopener">Instagram @_xd_flavio_</a>
-    <a href="https://www.youtube.com/@xd-flavio" target="_blank" rel="noopener">YouTube XD-Flavio</a>
-    <a href="https://www.tiktok.com/@xdflavio" target="_blank" rel="noopener">TikTok @xdflavio</a>
-    <a href="https://www.facebook.com/infotecef" target="_blank" rel="noopener">Página InfoTec EF</a>
-    <a href="https://t.me/xdflavi0" target="_blank" rel="noopener">Telegram @xdflavi0</a>
+    <a data-link="instagram" href="https://www.instagram.com/_xd_flavio_" target="_blank" rel="noopener">Instagram @_xd_flavio_</a>
+    <a data-link="youtube" href="https://www.youtube.com/@xd-flavio" target="_blank" rel="noopener">YouTube XD-Flavio</a>
+    <a data-link="tiktok" href="https://www.tiktok.com/@xdflavio" target="_blank" rel="noopener">TikTok @xdflavio</a>
+    <a data-link="facebook" href="https://www.facebook.com/infotecef" target="_blank" rel="noopener">Página InfoTec EF</a>
+    <a data-link="telegram" href="https://t.me/xdflavi0" target="_blank" rel="noopener">Telegram @xdflavi0</a>
   </nav>
 </footer>
 
@@ -209,10 +217,84 @@
       <h4>Origem das visitas</h4><div id="metOrigem"></div>
       <h4>Seções mais vistas</h4><div id="metSecoes"></div>
       <h4>Serviços mais adicionados</h4><div id="metServicos"></div>
-      <h3>Alterar preço</h3>
-      <label class="campo">Serviço <select id="admPrecoServico"></select></label>
-      <label class="campo">Novo preço (R$) <input id="admPrecoValor" type="number" min="0" step="1"></label>
-      <button id="admPrecoSalvar" class="btn btn-azul" type="button">Salvar preço</button>
+      <p class="nota">Personaliza o site sem pedir pra ninguém. Salvando logado, vale pra todo visitante. Pré-visualizar mostra só neste aparelho, sem salvar.</p>
+      <p id="admCfgStatus" class="review-status" aria-live="polite"></p>
+      <h3>Horários de funcionamento</h3>
+      <div class="adm-grade">
+        <label class="campo">Segunda a sexta — abre <input type="time" id="admSegAbre" value="17:00"></label>
+        <label class="campo">Segunda a sexta — fecha <input type="time" id="admSegFecha" value="22:00"></label>
+        <label class="campo">Sábado — abre <input type="time" id="admSabAbre" value="13:00"></label>
+        <label class="campo">Sábado — fecha <input type="time" id="admSabFecha" value="20:00"></label>
+        <label class="campo">Domingo — abre <input type="time" id="admDomAbre" value="08:00"></label>
+        <label class="campo">Domingo — fecha <input type="time" id="admDomFecha" value="18:00"></label>
+      </div>
+      <div class="linha-botoes">
+        <button type="button" class="btn btn-azul" id="admSalvarFirebase">Salvar e publicar pra todo mundo</button>
+        <button type="button" class="btn" id="admPrever">Pré-visualizar</button>
+        <button type="button" class="btn" id="admSalvarLocal">Salvar só neste aparelho</button>
+        <button type="button" class="btn" id="admPadrao">Voltar ao padrão</button>
+      </div>
+      <h3>Anúncio no topo</h3>
+      <label class="adm-check"><input type="checkbox" id="admAnuncioAtivo"> Mostrar anúncio</label>
+      <label class="campo">Texto do anúncio <input type="text" id="admAnuncioTexto" maxlength="180" placeholder="Ex.: Semana do SSD: upgrade com desconto até sábado!"></label>
+      <label class="campo">Link ao tocar (opcional) <input type="url" id="admAnuncioLink" placeholder="https://..."></label>
+      <h3>Notícia / novidade</h3>
+      <label class="adm-check"><input type="checkbox" id="admNoticiaAtivo"> Mostrar notícia</label>
+      <label class="campo">Título <input type="text" id="admNoticiaTitulo" maxlength="120"></label>
+      <label class="campo">Texto <textarea id="admNoticiaTexto" maxlength="600"></textarea></label>
+      <label class="campo">Data <input type="date" id="admNoticiaData"></label>
+      <h3>Promoções e descontos</h3>
+      <p class="nota">Escolhe serviço/combo, desconto em % ou preço promocional e validade. Venceu, some sozinha.</p>
+      <div id="admPromoLista"></div>
+      <label class="campo">Serviço ou combo <select id="admPromoItem"></select></label>
+      <div class="adm-grade">
+        <label class="campo">Tipo <select id="admPromoTipo"><option value="percentual">Desconto em %</option><option value="fixo">Preço promocional R$</option></select></label>
+        <label class="campo">Valor <input type="number" id="admPromoValor" min="1" step="1"></label>
+        <label class="campo">Texto do selo <input type="text" id="admPromoSelo" maxlength="40" placeholder="Ex.: -20% esta semana"></label>
+        <label class="campo">Válida até <input type="date" id="admPromoValidade"></label>
+      </div>
+      <div class="linha-botoes"><button type="button" class="btn" id="admPromoAdd">+ Adicionar promoção</button></div>
+      <h3>Preços dos serviços</h3>
+      <p class="nota">Muda o preço de qualquer serviço/combo. Vazio volta ao preço da tabela.</p>
+      <label class="campo">Buscar serviço <input type="search" id="admPrecoBusca" placeholder="Ex.: formatação"></label>
+      <div id="admPrecoLista"></div>
+      <h3>Adicionar / editar serviço</h3>
+      <p class="nota">Serviço novo entra no catálogo e no orçamento. Para editar, toca em Editar na lista.</p>
+      <div id="admExtraLista"></div>
+      <label class="campo">Nome do serviço <input type="text" id="admExtraNome" maxlength="80"></label>
+      <label class="campo">Descrição <textarea id="admExtraDesc" maxlength="240"></textarea></label>
+      <div class="adm-grade">
+        <label class="campo">Preço R$ <input type="number" id="admExtraPreco" min="1" step="1"></label>
+        <label class="campo">Categoria <select id="admExtraCat"><option value="sistema">Sistema</option><option value="hardware">Hardware</option><option value="rede">Rede e casa</option><option value="combos">Combos</option></select></label>
+      </div>
+      <label class="adm-check"><input type="checkbox" id="admExtraMO"> Somente mão de obra (peça à parte)</label>
+      <div class="linha-botoes"><button type="button" class="btn" id="admExtraAdd">+ Salvar serviço</button></div>
+      <h3>Personalização do site</h3>
+      <p class="nota">Textos, cidades, garantia, cor, links, seções e pré-montados. Vazio = volta ao padrão do site.</p>
+      <label class="campo">Título principal (hero) <textarea id="admHeroTitulo" maxlength="140" placeholder="Teu PC tá lento? Eu deixo ele utilizável."></textarea></label>
+      <label class="campo">Texto abaixo do título <textarea id="admHeroTexto" maxlength="400"></textarea></label>
+      <div class="adm-grade">
+        <label class="campo">Cidades atendidas <input type="text" id="admCidades" maxlength="80" placeholder="Franca e Patrocínio Paulista"></label>
+        <label class="campo">Garantia (dias) <input type="number" id="admGarantiaDias" min="0" step="1" placeholder="90"></label>
+        <label class="campo">Mão de obra montagem R$ <input type="number" id="admMaoObra" min="1" step="1" placeholder="250"></label>
+        <label class="campo">Cor de destaque <input type="color" id="admCor" value="#0047ff"></label>
+      </div>
+      <label class="campo">Link Instagram <input type="url" id="admLinkInstagram" placeholder="https://www.instagram.com/_xd_flavio_"></label>
+      <label class="campo">Link Telegram <input type="url" id="admLinkTelegram" placeholder="https://t.me/xdflavi0"></label>
+      <label class="campo">Link Facebook <input type="url" id="admLinkFacebook" placeholder="https://www.facebook.com/infotecef"></label>
+      <label class="campo">Link TikTok <input type="url" id="admLinkTiktok" placeholder="https://www.tiktok.com/@xdflavio"></label>
+      <label class="campo">Link YouTube <input type="url" id="admLinkYoutube" placeholder="https://www.youtube.com/@xd-flavio"></label>
+      <h4>Seções do site (desmarcado = some)</h4>
+      <div id="admSecoes"></div>
+      <h4>PCs pré-montados (desmarcado = some)</h4>
+      <div id="admPreMontados"></div>
+      <h3>Publicar tudo</h3>
+      <p class="nota">Salva horários, anúncio, notícia, promoções, preços, serviços novos e personalização pra todo visitante.</p>
+      <div class="linha-botoes">
+        <button type="button" class="btn btn-azul" id="admSalvarTudo">Salvar e publicar tudo</button>
+        <button type="button" class="btn" id="admPreverTudo">Pré-visualizar tudo</button>
+        <button type="button" class="btn" id="admRestaurarPadrao">Restaurar padrão</button>
+      </div>
       <h3>Moderar avaliações</h3>
       <div id="admAvaliacoes"></div>
     </div>
@@ -231,6 +313,8 @@
 <script src="dados/tempos.js"></script>
 <script src="dados/palavras-chave.js"></script>
 <script src="dados/firebase-config.js"></script>
+<script src="dados/admin-secoes.js"></script>
+<script src="dados/admin-premontados.js"></script>
 <script src="js/app.js"></script>
 <script src="js/montador.js"></script>
 <script type="module" src="js/avaliacoes.js"></script>

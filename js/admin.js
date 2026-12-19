@@ -2,7 +2,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, collection, query, orderBy, limit, getDocs, doc, getDoc, setDoc, deleteDoc }
+import { getFirestore, collection, query, orderBy, limit, getDocs, doc, setDoc, deleteDoc, updateDoc, onSnapshot }
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const app=initializeApp(window.FIREBASE_CONFIG,"infotec-admin");
 const auth=getAuth(app), db=getFirestore(app);
@@ -20,7 +20,7 @@ $("adminSair").addEventListener("click",()=>signOut(auth));
 onAuthStateChanged(auth,user=>{
   $("adminLogin").hidden=!!user;
   $("adminPainel").hidden=!user;
-  if(user){carregarMetricas();carregarAvaliacoes();preencherServicos();}
+  if(user){carregarMetricas();carregarAvaliacoes();}
 });
 function diasAtras(n){const d=new Date(new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"})+"T12:00:00");
   d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
@@ -50,28 +50,175 @@ async function carregarMetricas(){
     lista("metServicos",top("servico","detalhe"));
   }catch(e){$("metResumo").innerHTML='<p class="nota">Não consegui ler as métricas: '+esc(e.message)+'</p>'}
 }
-function preencherServicos(){
-  $("admPrecoServico").innerHTML=(window.SERVICES||[]).map(s=>'<option value="'+esc(s[0])+'">'+esc(s[1])+" — R$ "+s[3]+'</option>').join("");
-}
-$("admPrecoSalvar").addEventListener("click",async()=>{
-  const id=$("admPrecoServico").value,valor=Number($("admPrecoValor").value);
-  if(!id||!(valor>=0))return status("Escolhe o serviço e um preço válido.",false);
-  try{const ref=doc(db,"site","config");const snap=await getDoc(ref);
-    const cfg=snap.exists()?snap.data():{};cfg.precos=Object.assign({},cfg.precos,{[id]:valor});
-    await setDoc(ref,cfg,{merge:true});status("Preço salvo.",true);}
-  catch(e){status("Não salvou: "+e.message,false)}
-});
 async function carregarAvaliacoes(){
   try{
     const snap=await getDocs(query(collection(db,"avaliacoes"),orderBy("criadoEm","desc"),limit(30)));
     const itens=[];snap.forEach(d=>itens.push({id:d.id,...d.data()}));
     $("admAvaliacoes").innerHTML=itens.length?itens.map(a=>
       '<div class="linha-item"><span><strong>'+esc(a.nome)+'</strong> ('+(a.nota||0)+'★) '+esc(a.comentario)+'</span>'+
-      '<button class="remover" type="button" data-apagar-av="'+a.id+'">Apagar</button></div>').join("")
+      '<span class="adm-acoes"><button class="remover" type="button" data-ocultar-av="'+a.id+'">'+(a.oculta?"Mostrar":"Ocultar")+'</button>'+
+      '<button class="remover" type="button" data-apagar-av="'+a.id+'">Apagar</button></span></div>').join("")
       :'<p class="nota">Nenhuma avaliação.</p>';
+    $("admAvaliacoes").querySelectorAll("[data-ocultar-av]").forEach(b=>b.onclick=async()=>{
+      const item=itens.find(x=>x.id===b.dataset.ocultarAv);
+      await updateDoc(doc(db,"avaliacoes",b.dataset.ocultarAv),{oculta:!item.oculta});carregarAvaliacoes();
+    });
     $("admAvaliacoes").querySelectorAll("[data-apagar-av]").forEach(b=>b.addEventListener("click",async()=>{
       if(!confirm("Apagar essa avaliação?"))return;
       await deleteDoc(doc(db,"avaliacoes",b.dataset.apagarAv));carregarAvaliacoes();
     }));
   }catch(e){$("admAvaliacoes").innerHTML='<p class="nota">Erro: '+esc(e.message)+'</p>'}
 }
+
+// ===== Configurações completas do site (Firestore site/config) =====
+const configRef=doc(db,"site","config");
+let promosDraft=[],precosDraft={},extrasDraft=[],editExtraId=null,cfgSujo=false;
+function cfgStatus(msg,ok){const s=$("admCfgStatus");s.textContent=msg;s.className="review-status "+(ok?"ok":"err")}
+$("adminPainel").addEventListener("input",()=>{cfgSujo=true});
+function catalogo(){
+  const base=(window.SERVICES||[]).map(s=>({id:s[0],nome:s[1],preco:s[3]}));
+  return base.concat(extrasDraft.map(x=>({id:x.id,nome:x.nome,preco:x.preco})));
+}
+function renderChecks(){
+  const sb=$("admSecoes");
+  if(!sb.children.length)sb.innerHTML=(window.SECOES_ADMIN||[]).map(x=>
+    '<label class="adm-check"><input type="checkbox" data-adm-secao="'+x[0]+'" checked> '+esc(x[1])+"</label>").join("");
+  const pb=$("admPreMontados");
+  if(!pb.children.length)pb.innerHTML=(window.PREMONT_ADMIN||[]).map(x=>
+    '<label class="adm-check"><input type="checkbox" data-adm-pre="'+x[0]+'" checked> '+esc(x[1])+"</label>").join("");
+}
+function renderPromoSelect(){const sel=$("admPromoItem"),atual=sel.value;
+  sel.innerHTML=catalogo().map(x=>'<option value="'+esc(x.id)+'">'+esc(x.nome)+" — R$ "+x.preco+"</option>").join("");
+  if(atual)sel.value=atual;}
+function renderPromoLista(){const box=$("admPromoLista");
+  box.innerHTML=promosDraft.length?promosDraft.map((p,i)=>
+    '<div class="adm-linha"><span>'+esc((catalogo().find(x=>x.id===p.item)||{}).nome||p.item)+" — "+
+    (p.tipo==="fixo"?"R$ "+p.valor:p.valor+"% off")+(p.validade?" até "+esc(p.validade):"")+(p.ativo===false?" (pausada)":"")+
+    '</span><span class="adm-acoes"><button type="button" class="remover" data-promo-toggle="'+i+'">'+(p.ativo===false?"Ativar":"Pausar")+
+    '</button><button type="button" class="remover" data-promo-del="'+i+'">Apagar</button></span></div>').join("")
+    :'<p class="nota">Nenhuma promoção cadastrada.</p>';
+  box.querySelectorAll("[data-promo-toggle]").forEach(b=>b.onclick=()=>{
+    const p=promosDraft[+b.dataset.promoToggle];p.ativo=p.ativo===false;cfgSujo=true;renderPromoLista()});
+  box.querySelectorAll("[data-promo-del]").forEach(b=>b.onclick=()=>{
+    if(confirm("Apagar esta promoção?")){promosDraft.splice(+b.dataset.promoDel,1);cfgSujo=true;renderPromoLista()}});}
+function renderPrecoLista(){const box=$("admPrecoLista");
+  const q=($("admPrecoBusca").value||"").toLowerCase();
+  box.innerHTML=catalogo().filter(x=>x.nome.toLowerCase().includes(q)).map(x=>
+    '<div class="adm-linha"><span>'+esc(x.nome)+'<br><small>tabela R$ '+x.preco+'</small></span>'+
+    '<input type="number" min="1" step="1" data-preco="'+esc(x.id)+'" value="'+(precosDraft[x.id]!=null?precosDraft[x.id]:"")+
+    '" placeholder="'+x.preco+'" aria-label="Preço de '+esc(x.nome)+'"></div>').join("");
+  box.querySelectorAll("[data-preco]").forEach(inp=>inp.onchange=()=>{
+    const v=Math.round(+inp.value);
+    if(v>=1)precosDraft[inp.dataset.preco]=v;else delete precosDraft[inp.dataset.preco];
+    cfgSujo=true;renderPromoSelect()});}
+function renderExtraLista(){const box=$("admExtraLista");
+  box.innerHTML=extrasDraft.length?extrasDraft.map((x,i)=>
+    '<div class="adm-linha"><span>'+esc(x.nome)+" — R$ "+x.preco+
+    '</span><span class="adm-acoes"><button type="button" class="remover" data-extra-edit="'+i+'">Editar</button>'+
+    '<button type="button" class="remover" data-extra-del="'+i+'">Apagar</button></span></div>').join("")
+    :'<p class="nota">Nenhum serviço extra cadastrado.</p>';
+  box.querySelectorAll("[data-extra-edit]").forEach(b=>b.onclick=()=>{const x=extrasDraft[+b.dataset.extraEdit];
+    editExtraId=x.id;$("admExtraNome").value=x.nome;$("admExtraDesc").value=x.descricao||"";
+    $("admExtraPreco").value=x.preco;$("admExtraCat").value=x.categoria||"sistema";$("admExtraMO").checked=!!x.maoDeObra;});
+  box.querySelectorAll("[data-extra-del]").forEach(b=>b.onclick=()=>{
+    if(confirm("Apagar este serviço extra do site?")){extrasDraft.splice(+b.dataset.extraDel,1);cfgSujo=true;
+      renderExtraLista();renderPrecoLista();renderPromoSelect()}});}
+function horaInput(v){const H=Math.floor(v),M=Math.round((v-H)*60);
+  return String(M===60?H+1:H).padStart(2,"0")+":"+String(M===60?0:M).padStart(2,"0")}
+function preencherHorarios(h){if(!h)return;
+  const m={admSegAbre:h.segSex[0],admSegFecha:h.segSex[1],admSabAbre:h.sab[0],
+    admSabFecha:h.sab[1],admDomAbre:h.dom[0],admDomFecha:h.dom[1]};
+  Object.keys(m).forEach(id=>{$(id).value=horaInput(m[id])});}
+function lerHorarios(){const v=id=>{const t=($(id).value||"").split(":");
+    return (+t[0]||0)+(+t[1]||0)/60};
+  return {segSex:[v("admSegAbre"),v("admSegFecha")],sab:[v("admSabAbre"),v("admSabFecha")],
+    dom:[v("admDomAbre"),v("admDomFecha")]};}
+function fillAdmin(cfg){cfg=cfg||{};
+  const a=cfg.anuncio||{},n=cfg.noticia||{},p=cfg.personaliza||{},lk=p.links||{};
+  if(cfg.horarios)preencherHorarios(cfg.horarios);
+  $("admAnuncioAtivo").checked=!!a.ativo;$("admAnuncioTexto").value=a.texto||"";$("admAnuncioLink").value=a.link||"";
+  $("admNoticiaAtivo").checked=!!n.ativo;$("admNoticiaTitulo").value=n.titulo||"";
+  $("admNoticiaTexto").value=n.texto||"";$("admNoticiaData").value=n.data||"";
+  promosDraft=Array.isArray(cfg.promos)?JSON.parse(JSON.stringify(cfg.promos)):[];
+  precosDraft=(cfg.precos&&typeof cfg.precos==="object")?{...cfg.precos}:{};
+  extrasDraft=Array.isArray(cfg.servicos)?JSON.parse(JSON.stringify(cfg.servicos)):[];
+  renderChecks();renderPromoSelect();renderPromoLista();renderPrecoLista();renderExtraLista();
+  $("admHeroTitulo").value=p.heroTitulo||"";$("admHeroTexto").value=p.heroTexto||"";
+  $("admCidades").value=p.cidades||"";$("admGarantiaDias").value=p.garantiaDias||"";
+  $("admMaoObra").value=p.maoObraMontagem||"";if(p.cor)$("admCor").value=p.cor;
+  $("admLinkInstagram").value=lk.instagram||"";$("admLinkTelegram").value=lk.telegram||"";
+  $("admLinkFacebook").value=lk.facebook||"";$("admLinkTiktok").value=lk.tiktok||"";
+  $("admLinkYoutube").value=lk.youtube||"";
+  document.querySelectorAll("[data-adm-secao]").forEach(c=>c.checked=(p.secoes||{})[c.dataset.admSecao]!==false);
+  document.querySelectorAll("[data-adm-pre]").forEach(c=>c.checked=(p.preMontados||{})[c.dataset.admPre]!==false);
+  cfgSujo=false;}
+function collectCfg(){
+  const precos={};Object.keys(precosDraft).forEach(k=>{
+    const v=Math.round(+precosDraft[k]);if(v>=1)precos[k]=v;});
+  return {horarios:lerHorarios(),
+    anuncio:{ativo:$("admAnuncioAtivo").checked,texto:$("admAnuncioTexto").value.trim(),link:$("admAnuncioLink").value.trim()},
+    noticia:{ativo:$("admNoticiaAtivo").checked,titulo:$("admNoticiaTitulo").value.trim(),
+      texto:$("admNoticiaTexto").value.trim(),data:$("admNoticiaData").value},
+    promos:promosDraft,precos:precos,servicos:extrasDraft,
+    personaliza:{heroTitulo:$("admHeroTitulo").value.trim(),heroTexto:$("admHeroTexto").value.trim(),
+      cidades:$("admCidades").value.trim(),garantiaDias:Math.round(+$("admGarantiaDias").value)||"",
+      maoObraMontagem:Math.round(+$("admMaoObra").value)||"",cor:$("admCor").value,
+      links:{instagram:$("admLinkInstagram").value.trim(),telegram:$("admLinkTelegram").value.trim(),
+        facebook:$("admLinkFacebook").value.trim(),tiktok:$("admLinkTiktok").value.trim(),
+        youtube:$("admLinkYoutube").value.trim()},
+      secoes:Object.fromEntries(Array.from(document.querySelectorAll("[data-adm-secao]")).map(c=>[c.dataset.admSecao,c.checked])),
+      preMontados:Object.fromEntries(Array.from(document.querySelectorAll("[data-adm-pre]")).map(c=>[c.dataset.admPre,c.checked]))},
+    atualizadoEm:new Date().toISOString()};}
+function prever(cfg){if(window.__aplicarConfig)window.__aplicarConfig(cfg)}
+async function salvarTudo(){
+  if(!auth.currentUser){cfgStatus("Entra no admin primeiro pra publicar pra todo mundo.",false);return}
+  const cfg=collectCfg();
+  if(window.__horariosValidos&&!window.__horariosValidos(cfg.horarios)){
+    cfgStatus("Confere os horários: fechamento depois da abertura.",false);return}
+  try{await setDoc(configRef,cfg,{merge:true});prever(cfg);fillAdmin(cfg);
+    cfgStatus("Tudo salvo e publicado! Já vale pra todo visitante.",true);}
+  catch(e){cfgStatus("Não salvou: "+e.message,false)}}
+$("admSalvarTudo").onclick=salvarTudo;
+$("admSalvarFirebase").onclick=salvarTudo;
+$("admPreverTudo").onclick=()=>{prever(collectCfg());
+  cfgStatus("Pré-visualizando tudo no site (ainda não salvou). Volta pro site pra ver.",true)};
+$("admPrever").onclick=()=>{prever(collectCfg());
+  cfgStatus("Pré-visualizando horários no site (ainda não salvou).",true)};
+$("admSalvarLocal").onclick=()=>{const h=lerHorarios();
+  if(window.__horariosValidos&&!window.__horariosValidos(h)){
+    cfgStatus("Confere os horários: fechamento depois da abertura.",false);return}
+  try{localStorage.setItem("infotecef-horarios",JSON.stringify(h))}catch(e){}
+  prever(collectCfg());cfgStatus("Horários salvos só neste aparelho.",true)};
+$("admPadrao").onclick=()=>{preencherHorarios({segSex:[17,22],sab:[13,20],dom:[8,18]});
+  prever(collectCfg());cfgStatus("Horários padrão na prévia. Salva e publica pra valer.",true)};
+$("admRestaurarPadrao").onclick=()=>{
+  if(!confirm("Restaurar tudo pro padrão do site? Isso limpa anúncio, notícia, promoções, preços alterados, serviços extras e personalização na prévia. Pra valer pra todo mundo, depois toca em Salvar e publicar tudo."))return;
+  fillAdmin({});preencherHorarios({segSex:[17,22],sab:[13,20],dom:[8,18]});
+  $("admCor").value="#0047ff";cfgSujo=true;prever(collectCfg());
+  cfgStatus("Padrão restaurado na prévia. Toca em Salvar e publicar tudo pra valer pra todo visitante.",true)};
+$("admPromoAdd").onclick=()=>{const item=$("admPromoItem").value,tipo=$("admPromoTipo").value,
+    valor=Math.round(+$("admPromoValor").value);
+  if(!item||!(valor>=1)){cfgStatus("Escolhe o serviço e um valor de promoção válido.",false);return}
+  promosDraft=promosDraft.filter(p=>p.item!==item);
+  promosDraft.push({item,tipo,valor,selo:$("admPromoSelo").value.trim()||"Promoção",
+    validade:$("admPromoValidade").value,ativo:true});
+  cfgSujo=true;renderPromoLista();
+  cfgStatus("Promoção adicionada. Salva e publica pra valer pra todo mundo.",true)};
+$("admPrecoBusca").oninput=renderPrecoLista;
+$("admExtraAdd").onclick=()=>{const nome=$("admExtraNome").value.trim(),
+    preco=Math.round(+$("admExtraPreco").value);
+  if(nome.length<3||!(preco>=1)){cfgStatus("Preenche nome e preço do serviço.",false);return}
+  const id=editExtraId||("extra-"+nome.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
+  const item={id,nome,descricao:$("admExtraDesc").value.trim(),preco,
+    categoria:$("admExtraCat").value,maoDeObra:$("admExtraMO").checked,extra:true};
+  const ix=extrasDraft.findIndex(x=>x.id===id);
+  if(ix>=0)extrasDraft[ix]=item;else extrasDraft.push(item);
+  editExtraId=null;$("admExtraNome").value="";$("admExtraDesc").value="";
+  $("admExtraPreco").value="";$("admExtraMO").checked=false;cfgSujo=true;
+  renderExtraLista();renderPrecoLista();renderPromoSelect();
+  cfgStatus("Serviço salvo na lista. Salva e publica pra entrar no site.",true)};
+renderChecks();renderPromoSelect();renderPromoLista();renderPrecoLista();renderExtraLista();
+try{onSnapshot(configRef,snap=>{
+  if(snap.exists()&&!cfgSujo)fillAdmin(snap.data());
+},()=>{});}catch(e){}

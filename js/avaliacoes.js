@@ -26,7 +26,7 @@ form.addEventListener("submit",async e=>{
   $("reviewSubmit").disabled=false;
 });
 onSnapshot(query(ref,orderBy("criadoEm","desc"),limit(30)),snap=>{
-  const itens=[];snap.forEach(d=>itens.push(d.data()));
+  const itens=[];snap.forEach(d=>{const a=d.data();if(a.oculta!==true)itens.push(a)});
   $("reviewsList").innerHTML=itens.length?itens.map(a=>
     '<article class="item"><p aria-label="'+a.nota+' de 5">'+("★".repeat(a.nota||0))+("☆".repeat(5-(a.nota||0)))+'</p><p>'+esc(a.comentario)+'</p><strong>'+esc(a.nome)+'</strong></article>').join("")
     :'<p class="nota">Ainda sem avaliações aqui — seja o primeiro.</p>';
@@ -38,5 +38,5 @@ onSnapshot(query(ref,orderBy("criadoEm","desc"),limit(30)),snap=>{
 // Preços alterados pelo admin.
 onDoc(doc(db,"site","config"),snap=>{
   const cfg=snap.exists()?snap.data():{};
-  if(cfg.precos&&window.__aplicarPrecos)window.__aplicarPrecos(cfg.precos);
+  if(window.__aplicarConfig)window.__aplicarConfig(cfg);
 },()=>{});
