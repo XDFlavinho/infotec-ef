@@ -1,0 +1,70 @@
+/* tema-azul-laranja.css — Paleta 60-30-10 do InfoTec EF (prévia 19/12/2026).
+   60% fundo gelo #F4F7FB · 30% estrutura azul-marinho #0A2540 ·
+   10% laranja #FF6B00 só no clique: orçamento, adicionar, preço e detalhe do PC.
+   Carregado por último: remover este arquivo/link reverte pro azul anterior. */
+:root,html[data-theme="light"]{
+ --bg:#F4F7FB!important;--deep:#F4F7FB!important;--mid:#0A2540!important;
+ --accent:#FF6B00!important;--light:#0047FF!important;--pale:#fff!important;
+ --white:#fff!important;--black:#0A2540!important;--ink:#0A2540!important;
+ --muted:#42566B!important;--faint:#64798F!important;
+ --glass:#fff!important;--glass-soft:#EDF2F8!important;
+ --edge:#0A2540!important;--edge-soft:#C7D5E6!important;
+ --shadow:0 10px 30px rgba(10,37,64,.12)!important;
+ --laranja:#FF6B00;--laranja-texto:#E85D00;--marinho:#0A2540;--gelo:#F4F7FB;
+ --neon:#0047FF;--neon-azul:#0A2540;
+}
+html,body{background:var(--gelo)!important}
+body{color:var(--marinho)!important}
+h1,h2,h3,strong{color:var(--marinho)!important}
+p,li,dd,dt,summary,label{color:var(--muted)}
+a{color:#0047FF}
+::selection{background:var(--laranja);color:#fff}
+:focus-visible{outline-color:var(--laranja)}
+
+/* Estrutura marinho (30%): navegação, bordas, cards e sombras */
+.nav{background:#fff!important;border:2px solid var(--marinho)!important;box-shadow:5px 5px 0 var(--marinho)!important}
+.logo,.logo small{color:var(--marinho)!important}
+.glass,.card,.step,.panel,.summary,.status-card,.combo,.faq details,.cookies,.modal,.hero-art,.art-tile,.trust,.ba-card,.restore-card{
+ background:#fff!important;color:var(--marinho)!important;border:2px solid #C7D5E6!important;
+ box-shadow:0 10px 30px rgba(10,37,64,.10)!important}
+.card.selected{border-color:var(--laranja)!important;box-shadow:0 12px 34px rgba(255,107,0,.22)!important}
+.hero-art{border:3px solid var(--marinho)!important;box-shadow:10px 10px 0 var(--marinho)!important}
+.ba-card{border:3px solid var(--marinho)!important;box-shadow:8px 8px 0 var(--marinho)!important}
+.ba-img{border-color:var(--marinho)}
+.ba-card.depois .ba-tag{background:var(--marinho)!important;color:#fff!important;border-color:var(--marinho)!important}
+.bento .celula{border-color:var(--marinho);box-shadow:5px 5px 0 var(--marinho)}
+.bento .celula b{color:var(--marinho)}
+.marquee span::after{color:var(--laranja)}
+.chip,.city-pill{border-color:#C7D5E6!important;color:var(--marinho)!important;background:#fff!important}
+input[type=text],input[type=search],select,textarea,.searchbox input{
+ background:#fff!important;color:var(--marinho)!important;border:2px solid #B9C9DE!important}
+.filters .filter.on,.filter.on{background:var(--marinho)!important;color:#fff!important;border-color:var(--marinho)!important;opacity:1!important}
+.sec-head{border-left-color:var(--marinho)!important;filter:none!important}
+.btn-ghost,.filter,.nav nav a,.nav nav button{
+ background:#fff!important;color:var(--marinho)!important;border:2px solid #B9C9DE!important;box-shadow:none!important}
+.dock{background:var(--marinho)!important;color:#fff!important}
+.dock strong,.dock .dock-total,.dock [class*=total]{color:#fff!important}
+.to-top{background:var(--marinho)!important;color:#fff!important}
+footer,.foot{background:transparent!important;color:var(--muted)}
+
+/* Laranja (10%): só botão principal, adicionar, enviar e preço */
+.btn-green,.card.selected .add,.send{
+ background:var(--laranja)!important;color:#fff!important;border:2px solid var(--marinho)!important;
+ box-shadow:3px 3px 0 var(--marinho)!important;font-weight:900}
+.btn-green:hover,.send:hover{background:#F25F00!important;border-color:var(--marinho)!important;box-shadow:4px 4px 0 var(--marinho)!important}
+.float-quote{background:var(--laranja)!important;color:#fff!important;border:2px solid var(--marinho)!important;box-shadow:4px 4px 0 var(--marinho)!important}
+.glow,.price,.price-big,[class*=price]{color:var(--laranja-texto)!important;font-weight:900}
+.dock .btn,.dock button{background:var(--laranja)!important;color:#fff!important;border-color:#fff!important}
+.admin-btn{background:var(--marinho)!important;color:#fff!important;border-color:var(--marinho)!important}
+.admin-btn.ghost{background:#fff!important;color:var(--marinho)!important}
+.admin-btn.danger{background:#B00020!important;border-color:#B00020!important}
+
+/* PC da abertura: gabinete marinho, detalhe laranja só no LED e no título */
+.pc-abertura{background:radial-gradient(520px 380px at 50% 42%,rgba(255,107,0,.14),transparent 68%),var(--gelo)}
+.pc-abertura-eyebrow{color:var(--marinho)}
+.pc-abertura-titulo{color:var(--marinho)}
+.pc-abertura-titulo span{color:var(--laranja-texto)}
+.pc-abertura-led{background:linear-gradient(90deg,var(--laranja),#FFB25E,var(--laranja));box-shadow:0 0 16px rgba(255,107,0,.85)}
+.pc-abertura-gabinete{border-color:var(--marinho);box-shadow:inset 0 0 52px rgba(0,71,255,.45),6px 6px 0 var(--marinho),0 0 30px rgba(10,37,64,.35)}
+.pc-abertura-frontal{border-color:var(--marinho);box-shadow:inset 0 0 22px rgba(0,71,255,.55),4px 4px 0 var(--marinho)}
+.pc-abertura-sombra{background:radial-gradient(ellipse at center,rgba(10,37,64,.4),transparent 70%)}
