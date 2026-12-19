@@ -1,0 +1,55 @@
+/* ============================================================
+   InfoTec EF — prévia violeta (2026-12-19)
+   pressao.css: medidor de pressão em pílula sobre o palco do
+   PC e payoff "PC LIGADO!" em tela cheia violeta vivo.
+   A lógica fica em js/pressao-pc.js. Código próprio.
+   ============================================================ */
+.pressao{
+  position:absolute;left:2%;top:1%;z-index:6;pointer-events:none;
+  display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;
+  background:rgba(38,16,82,.72);border:1px solid rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 30px rgba(8,1,24,.45);
+  font:700 .68rem "IBM Plex Mono",ui-monospace,monospace;
+  letter-spacing:.14em;text-transform:uppercase;color:#f5f0ff;
+}
+.pressao-trilho{
+  width:74px;height:8px;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+}
+.pressao-nivel{
+  display:block;height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#a855f7,#e879f9,#f0abfc);
+  box-shadow:0 0 12px rgba(232,121,249,.9);transition:width .12s linear;
+}
+.pressao-valor{min-width:36px;color:#f0abfc}
+.pressao.cheia{border-color:#f0abfc;box-shadow:0 0 26px rgba(232,121,249,.75)}
+
+/* PC "ligado": fans no talo e RGB aceso forte */
+.pc.ligado .fan::before{animation-duration:.14s}
+.pc.ligado .pc-corpo{
+  box-shadow:inset 0 0 80px rgba(232,121,249,.95),0 0 80px rgba(192,38,211,.8);
+}
+.pc.ligado .pc-led{box-shadow:0 4px 30px rgba(240,171,252,1)}
+
+/* payoff em tela cheia */
+.pc-ligado{
+  position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;
+  background:radial-gradient(820px 600px at 50% 42%,#c026d3,#9333ea 46%,#5b21b6 78%,#3b0764);
+  opacity:0;pointer-events:none;transition:opacity .28s ease;
+}
+.pc-ligado[hidden]{display:none}
+.pc-ligado.mostra{opacity:1}
+.pc-ligado-titulo{
+  font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:800;font-style:italic;
+  font-size:clamp(3rem,14vw,7.5rem);line-height:1;color:#fff!important;
+  text-shadow:0 0 60px rgba(240,171,252,.9),0 6px 0 rgba(59,7,100,.45);
+  animation:pc-ligado-pop .45s cubic-bezier(.2,1.6,.4,1);
+}
+.pc-ligado-sub{max-width:34em;color:#f5d0fe!important;font-weight:700;font-size:1.02rem}
+@keyframes pc-ligado-pop{from{transform:scale(.7) rotate(-3deg)}to{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){
+  .pc-ligado-titulo{animation:none}
+  .pressao{display:none}
+}

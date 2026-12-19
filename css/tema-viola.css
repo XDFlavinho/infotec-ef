@@ -1,0 +1,323 @@
+/* ============================================================
+   InfoTec EF — prévia violeta (2026-12-19)
+   tema-viola.css: camada de override carregada POR ÚLTIMO.
+   Paleta violeta profunda + Bodoni Moda / Manrope /
+   IBM Plex Mono (Google Fonts, gratuitas, com fallback).
+   Não altera conteúdo, preços nem lógica — só aparência.
+   ============================================================ */
+:root,html[data-theme="light"],html[data-theme="dark"]{
+  --bg:#160826!important; --deep:#160826!important;
+  --mid:#7c3aed!important; --accent:#a855f7!important;
+  --light:#e879f9!important; --pale:#f5f0ff!important;
+  --white:#f5f0ff!important; --black:#160826!important;
+  --ink:#f5f0ff!important; --muted:#d8ccf5!important; --faint:#b8a6e8!important;
+  --glass:rgba(255,255,255,.07)!important; --glass-soft:rgba(255,255,255,.05)!important;
+  --edge:rgba(196,181,253,.45)!important; --edge-soft:rgba(196,181,253,.30)!important;
+  --shadow:0 24px 60px rgba(8,1,24,.55)!important;
+  --font:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif!important;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;
+}
+html,body{overflow-x:clip!important;max-width:100%!important}
+body{
+  font-family:var(--font)!important; color:#f5f0ff!important;
+  background:
+    radial-gradient(1000px 620px at 88% -8%,rgba(168,85,247,.38),transparent 62%),
+    radial-gradient(820px 560px at -12% 34%,rgba(124,58,237,.30),transparent 60%),
+    radial-gradient(900px 700px at 108% 78%,rgba(217,70,239,.20),transparent 62%),
+    linear-gradient(180deg,#160826 0%,#1e0a38 46%,#160826 100%)!important;
+  background-attachment:fixed!important;
+}
+::selection{background:#a855f7;color:#fff}
+:focus-visible{outline:2px solid #e879f9!important;outline-offset:3px}
+a{color:#e9d5ff}
+strong,b{color:#f5f0ff}
+p,li,dd,dt,summary,label,small{color:#d8ccf5}
+h1,h2,h3,h4{color:#f5f0ff!important}
+h1,h2,.sec-head h2{
+  font-family:"Bodoni Moda",Didot,"Playfair Display",Georgia,serif!important;
+  font-weight:800!important; letter-spacing:.005em;
+}
+.hero h1 .glow{
+  color:#f0abfc!important;
+  text-shadow:0 0 34px rgba(232,121,249,.75),0 0 8px rgba(232,121,249,.5)!important;
+}
+.hero p.lead{color:#d8ccf5!important}
+.hero p.lead strong{color:#fff!important}
+.logo{color:#f5f0ff!important}
+.logo span{color:#f5f0ff!important}
+.logo small{color:#c4b5fd!important}
+.hero::before{
+  background:radial-gradient(520px 320px at var(--mx,70%) var(--my,10%),rgba(232,121,249,.30),transparent 65%),
+  linear-gradient(120deg,rgba(124,58,237,.16),transparent 45%,rgba(168,85,247,.18))!important;
+}
+.bento .celula b{font-family:var(--mono)!important;color:#f0abfc!important}
+.bento .celula span{color:#d8ccf5!important}
+.marquee span{color:#f5f0ff!important}
+.marquee span::after{color:#e879f9!important}
+.logo svg{filter:drop-shadow(0 0 10px rgba(168,85,247,.8)) hue-rotate(38deg) saturate(1.25)}
+.art-tile svg{filter:hue-rotate(38deg) saturate(1.3) brightness(1.65)}
+.art-tile b{color:#f5f0ff!important}
+.art-tile span{color:#c4b5fd!important}
+.chip svg{color:#e879f9!important}
+.dot{background:#e879f9!important;box-shadow:0 0 0 0 rgba(232,121,249,.55)!important}
+.status-card .live,.status-card dd{color:#f5f0ff!important}
+.status-card dl div{border-top:1px solid rgba(196,181,253,.22)!important}
+.status-card .from{
+  background:rgba(124,58,237,.20)!important;border:1px solid rgba(232,121,249,.45)!important;
+}
+.status-card .from strong{font-family:var(--mono)!important;color:#f0abfc!important}
+.status-card .from small{color:#c4b5fd!important}
+@media (min-width:861px){
+  .status-card{margin-top:8px}
+  .status-card dl{display:grid;grid-template-columns:repeat(5,1fr);gap:0 22px}
+  .status-card dl div{flex-direction:column;gap:2px}
+  .status-card dd{text-align:left}
+}
+
+/* botões: gradiente violeta → magenta */
+.btn,.btn-green,.filter.on,.card.selected .add,.admin-btn,.review-submit,.float-quote,.to-top{
+  background:linear-gradient(120deg,#7c3aed,#a855f7 55%,#d946ef)!important;
+  color:#fff!important; border:1px solid rgba(232,121,249,.55)!important;
+  border-radius:999px!important; font-weight:800!important;
+  box-shadow:0 12px 32px rgba(124,58,237,.50),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+.btn:hover,.btn-green:hover{box-shadow:0 16px 40px rgba(168,85,247,.60),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.btn-ghost,.filter,.nav nav a,.nav nav button,.admin-btn.ghost,.clear-btn,.qty button,.rm,.copy-btn{
+  background:rgba(255,255,255,.07)!important; color:#f5f0ff!important;
+  border:1px solid rgba(196,181,253,.40)!important; border-radius:999px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+.nav nav a:hover{background:rgba(168,85,247,.28)!important;color:#fff!important}
+.nav .btn{color:#fff!important}
+.send{background:linear-gradient(140deg,rgba(124,58,237,.35),rgba(217,70,239,.22))!important;
+  border:1px solid rgba(196,181,253,.40)!important;color:#f5f0ff!important}
+.send:hover{border-color:rgba(232,121,249,.75)!important}
+.admin-btn.danger{background:linear-gradient(120deg,#9d174d,#db2777)!important}
+
+/* preços: mono, magenta claro forte sobre roxo escuro */
+.price,.price-big,.u-preco-grande,[class*=price],.total-row strong,.dock strong,#dockTotal,
+.combo .price,.from strong{
+  font-family:var(--mono)!important; color:#f0abfc!important; font-weight:700!important;
+  text-shadow:0 0 16px rgba(232,121,249,.35);
+}
+.price small,.price-row small{color:#c4b5fd!important}
+.save-badge,.promo-badge{
+  background:linear-gradient(120deg,#7c3aed,#d946ef)!important;color:#fff!important;
+  border:1px solid rgba(232,121,249,.6)!important;
+}
+.tag{color:#e9d5ff!important}
+.card h3,.combo h3,.step h3,.restore-card h3,.review-card h3{color:#f5f0ff!important}
+.card .desc,.combo p,.step p{color:#d8ccf5!important}
+
+/* campos: fundo escuro, texto claro, placeholder visível */
+input[type=text],input[type=search],input[type=email],input[type=password],
+input[type=tel],input[type=number],input[type=date],select,textarea,.searchbox input{
+  background:rgba(18,6,38,.72)!important; color:#f5f0ff!important;
+  border:1px solid rgba(196,181,253,.45)!important; border-radius:14px!important;
+  color-scheme:dark;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#e879f9!important; outline:2px solid rgba(232,121,249,.45)!important; outline-offset:1px;
+}
+::placeholder{color:#a78bda!important;opacity:1}
+select option,select optgroup{background:#24104e;color:#f5f0ff}
+input[type=checkbox],input[type=radio]{accent-color:#a855f7}
+.searchbox,.sortbox{background:transparent!important;border:none!important;box-shadow:none!important}
+.field label,.u-legend-forte{color:#f5f0ff!important}
+.u-fieldset-azul{border:1px solid rgba(196,181,253,.40)!important;border-radius:16px}
+.u-cor-clara{color:#f0abfc!important}
+.u-cor-tinta{color:#f5f0ff!important}
+.u-aviso-montador{color:#f5d0fe!important}
+.dot-live{background:#e879f9!important;box-shadow:0 0 10px rgba(232,121,249,.9)!important}
+.dot-est{color:#c4b5fd!important}
+.err,.err-msg{color:#fda4af!important}
+.hint,.result-count,.char-count,.city-note,.review-note,.sum-note,.paste-note,.ba-note{
+  color:#c4b5fd!important;
+}
+
+/* faixa letreiro, anúncio e notícia */
+.marquee{background:#1e0a38!important;border-top:1px solid rgba(232,121,249,.5)!important;
+  border-bottom:1px solid rgba(232,121,249,.5)!important;color:#f5d0fe!important}
+.anuncio-topo{
+  background:linear-gradient(120deg,#7c3aed,#d946ef)!important;color:#fff!important;
+  border:1px solid rgba(232,121,249,.6)!important;
+}
+.noticia-card b{color:#f0abfc!important}
+
+/* antes/depois: moldura vidro; imagem clara mantida pra leitura */
+.ba-card{overflow:hidden}
+.ba-img{background:#fff;border:1px solid rgba(196,181,253,.5)!important;border-radius:14px}
+.ba-card.antes .ba-tag{color:#2a1152!important;background:#ddd6fe!important;border:1px solid #a78bfa!important}
+.ba-card.depois .ba-tag{color:#fff!important;background:linear-gradient(120deg,#7c3aed,#d946ef)!important;
+  border:1px solid rgba(232,121,249,.7)!important}
+.trust b,.city-pill{color:#f5f0ff!important}
+
+/* dock do orçamento em vidro, sem cobrir o essencial */
+.dock{border-radius:20px!important}
+.dock small{color:#c4b5fd!important}
+.dock strong{font-size:1.25rem}
+.cookies h3,.modal h3,.modal h4{color:#f5f0ff!important}
+dialog::backdrop{background:rgba(10,2,28,.72);backdrop-filter:blur(6px)}
+.toast{border-radius:16px!important;color:#f5f0ff!important}
+.skip{background:#7c3aed!important;color:#fff!important}
+
+/* avaliações */
+.star-label,.star-pick label{color:#c4b5fd!important}
+.star-pick input:checked ~ label,.star-pick label:hover{color:#e879f9!important}
+.reviews-summary strong{font-family:var(--mono)!important;color:#f0abfc!important}
+
+/* rodapé */
+footer{background:transparent!important}
+.foot{border-top:1px solid rgba(196,181,253,.28)!important}
+.foot p{color:#c4b5fd!important}
+.foot nav a,.foot nav button{color:#e9d5ff!important;background:transparent!important;border:none!important}
+.foot nav a:hover,.foot nav button:hover{color:#f0abfc!important}
+
+/* admin escondido: legível no tema violeta */
+#adminPanel{background:linear-gradient(180deg,#160826,#1e0a38)!important;color:#f5f0ff!important}
+.admin-top h2 em{color:#f0abfc!important}
+.admin-sub,.admin-status,.admin-login-state{color:#d8ccf5!important}
+.admin-card h3{color:#f5f0ff!important}
+.admin-row label,.admin-check{color:#d8ccf5!important}
+
+/* tabelas de combos */
+.combo table th{color:#f5f0ff!important;border-bottom:1px solid rgba(196,181,253,.35)!important}
+.combo table td{color:#d8ccf5!important;border-bottom:1px solid rgba(196,181,253,.16)!important}
+.faq summary{color:#f5f0ff!important;font-weight:700}
+.faq details p{color:#d8ccf5!important}
+
+/* barra de rolagem violeta (só estética) */
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#160826}
+::-webkit-scrollbar-thumb{background:linear-gradient(#7c3aed,#d946ef);border-radius:8px;border:2px solid #160826}
+
+/* correções de contraste sobre regras antigas com !important (neon/animacoes) */
+p,li,span,dt,dd,summary,label,small{color:#d8ccf5!important}
+strong,b{color:#f5f0ff!important}
+.chip span,.tag span,.btn-ghost span,.filter span{color:inherit!important}
+.status-card dt{color:#c4b5fd!important}
+.status-card .from span{color:#d8ccf5!important}
+.logo svg{filter:drop-shadow(0 0 10px rgba(168,85,247,.85)) hue-rotate(38deg) saturate(1.3)!important}
+.art-tile svg{filter:hue-rotate(38deg) saturate(1.4) brightness(1.9)!important}
+.send-label{color:#f5f0ff!important}
+.paste-note{background:rgba(124,58,237,.20)!important;color:#e9d5ff!important;
+  border:1px solid rgba(196,181,253,.45)!important;box-shadow:none!important}
+.cookies p,.modal p,.modal li{color:#d8ccf5!important}
+.restore-card p,.restore-card li{color:#d8ccf5!important}
+.price s{color:#b8a6e8!important}
+.pc-dica{color:#c4b5fd!important}
+.bento .celula b{color:#f0abfc!important}
+.price,.price-big,[class*=price]{color:#f0abfc!important}
+.btn,.btn-green,.float-quote,.to-top{color:#fff!important}
+.nav nav a,.nav nav button{white-space:nowrap}
+@media (min-width:861px){.nav nav a{padding:8px 11px;font-size:.88rem}}
+@media (max-width:860px){
+  .nav{padding:8px 10px!important;gap:8px}
+  .nav nav a,.nav nav button{padding:7px 13px!important;font-size:.88rem}
+}
+input,select,textarea{
+  background:rgba(18,6,38,.72)!important;color:#f5f0ff!important;
+  border:1px solid rgba(196,181,253,.45)!important;box-shadow:none!important;color-scheme:dark;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#e879f9!important;box-shadow:0 0 0 3px rgba(232,121,249,.30)!important;outline:none!important;
+}
+.admin-card label,.field label{color:#e9d5ff!important}
+:root{--neon:#e879f9!important;--neon-azul:#a855f7!important}
+.add,.card .add{
+  background:linear-gradient(120deg,#7c3aed,#a855f7 55%,#d946ef)!important;color:#fff!important;
+  border:1px solid rgba(232,121,249,.55)!important;border-radius:999px!important;font-weight:800!important;
+  box-shadow:0 10px 26px rgba(124,58,237,.50),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+.card .icon,.card .ic,.combo .icon{
+  background:linear-gradient(140deg,rgba(124,58,237,.45),rgba(217,70,239,.25))!important;
+  border:1px solid rgba(196,181,253,.45)!important;color:#f0abfc!important;
+}
+
+/* ---------- inspeção 2026-12-19: paleta, tipografia, creme, rodapé ---------- */
+:root{--fundo-1:#2a0a4a;--fundo-2:#12041f}
+body{
+  background:
+    radial-gradient(1000px 620px at 88% -8%,rgba(168,85,247,.34),transparent 62%),
+    radial-gradient(820px 560px at -12% 34%,rgba(91,33,182,.30),transparent 60%),
+    linear-gradient(180deg,var(--fundo-1) 0%,var(--fundo-2) 100%)!important;
+  background-attachment:fixed!important;
+}
+/* grão sutil + vinheta radial por cima de tudo (sem clique) */
+body::after{
+  content:"";position:fixed;inset:0;z-index:40;pointer-events:none;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 45%,transparent 58%,rgba(10,0,26,.5) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity:.55;mix-blend-mode:overlay;
+}
+/* sobretítulos mono numerados por seção */
+.sec-head::before{
+  display:block;margin-bottom:10px;
+  font:700 .74rem "IBM Plex Mono",ui-monospace,monospace;
+  letter-spacing:.34em;text-transform:uppercase;color:#f0abfc!important;
+}
+#servicos .sec-head::before{content:"01 · Serviços"}
+#recomendacoes .sec-head::before{content:"02 · PCs recomendados"}
+#montar .sec-head::before{content:"03 · Montador"}
+#combos .sec-head::before{content:"04 · Combos"}
+#como-funciona .sec-head::before{content:"05 · Como funciona"}
+#garantia .sec-head::before{content:"06 · Antes e depois"}
+#orcamento .sec-head::before{content:"07 · Orçamento"}
+#depoimentos .sec-head::before{content:"08 · Avaliações"}
+#achadinhos .sec-head::before{content:"09 · Achadinhos"}
+#duvidas .sec-head::before{content:"10 · Dúvidas"}
+/* acento itálico serifado no título + preços grandes em Bodoni */
+.hero h1 .glow{font-style:italic}
+.price,.price-big,.u-preco-grande{
+  font-family:"Bodoni Moda",Didot,Georgia,serif!important;font-weight:800!important;
+  font-size:1.55rem;letter-spacing:.01em;
+}
+.combo .price{font-size:1.9rem}
+.dock strong,#dockTotal{font-family:"Bodoni Moda",Didot,Georgia,serif!important;font-size:1.5rem}
+/* botões: pílula branca sólida (principal) + vidro; filtro selecionado branco */
+.hero-ctas .btn-green,.nav .btn{
+  background:#fff!important;color:#3b0764!important;border:1px solid #fff!important;
+  box-shadow:0 14px 36px rgba(192,38,211,.45),inset 0 1px 0 #fff!important;
+}
+.filter.on{background:#fff!important;color:#3b0764!important;border-color:#fff!important;
+  box-shadow:0 10px 26px rgba(192,38,211,.35)!important}
+.nav-carrinho{
+  display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;
+  padding:0 6px;border-radius:999px;background:#c026d3;color:#fff!important;
+  font:700 .74rem "IBM Plex Mono",ui-monospace,monospace;vertical-align:2px;
+}
+.nav-carrinho[hidden]{display:none}
+/* respiro claro creme: antes/depois + garantia */
+#garantia{
+  background:linear-gradient(180deg,#faf6ef,#f7f3ec)!important;
+  border-radius:30px;padding:34px 22px;margin:26px 0;
+  box-shadow:0 30px 70px rgba(8,1,24,.45);
+}
+#garantia h2,#garantia h3{color:#1d1030!important}
+#garantia p,#garantia li,#garantia span{color:#43335e!important}
+#garantia strong,#garantia b{color:#1d1030!important}
+#garantia .sec-head::before{color:#9333ea!important}
+#garantia .ba-card,#garantia .trust{
+  background:rgba(255,255,255,.78)!important;border:1px solid #e7ddf7!important;
+  box-shadow:0 18px 44px rgba(91,33,182,.14),inset 0 1px 0 #fff!important;color:#1d1030!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#garantia .ba-card.antes .ba-tag{background:#ede9fe!important;color:#3b0764!important;border-color:#c4b5fd!important}
+#garantia .ba-card.depois .ba-tag{background:linear-gradient(120deg,#7c3aed,#c026d3)!important;color:#fff!important}
+#garantia .trust-icon{color:#9333ea!important}
+#garantia .big{color:#9333ea!important;font-family:"Bodoni Moda",Didot,Georgia,serif}
+#garantia .ba-note{color:#6b5a8f!important}
+/* rodapé roxo quase preto com logotipo serifado gigante */
+footer{background:#12041f!important;position:relative;overflow:hidden;border-radius:30px 30px 0 0}
+.foot{position:relative;z-index:1}
+.foot::after{
+  content:"INFOTEC EF";display:block;margin-top:26px;white-space:nowrap;text-align:center;
+  font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:800;line-height:.95;
+  font-size:clamp(56px,12.5vw,150px);color:rgba(245,240,255,.13)!important;
+  letter-spacing:.01em;pointer-events:none;
+}
+
+/* Correção de conferência (19/12): título de seção não fica escondido
+   atrás do cabeçalho fixo ao navegar por âncora/menu. */
+section[id],article[id],div[id]{scroll-margin-top:118px}

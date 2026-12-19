@@ -1,0 +1,15 @@
+/* ============================================================
+   InfoTec EF — prévia violeta (2026-12-19)
+   chuva-pecas.css: camada do canvas de peças caindo.
+   Fica atrás do conteúdo, nunca recebe clique e tem
+   opacidade baixa pra não atrapalhar leitura.
+   ============================================================ */
+#chuvaPecas{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;opacity:.55;
+}
+/* conteúdo acima da chuva */
+.wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){
+  #chuvaPecas{display:none}
+}

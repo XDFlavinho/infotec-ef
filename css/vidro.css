@@ -1,0 +1,62 @@
+/* ============================================================
+   InfoTec EF — prévia violeta (2026-12-19)
+   vidro.css: material "vidro de gelo" (glassmorphism violeta)
+   aplicado aos painéis existentes. Só visual; nenhuma lógica.
+   Carregado antes de tema-viola.css (que fecha a cascata).
+   ============================================================ */
+
+/* utilitário reutilizável */
+.vidro{
+  background:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.05) 45%,rgba(168,85,247,.10))!important;
+  border:1px solid rgba(196,181,253,.35)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+          backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 24px 60px rgba(10,2,28,.55),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(196,181,253,.12)!important;
+}
+
+/* painéis e cards do site viram vidro violeta */
+.glass,.card,.step,.panel,.summary,.status-card,.combo,.faq details,.cookies,.modal,
+.nav,.art-tile,.trust,.ba-card,.restore-card,.review-card,.review-form,.reviews-summary,
+.reviews-list-wrap,.testi,.empty-state,.note,.noticia-card,.google-reviews,.bento .celula,
+.admin-card{
+  background:linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.045) 45%,rgba(168,85,247,.09))!important;
+  border:1px solid rgba(196,181,253,.32)!important;
+  border-radius:22px!important;
+  -webkit-backdrop-filter:blur(16px) saturate(155%);
+          backdrop-filter:blur(16px) saturate(155%);
+  box-shadow:0 22px 54px rgba(10,2,28,.50),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(196,181,253,.10)!important;
+  color:#f5f0ff!important;
+}
+/* brilho diagonal de vidro por cima (sem bloquear clique) */
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 34%,transparent 72%,rgba(232,121,249,.10))!important;
+}
+/* card selecionado / em destaque: borda magenta acesa */
+.card.selected,.combo.destaque{
+  border-color:rgba(232,121,249,.75)!important;
+  box-shadow:0 22px 54px rgba(10,2,28,.55),0 0 0 1px rgba(232,121,249,.45),0 0 34px rgba(168,85,247,.45),inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+/* navegação e dock: vidro mais denso pra leitura sobre a chuva de peças */
+.nav,.dock,.cookies,.toast{
+  background:linear-gradient(140deg,rgba(46,16,101,.72),rgba(30,10,56,.78))!important;
+  border:1px solid rgba(196,181,253,.40)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+          backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 20px 50px rgba(8,1,24,.60),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  color:#f5f0ff!important;
+}
+.chip,.tag,.city-pill,.pill{
+  background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(196,181,253,.35)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20)!important;
+  color:#f5f0ff!important;
+}
+/* sem suporte a backdrop-filter: fundo roxo sólido legível */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.card,.step,.panel,.summary,.status-card,.combo,.faq details,.cookies,.modal,
+  .nav,.art-tile,.trust,.ba-card,.restore-card,.review-card,.testi,.dock,.toast{
+    background:rgba(38,16,82,.94)!important;
+  }
+}
