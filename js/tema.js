@@ -1,2 +1,3 @@
-// Tema único branco: limpa preferência antiga e marca data-theme=light (roda no <head>).
-try{localStorage.removeItem("infotecef-tema");}catch(e){}document.documentElement.setAttribute("data-theme","light");
+// Tema padrao escuro (preto/verde); claro so se a pessoa escolheu antes (roda no <head>).
+(function(){var t="dark";try{t=localStorage.getItem("infotecef-tema")==="light"?"light":"dark";}catch(e){}
+document.documentElement.setAttribute("data-theme",t);})();

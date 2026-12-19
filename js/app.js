@@ -460,9 +460,8 @@ document.getElementById("clearBtn").addEventListener("click",function(){
   showToast("Pedido limpo. Pode começar de novo.");
 });
 
-/* site somente branco: limpa preferencia antiga de tema escuro */
-try{localStorage.removeItem("infotecef-tema");}catch(e){}
-document.documentElement.setAttribute("data-theme","light");
+/* tema padrao escuro; respeita escolha salva (claro como alternativa) */
+try{document.documentElement.setAttribute("data-theme",localStorage.getItem("infotecef-tema")==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}
 
 /* site se montando ao navegar: revela em cascata conforme rola */
 (function(){
