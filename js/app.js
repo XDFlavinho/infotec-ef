@@ -461,7 +461,7 @@ document.getElementById("clearBtn").addEventListener("click",function(){
 });
 
 /* tema padrao escuro; respeita escolha salva (claro como alternativa) */
-try{document.documentElement.setAttribute("data-theme",localStorage.getItem("infotecef-tema")==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}
+document.documentElement.setAttribute("data-theme","dark");
 
 /* site se montando ao navegar: revela em cascata conforme rola */
 (function(){
