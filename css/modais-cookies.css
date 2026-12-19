@@ -8,7 +8,7 @@
 .cookies p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
 .cookies .row{display:flex;gap:10px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:80;
-  background:linear-gradient(180deg,var(--light),var(--accent));color:#FFFFFF;font-weight:750;font-size:.94rem;
+  background:linear-gradient(180deg,var(--light),var(--accent));color:#ffffff;font-weight:750;font-size:.94rem;
   padding:13px 22px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.75);
   opacity:0;pointer-events:none;transition:all .35s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}

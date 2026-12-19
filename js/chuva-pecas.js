@@ -13,7 +13,7 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var ctx = canvas.getContext("2d");
-  var CORES = ["#a855f7", "#e879f9", "#c4b5fd", "#7c3aed", "#f0abfc"];
+  var CORES = ["#b5f25a", "#c5f47d", "#dff9b9", "#a5ed3a", "#dbf8af"];
   var TIPOS = ["ram", "ssd", "fan", "gpu", "cpu", "cubo"];
   var pecas = [], bolhas = [], largura = 0, altura = 0, rodando = true, ultimo = 0;
 
@@ -143,11 +143,11 @@
       if (bolha.y + 10 < 0) { bolhas[j] = novaBolha(true); continue; }
       ctx.save();
       ctx.globalAlpha = bolha.alfa;
-      ctx.strokeStyle = "#f0abfc"; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "#dbf8af"; ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(bolha.x + Math.sin(bolha.fase) * 7, bolha.y, bolha.r, 0, 6.283);
       ctx.stroke();
-      ctx.fillStyle = "rgba(240,171,252,.5)";
+      ctx.fillStyle = "rgba(219,248,175,.5)";
       ctx.beginPath();
       ctx.arc(bolha.x + Math.sin(bolha.fase) * 7 - bolha.r * 0.3, bolha.y - bolha.r * 0.3, bolha.r * 0.28, 0, 6.283);
       ctx.fill();

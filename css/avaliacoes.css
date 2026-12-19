@@ -12,7 +12,7 @@
 .star-pick input{position:absolute;opacity:0;pointer-events:none}
 .star-pick label{font-size:2rem;line-height:1;color:var(--faint);cursor:pointer;padding:4px 3px;transition:color .15s,transform .15s}
 .star-pick label:hover{transform:scale(1.12)}
-.star-pick label.on{color:var(--accent);text-shadow:0 0 14px rgba(0,71,255,.5)}
+.star-pick label.on{color:var(--accent);text-shadow:0 0 14px rgba(149,236,19,.5)}
 .star-pick input:focus-visible+label{outline:2px solid var(--light);outline-offset:2px;border-radius:8px}
 .star-label{font-size:.85rem;font-weight:700;color:var(--light);min-height:1.2em}
 .char-count{text-align:right;font-size:.78rem;color:var(--faint);margin-top:6px}
@@ -20,8 +20,8 @@
 .review-submit:disabled{opacity:.55;cursor:wait}
 .review-status{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;font-size:.9rem;line-height:1.5}
 .review-status.show{display:block}
-.review-status.ok{background:rgba(0,71,255,.13);border:1px solid rgba(0,71,255,.4);color:var(--ink)}
-.review-status.err{background:rgba(255,122,89,.12);border:1px solid rgba(255,122,89,.45);color:var(--ink)}
+.review-status.ok{background:rgba(149,236,19,.13);border:1px solid rgba(149,236,19,.4);color:var(--ink)}
+.review-status.err{background:rgba(186,243,101,.12);border:1px solid rgba(186,243,101,.45);color:var(--ink)}
 .reviews-list-wrap{padding:26px}
 .reviews-list{display:grid;gap:12px;margin-top:16px}
 .review-card{padding:18px;border:1px solid var(--edge-soft);border-radius:18px;background:rgba(255,255,255,.05)}

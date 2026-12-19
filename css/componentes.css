@@ -17,11 +17,11 @@
 @media(max-width:760px){.art-strip{grid-template-columns:repeat(2,1fr)}}
 .card{position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:74px;pointer-events:none;opacity:.55;
-  background:radial-gradient(120px 60px at 18% 0%,rgba(0,194,255,.28),transparent 70%),radial-gradient(90px 50px at 88% 0%,rgba(0,71,255,.16),transparent 70%)}
+  background:radial-gradient(120px 60px at 18% 0%,rgba(149,236,19,.28),transparent 70%),radial-gradient(90px 50px at 88% 0%,rgba(149,236,19,.16),transparent 70%)}
 .card .icon{width:56px;height:56px;border-radius:18px;position:relative}
-.card[data-cat="hardware"] .icon{background:linear-gradient(145deg,rgba(0,194,255,.30),rgba(0,71,255,.35))}
-.card[data-cat="rede"] .icon{background:linear-gradient(145deg,rgba(0,71,255,.26),rgba(11,20,5,.30))}
-.card[data-cat="combos"] .icon{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(0,71,255,.30))}
+.card[data-cat="hardware"] .icon{background:linear-gradient(145deg,rgba(149,236,19,.30),rgba(149,236,19,.35))}
+.card[data-cat="rede"] .icon{background:linear-gradient(145deg,rgba(149,236,19,.26),rgba(11,20,5,.30))}
+.card[data-cat="combos"] .icon{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(149,236,19,.30))}
 
 /* seções */
 section{padding:52px 0 8px}

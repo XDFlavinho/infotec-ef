@@ -1,24 +1,24 @@
 /* direcao-arte.css — InfoTec EF, identidade tecnologica premium editorial.
    Carregado por ULTIMO: remover este link reverte pra versao anterior.
-   Paleta 60-30-10: 60% preto #080B10 · 30% azul profundo #142943 ·
-   10% verde-limao #A3E635 (so conversao, selecao e destaque pontual).
-   Texto #F4F7FA · secundario #A8B3C2 · bordas #273548 · superficie #101720.
+   Paleta 60-30-10: 60% preto #0d1008 · 30% azul profundo #304314 ·
+   10% verde-limao #a3e635 (so conversao, selecao e destaque pontual).
+   Texto #f8faf4 · secundario #bacf9b · bordas #3b4b24 · superficie #1a2010.
    Principio: nem tudo e cartao. Catalogo vira lista, processo vira linha do
    tempo, garantia vira selo, achadinhos vira vitrine. Hierarquia por
    tipografia, espacamento e divisores — sem neon, sem sombra exagerada. */
 :root,html[data-theme="dark"]{
-  --da-fundo:#080B10; --da-azul:#142943; --da-azul-suave:#101E30;
-  --da-superficie:#101720; --da-superficie-2:#0C1219;
-  --da-verde:#A3E635; --da-verde-texto:#A3E635; --da-sobre-verde:#0D1604;
-  --da-texto:#F4F7FA; --da-sec:#A8B3C2; --da-borda:#273548; --da-borda-fraca:#1B2838;
-  --da-azul-claro:#5B7FA6; --da-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --da-fundo:#0d1008; --da-azul:#304314; --da-azul-suave:#233010;
+  --da-superficie:#1a2010; --da-superficie-2:#14190c;
+  --da-verde:#a3e635; --da-verde-texto:#a3e635; --da-sobre-verde:#0d1604;
+  --da-texto:#f8faf4; --da-sec:#bacf9b; --da-borda:#3b4b24; --da-borda-fraca:#2c381b;
+  --da-azul-claro:#89ad54; --da-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
 }
 html[data-theme="light"]{
-  --da-fundo:#F4F7FA; --da-azul:#142943; --da-azul-suave:#E3EDF7;
-  --da-superficie:#FFFFFF; --da-superficie-2:#EDF2F8;
-  --da-verde:#A3E635; --da-verde-texto:#3F6212; --da-sobre-verde:#14210A;
-  --da-texto:#0A2540; --da-sec:#42566B; --da-borda:#C7D5E6; --da-borda-fraca:#DCE7F3;
-  --da-azul-claro:#33506F;
+  --da-fundo:#f8faf4; --da-azul:#304314; --da-azul-suave:#eff7e3;
+  --da-superficie:#ffffff; --da-superficie-2:#f4f8ed;
+  --da-verde:#a3e635; --da-verde-texto:#3f6212; --da-sobre-verde:#14210a;
+  --da-texto:#2a400a; --da-sec:#5d7538; --da-borda:#dae6c7; --da-borda-fraca:#eaf3dc;
+  --da-azul-claro:#576f33;
 }
 
 html,body{background:var(--da-fundo)!important;color:var(--da-texto)!important}
@@ -49,7 +49,7 @@ p,li,dd,dt{color:var(--da-sec)}
 .btn:hover{transform:none;text-decoration:none}
 .btn-green{background:var(--da-verde)!important;color:var(--da-sobre-verde)!important;
   border:1px solid var(--da-verde)!important;box-shadow:none!important}
-.btn-green:hover{background:#BEF264!important;color:var(--da-sobre-verde)!important}
+.btn-green:hover{background:#bef264!important;color:var(--da-sobre-verde)!important}
 .btn-ghost{background:transparent!important;color:var(--da-texto)!important;
   border:1px solid var(--da-borda)!important;box-shadow:none!important}
 .btn-ghost:hover{border-color:var(--da-azul-claro)!important}
@@ -122,9 +122,9 @@ section{padding:76px 0 10px;scroll-margin-top:84px}
 /* ---------- hero assimetrico cinematografico ---------- */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
   padding:72px 0 60px;border-bottom:1px solid var(--da-borda-fraca);
-  background:radial-gradient(720px 440px at 84% 26%,rgba(20,41,67,.75),transparent 66%)}
+  background:radial-gradient(720px 440px at 84% 26%,rgba(48,67,20,.75),transparent 66%)}
 html[data-theme="light"] .hero{
-  background:radial-gradient(720px 440px at 84% 26%,rgba(20,41,67,.14),transparent 66%)}
+  background:radial-gradient(720px 440px at 84% 26%,rgba(48,67,20,.14),transparent 66%)}
 .hero h1{font-size:clamp(2.9rem,6vw,5rem)!important;line-height:.98;
   letter-spacing:-.042em;font-weight:900}
 .hero h1::before{content:"InfoTec EF — Franca · Patrocínio Paulista";display:block;
@@ -285,12 +285,12 @@ html[data-theme="light"] .hero{
   background:var(--da-azul)!important;border-color:var(--da-borda)!important}
 .combo:nth-child(1)::before,.combo:nth-child(7)::before,.combo:nth-child(9)::before{
   color:var(--da-verde)}
-.combo:nth-child(1) h3,.combo:nth-child(7) h3,.combo:nth-child(9) h3{color:#F4F7FA!important}
-.combo:nth-child(1) p,.combo:nth-child(7) p,.combo:nth-child(9) p{color:#A8B3C2!important}
+.combo:nth-child(1) h3,.combo:nth-child(7) h3,.combo:nth-child(9) h3{color:#f8faf4!important}
+.combo:nth-child(1) p,.combo:nth-child(7) p,.combo:nth-child(9) p{color:#bacf9b!important}
 .combo:nth-child(1) .price-big,.combo:nth-child(7) .price-big,
-.combo:nth-child(9) .price-big{color:#F4F7FA!important}
+.combo:nth-child(9) .price-big{color:#f8faf4!important}
 .combo:nth-child(1) .btn,.combo:nth-child(7) .btn,.combo:nth-child(9) .btn{
-  color:#F4F7FA!important;border-color:#33506F!important}
+  color:#f8faf4!important;border-color:#576f33!important}
 .combo h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2}
 .combo:nth-child(1) h3,.combo:nth-child(7) h3,.combo:nth-child(9) h3{
   font-size:clamp(1.55rem,2.6vw,2.05rem)}
@@ -320,14 +320,14 @@ html[data-theme="light"] .hero{
 #recomendacoes .restore-card:nth-child(4){background:var(--da-azul)!important;
   border:1px solid var(--da-borda)!important;border-radius:8px!important;
   padding:32px;margin-top:32px}
-#recomendacoes .restore-card:nth-child(4) h3{color:#F4F7FA!important}
-#recomendacoes .restore-card:nth-child(4) li{color:#A8B3C2!important;
-  border-bottom-color:#273548}
-#recomendacoes .restore-card:nth-child(4) li b{color:#F4F7FA!important}
+#recomendacoes .restore-card:nth-child(4) h3{color:#f8faf4!important}
+#recomendacoes .restore-card:nth-child(4) li{color:#bacf9b!important;
+  border-bottom-color:#3b4b24}
+#recomendacoes .restore-card:nth-child(4) li b{color:#f8faf4!important}
 #recomendacoes .restore-card:nth-child(4)>p,
-#recomendacoes .restore-card:nth-child(4) .preco-premontado{color:#A8B3C2!important}
+#recomendacoes .restore-card:nth-child(4) .preco-premontado{color:#bacf9b!important}
 #recomendacoes .restore-card:nth-child(4) .price-big,
-#recomendacoes .restore-card:nth-child(4) .preco-premontado b{color:#F4F7FA!important}
+#recomendacoes .restore-card:nth-child(4) .preco-premontado b{color:#f8faf4!important}
 #recomendacoes .restore-card:nth-child(4) .btn{background:var(--da-verde)!important;
   color:var(--da-sobre-verde)!important;border-color:var(--da-verde)!important}
 
@@ -378,8 +378,8 @@ html[data-theme="light"] .hero{
 #montadorPrecos hr{border:0;border-top:1px solid var(--da-borda-fraca);margin:16px 0}
 #montadorPrecos div[style]{background:var(--da-azul)!important;border:0!important;
   border-radius:6px!important;box-shadow:none!important;padding:22px 18px!important;
-  text-align:left!important;color:#F4F7FA!important}
-#montadorPrecos div[style] span{color:#A8B3C2!important}
+  text-align:left!important;color:#f8faf4!important}
+#montadorPrecos div[style] span{color:#bacf9b!important}
 #montadorPrecos div[style]>span:first-child{font-family:var(--da-mono);
   font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
 #montadorPrecos div[style] b{color:var(--da-verde)!important}
@@ -487,8 +487,8 @@ textarea{min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--da-verde)!important;outline:none}
 ::placeholder{color:var(--da-sec)!important;opacity:.8}
 select option{background:var(--da-superficie);color:var(--da-texto)}
-.err-msg{color:#F87171!important;font-size:.92rem}
-html[data-theme="light"] .err-msg{color:#DC2626!important}
+.err-msg{color:#c1f475!important;font-size:.92rem}
+html[data-theme="light"] .err-msg{color:#93dc26!important}
 .city-note,.char-count,.sum-note,.review-note{color:var(--da-sec)!important;font-size:.92rem}
 .pills{display:flex;gap:9px;flex-wrap:wrap}
 .pill span{background:transparent!important;color:var(--da-texto)!important;
@@ -496,7 +496,7 @@ html[data-theme="light"] .err-msg{color:#DC2626!important}
   padding:12px 18px;min-height:48px;display:inline-flex;align-items:center;
   cursor:pointer;font-weight:650}
 .pill input{accent-color:var(--da-verde)}
-.pill input:checked+span{background:var(--da-azul)!important;color:#F4F7FA!important;
+.pill input:checked+span{background:var(--da-azul)!important;color:#f8faf4!important;
   border-color:var(--da-azul)!important;box-shadow:inset 0 -2px 0 var(--da-verde)!important;
   font-weight:800}
 .summary{position:sticky;top:96px;background:var(--da-superficie)!important;
@@ -578,7 +578,7 @@ html[data-theme="light"] .err-msg{color:#DC2626!important}
 .star-label{color:var(--da-sec)}
 .review-submit{padding:15px 28px;width:100%}
 .review-status.ok{color:var(--da-verde-texto)!important}
-.review-status.err{color:#F87171!important}
+.review-status.err{color:#c1f475!important}
 .reviews-list{display:grid;gap:0}
 .review-card{padding:24px 0;border-top:1px solid var(--da-borda-fraca)!important}
 .review-card:first-child{border-top:0!important;padding-top:6px}
@@ -599,22 +599,22 @@ html[data-theme="light"] .err-msg{color:#DC2626!important}
 /* ---------- achadinhos: vitrine propria em azul profundo ---------- */
 #achadinhos{background:var(--da-azul);border:1px solid var(--da-borda);
   border-radius:8px;padding:52px 44px 44px;margin-top:76px}
-#achadinhos .sec-head h2{color:#F4F7FA!important}
-#achadinhos .sec-head p{color:#A8B3C2!important}
+#achadinhos .sec-head h2{color:#f8faf4!important}
+#achadinhos .sec-head p{color:#bacf9b!important}
 #achadinhos .restore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-#achadinhos .restore-card{background:#0C1A2C!important;border:1px solid #273548!important;
+#achadinhos .restore-card{background:#1f2c0c!important;border:1px solid #3b4b24!important;
   border-radius:8px!important;padding:20px;display:flex;flex-direction:column;gap:8px}
-.oferta-visual{height:138px;display:grid;place-items:center;background:#0A1420;
-  border:1px solid #1B2C42;border-radius:6px;color:#5B7FA6;margin-bottom:16px}
+.oferta-visual{height:138px;display:grid;place-items:center;background:#17200a;
+  border:1px solid #32421b;border-radius:6px;color:#89ad54;margin-bottom:16px}
 .oferta-visual svg{height:88px;width:auto;max-width:86%}
-#achadinhos .restore-card h3{color:#F4F7FA!important;font-size:1.09rem;line-height:1.35;
+#achadinhos .restore-card h3{color:#f8faf4!important;font-size:1.09rem;line-height:1.35;
   letter-spacing:-.01em;flex:1}
 #achadinhos .restore-card>p{font-family:var(--da-mono);font-size:.72rem;
-  letter-spacing:.18em;text-transform:uppercase;color:#8FA3BA!important}
+  letter-spacing:.18em;text-transform:uppercase;color:#abc485!important}
 #achadinhos .price-big{font-size:1.62rem;font-weight:850;letter-spacing:-.02em;
-  color:#F4F7FA!important;font-family:inherit}
+  color:#f8faf4!important;font-family:inherit}
 #achadinhos .restore-card .btn{align-self:flex-start;margin-top:12px;padding:12px 20px;
-  border-radius:6px!important;color:#F4F7FA!important;border-color:#33506F!important}
+  border-radius:6px!important;color:#f8faf4!important;border-color:#576f33!important}
 #achadinhos .restore-card .btn:hover{border-color:var(--da-verde)!important;
   color:var(--da-verde)!important}
 #achadinhos>p .btn{background:transparent!important;border:0!important;
@@ -673,7 +673,7 @@ footer{background:transparent!important;border:0!important;
 .toast{background:var(--da-superficie)!important;color:var(--da-texto)!important;
   border:1px solid var(--da-verde)!important;box-shadow:none!important;font-weight:750}
 dialog{background:transparent;border:none;max-width:min(680px,calc(100vw - 28px))}
-dialog::backdrop{background:rgba(4,6,10,.74)}
+dialog::backdrop{background:rgba(8,10,4,.74)}
 .modal{background:var(--da-superficie)!important;border:1px solid var(--da-borda)!important;
   border-radius:8px!important;box-shadow:none!important;padding:32px;
   max-height:86vh;overflow:auto}
@@ -693,7 +693,7 @@ dialog::backdrop{background:rgba(4,6,10,.74)}
   font-weight:800;cursor:pointer}
 .admin-btn.ghost{background:transparent!important;color:var(--da-texto)!important;
   border-color:var(--da-borda)!important}
-.admin-btn.danger{background:#DC2626!important;color:#fff!important;border-color:#DC2626!important}
+.admin-btn.danger{background:#93dc26!important;color:#ffffff!important;border-color:#93dc26!important}
 
 /* ---------- responsivo ---------- */
 @media(max-width:1100px){
@@ -792,7 +792,7 @@ dialog::backdrop{background:rgba(4,6,10,.74)}
 }
 @media print{
   .float-whatsapp,.float-quote,.dock,.cookies,.to-top,header{display:none!important}
-  body{background:#fff!important;color:#000!important}
+  body{background:#ffffff!important;color:#000000!important}
 }
 
 /* ajustes pos-print: menu desktop sem corte, preco sem quebra, divisor discreto */
@@ -831,7 +831,7 @@ dialog::backdrop{background:rgba(4,6,10,.74)}
   font-size:clamp(1.55rem,2.6vw,2.05rem)!important}
 .combo .price-big{color:var(--da-texto)!important}
 .combo:nth-child(1) .price-big,.combo:nth-child(7) .price-big,
-.combo:nth-child(9) .price-big{color:#F4F7FA!important}
+.combo:nth-child(9) .price-big{color:#f8faf4!important}
 .combo .btn{align-self:flex-start!important;width:auto!important}
 .price-big{font-family:inherit!important;letter-spacing:-.02em!important}
 #achadinhos{background:var(--da-azul)!important}
@@ -850,5 +850,5 @@ dialog::backdrop{background:rgba(4,6,10,.74)}
 .quote .pill span{border:1px solid var(--da-borda)!important}
 .quote .pill input:checked+span{border-color:var(--da-azul)!important}
 #totalValue{text-shadow:none!important}
-#achadinhos .restore-card>p.price-big{color:#F4F7FA!important}
+#achadinhos .restore-card>p.price-big{color:#f8faf4!important}
 #garantia .trust h3{font-size:clamp(1.7rem,3vw,2.3rem)!important}

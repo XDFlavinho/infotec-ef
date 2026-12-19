@@ -31,7 +31,7 @@ body{background:
   radial-gradient(700px 420px at 8% 0%,rgba(143,215,40,.16),transparent 65%),
   radial-gradient(760px 460px at 96% 12%,rgba(199,244,91,.10),transparent 65%),
   #0b1405!important;color:#f0f9e2}
-::selection{background:#4a7c0e;color:#fff}
+::selection{background:#4a7c0e;color:#ffffff}
 :focus-visible{outline-color:#c7f45b!important}
 
 /* liquid glass nos paineis/cards existentes */
@@ -80,7 +80,7 @@ body{background:
 .hero-art{border-color:#2e4a17!important;box-shadow:0 24px 60px rgba(3,8,1,.6),-18px 0 44px -18px rgba(143,215,40,.4)!important}
 .logo svg rect:first-of-type{fill:#8fd728}.logo svg rect:last-of-type{fill:#0b1405}
 .logo svg g{stroke:#c7f45b}
-.hero-art [stroke="#A3E635"]{stroke:#c7f45b}.hero-art [fill="#A3E635"]{fill:#8fd728}
+.hero-art [stroke="#a3e635"]{stroke:#c7f45b}.hero-art [fill="#a3e635"]{fill:#8fd728}
 .stars,.star-pick label.on,.star-pick label:hover{color:#c7f45b!important}
 .toast{border-color:#8fd728!important}
 .anuncio-topo{border-left-color:#8fd728!important;box-shadow:inset 3px 0 0 #c7f45b}
@@ -109,4 +109,4 @@ input:focus,select:focus,textarea:focus,.searchbox input:focus,.montador-grid se
 #metGrafico .met-col i{background:linear-gradient(180deg,#c7f45b,#74bc1b)}
 #adminArea[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{#totalValue{-webkit-text-fill-color:#000;color:#000!important;background:none}}
+@media print{#totalValue{-webkit-text-fill-color:#000000;color:#000000!important;background:none}}

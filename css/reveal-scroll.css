@@ -6,29 +6,29 @@
 .reveal.in{opacity:1!important;transform:none!important;filter:none!important;transition-delay:var(--d,0ms)!important}
 @media(prefers-reduced-motion:reduce){.reveal,.reveal.r-left,.reveal.r-right{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
 /* Admin branco/preto/azul neon */
-#adminPanel{position:fixed;inset:0;z-index:300;background:#fff;overflow-y:auto;display:none;padding:0 0 70px;color:#000}
+#adminPanel{position:fixed;inset:0;z-index:300;background:#ffffff;overflow-y:auto;display:none;padding:0 0 70px;color:#000000}
 #adminPanel.open{display:block}
 .admin-wrap{max-width:780px;margin:0 auto;padding:24px 18px}
 .admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.admin-top h2{font-size:clamp(28px,7vw,42px);font-weight:950;letter-spacing:-.03em;color:#000}
-.admin-top h2 em{font-style:normal;color:#0047FF;text-shadow:0 0 14px rgba(0,194,255,.65)}
-.admin-sub{color:#26303d;font-weight:700;line-height:1.55;margin-top:8px}
-.admin-card{background:#fff;border:3px solid #0047FF;border-radius:20px;box-shadow:0 0 0 1px #00C2FF,0 0 18px rgba(0,194,255,.50),7px 7px 0 #000;padding:22px;margin-top:20px}
-.admin-card h3{font-size:1.25rem;font-weight:950;color:#000;margin-bottom:6px}
-.admin-card p.hint{color:#26303d;font-weight:650;line-height:1.55;margin-bottom:8px}
-.admin-card label{display:grid;gap:7px;font-weight:900;color:#000;margin-top:14px}
-.admin-card input{background:#fff;border:2px solid #0047FF;border-radius:14px;color:#000;font:800 16px inherit;padding:14px;width:100%;min-width:0;box-shadow:0 0 0 1px rgba(0,194,255,.85),0 0 10px rgba(0,194,255,.40)}
-.admin-card input:focus{outline:3px solid #00C2FF;outline-offset:1px;border-color:#000}
+.admin-top h2{font-size:clamp(28px,7vw,42px);font-weight:950;letter-spacing:-.03em;color:#000000}
+.admin-top h2 em{font-style:normal;color:#95ec13;text-shadow:0 0 14px rgba(149,236,19,.65)}
+.admin-sub{color:#354320;font-weight:700;line-height:1.55;margin-top:8px}
+.admin-card{background:#ffffff;border:3px solid #95ec13;border-radius:20px;box-shadow:0 0 0 1px #95ec13,0 0 18px rgba(149,236,19,.50),7px 7px 0 #000000;padding:22px;margin-top:20px}
+.admin-card h3{font-size:1.25rem;font-weight:950;color:#000000;margin-bottom:6px}
+.admin-card p.hint{color:#354320;font-weight:650;line-height:1.55;margin-bottom:8px}
+.admin-card label{display:grid;gap:7px;font-weight:900;color:#000000;margin-top:14px}
+.admin-card input{background:#ffffff;border:2px solid #95ec13;border-radius:14px;color:#000000;font:800 16px inherit;padding:14px;width:100%;min-width:0;box-shadow:0 0 0 1px rgba(149,236,19,.85),0 0 10px rgba(149,236,19,.40)}
+.admin-card input:focus{outline:3px solid #95ec13;outline-offset:1px;border-color:#000000}
 .admin-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.admin-row{grid-template-columns:minmax(0,1fr)}.admin-card{padding:18px}}
-.admin-btn{background:#0047FF;color:#fff;border:3px solid #00C2FF;font:950 16px inherit;padding:15px 20px;border-radius:999px;cursor:pointer;min-height:54px;box-shadow:0 0 0 2px #000,0 0 16px rgba(0,194,255,.70),4px 4px 0 #000}
+.admin-btn{background:#95ec13;color:#ffffff;border:3px solid #95ec13;font:950 16px inherit;padding:15px 20px;border-radius:999px;cursor:pointer;min-height:54px;box-shadow:0 0 0 2px #000000,0 0 16px rgba(149,236,19,.70),4px 4px 0 #000000}
 .admin-btn:active{transform:scale(.97)}
-.admin-btn.ghost{background:#fff;color:#000;border-color:#0047FF}
-.admin-btn.danger{background:#fff;color:#b00020;border-color:#b00020;box-shadow:0 0 0 2px #000,4px 4px 0 #000}
+.admin-btn.ghost{background:#ffffff;color:#000000;border-color:#95ec13}
+.admin-btn.danger{background:#ffffff;color:#67a30d;border-color:#67a30d;box-shadow:0 0 0 2px #000000,4px 4px 0 #000000}
 .admin-btn:disabled{opacity:.45;cursor:not-allowed}
 .admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .admin-actions .admin-btn{flex:1;min-width:170px}
-.admin-status{font-weight:900;line-height:1.55;margin-top:16px;color:#0047FF}
-.admin-status.err{color:#b00020}
-.admin-login-state{font-weight:900;color:#000}
+.admin-status{font-weight:900;line-height:1.55;margin-top:16px;color:#95ec13}
+.admin-status.err{color:#67a30d}
+.admin-login-state{font-weight:900;color:#000000}
 @media print{#adminPanel{display:none!important}}

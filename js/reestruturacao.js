@@ -37,7 +37,7 @@
   function aplicarTema(tema) {
     document.documentElement.setAttribute("data-theme", tema);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", tema === "light" ? "#F4F7FB" : "#080B10");
+    if (meta) meta.setAttribute("content", tema === "light" ? "#f8fbf4" : "#0d1008");
     if (temaBtn) {
       temaBtn.setAttribute("aria-pressed", tema === "light" ? "true" : "false");
       temaBtn.setAttribute("aria-label",

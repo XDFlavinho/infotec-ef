@@ -3,20 +3,20 @@
    O flutuante some quando o dock do orçamento ou o aviso de cookies abre,
    pra não cobrir botão nenhum no celular. */
 .send[data-send="whatsapp"]{
-  background:#128C7E!important;border:2px solid var(--marinho,#0A2540)!important;
-  box-shadow:3px 3px 0 var(--marinho,#0A2540)!important}
-.send[data-send="whatsapp"]:hover{background:#0E7569!important}
-.whats-numero{font-weight:850;color:var(--marinho,#0A2540);margin:0 0 12px}
-.whats-numero a{color:#0E7569;font-weight:950;text-decoration:underline;text-underline-offset:3px}
+  background:#5b8c12!important;border:2px solid var(--marinho,#2a400a)!important;
+  box-shadow:3px 3px 0 var(--marinho,#2a400a)!important}
+.send[data-send="whatsapp"]:hover{background:#4c750e!important}
+.whats-numero{font-weight:850;color:var(--marinho,#2a400a);margin:0 0 12px}
+.whats-numero a{color:#4c750e;font-weight:950;text-decoration:underline;text-underline-offset:3px}
 footer .whats-numero{margin-top:12px}
 
 .float-whatsapp{
   position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:61;
   width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
-  color:#fff!important;background:#25D366;border:2px solid var(--marinho,#0A2540);
-  box-shadow:4px 4px 0 var(--marinho,#0A2540),0 12px 28px rgba(10,37,64,.30);
+  color:#ffffff!important;background:#25d366;border:2px solid var(--marinho,#2a400a);
+  box-shadow:4px 4px 0 var(--marinho,#2a400a),0 12px 28px rgba(42,64,10,.30);
   transition:opacity .25s,transform .25s}
-.float-whatsapp svg{width:30px;height:30px;fill:#fff}
+.float-whatsapp svg{width:30px;height:30px;fill:#ffffff}
 .float-whatsapp:hover{transform:translateY(-2px)}
 .float-whatsapp:active{transform:scale(.96)}
 /* dock do orçamento aberto ou cookies na tela: flutuante sai da frente */

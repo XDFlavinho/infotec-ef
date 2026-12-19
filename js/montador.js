@@ -179,7 +179,7 @@ function precosResumo(s){
  painel.innerHTML=linhas.join("<br>")
   +"<hr><span class=\"dot-est\">✕</span> Subtotal das peças (valor estimado): <b>"+brl(subtotal)+"</b>"
   +"<br>Mão de obra de montagem: <b>"+brl(mo)+"</b>"
-  +"<div style=\"margin-top:10px;padding:14px;border:3px solid #0047FF;border-radius:14px;background:#eaf2ff;box-shadow:0 0 14px rgba(0,194,255,.55);text-align:center\">"
+  +"<div style=\"margin-top:10px;padding:14px;border:3px solid #95ec13;border-radius:14px;background:#f6fdec;box-shadow:0 0 14px rgba(149,236,19,.55);text-align:center\">"
   +"<span style=\"display:block;font-weight:950\">💰 TOTAL ESTIMADO DO PC (peças + mão de obra)</span>"
   +"<b style=\"font-size:2em;line-height:1.15\">"+brl(total)+"</b>"
   +"<span style=\"display:block\"><small>peças "+brl(subtotal)+" + mão de obra "+brl(mo)+" · valor estimado, conferir na loja</small></span></div>"

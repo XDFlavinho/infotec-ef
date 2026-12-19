@@ -15,8 +15,8 @@
   display:flex; align-items:center; justify-content:center;
   padding:20px 16px calc(20px + env(safe-area-inset-bottom));
   background:
-    radial-gradient(560px 420px at 50% 38%,rgba(0,194,255,.20),transparent 65%),
-    linear-gradient(180deg,#ffffff,#eef4ff);
+    radial-gradient(560px 420px at 50% 38%,rgba(149,236,19,.20),transparent 65%),
+    linear-gradient(180deg,#ffffff,#f8feef);
   touch-action:pan-y; /* rolar com o dedo continua rolando a página atrás */
   opacity:1; transition:opacity .45s ease;
   /* rede de segurança sem JS: some sozinha mesmo assim */
@@ -31,24 +31,24 @@
   max-width:100%;
 }
 .pc-abertura-marca{
-  margin-top:22px; color:#000!important;
+  margin-top:22px; color:#000000!important;
   font-size:clamp(26px,7.5vw,38px); font-weight:950; letter-spacing:-.03em; line-height:1;
 }
-.pc-abertura-marca span{color:#0047FF!important}
+.pc-abertura-marca span{color:#95ec13!important}
 .pc-abertura-dica{
-  margin-top:10px; color:#000!important;
+  margin-top:10px; color:#000000!important;
   font-size:clamp(13.5px,3.8vw,15px); font-weight:800; letter-spacing:.02em;
   display:flex; align-items:center; gap:8px;
 }
 .pc-abertura-ponto{
   width:10px; height:10px; border-radius:50%; flex:none;
-  background:#0047FF; box-shadow:0 0 0 0 rgba(0,71,255,.55);
+  background:#95ec13; box-shadow:0 0 0 0 rgba(149,236,19,.55);
   animation:pc-abertura-pulsa 1.4s ease-out infinite;
 }
 @keyframes pc-abertura-pulsa{
-  0%{box-shadow:0 0 0 0 rgba(0,71,255,.55)}
-  70%{box-shadow:0 0 0 11px rgba(0,71,255,0)}
-  100%{box-shadow:0 0 0 0 rgba(0,71,255,0)}
+  0%{box-shadow:0 0 0 0 rgba(149,236,19,.55)}
+  70%{box-shadow:0 0 0 11px rgba(149,236,19,0)}
+  100%{box-shadow:0 0 0 0 rgba(149,236,19,0)}
 }
 
 /* ---------- palco + gabinete (proporcional: máx. ~62% da largura no celular) ---------- */
@@ -61,77 +61,77 @@
 .pa-pc::after{ /* halo azul no chão */
   content:""; position:absolute; left:2%; right:2%; bottom:-30px; height:38px;
   border-radius:50%; pointer-events:none;
-  background:radial-gradient(ellipse,rgba(0,71,255,.45),rgba(0,194,255,.18) 55%,transparent 72%);
+  background:radial-gradient(ellipse,rgba(149,236,19,.45),rgba(149,236,19,.18) 55%,transparent 72%);
   filter:blur(8px);
 }
 /* interior do gabinete */
 .pa-corpo{
   position:absolute; inset:0; border-radius:16px; overflow:hidden;
   background:
-    repeating-linear-gradient(90deg,transparent 0 26px,rgba(0,194,255,.06) 26px 27px),
-    repeating-linear-gradient(0deg,transparent 0 26px,rgba(0,194,255,.06) 26px 27px),
-    linear-gradient(155deg,#0a2470,#061640 58%,#030d2b);
-  border:3px solid #000;
-  box-shadow:10px 10px 0 #0047FF,inset 0 0 44px rgba(0,71,255,.55),inset 0 1px 0 rgba(255,255,255,.25);
+    repeating-linear-gradient(90deg,transparent 0 26px,rgba(149,236,19,.06) 26px 27px),
+    repeating-linear-gradient(0deg,transparent 0 26px,rgba(149,236,19,.06) 26px 27px),
+    linear-gradient(155deg,#47700a,#294006 58%,#1b2b03);
+  border:3px solid #000000;
+  box-shadow:10px 10px 0 #95ec13,inset 0 0 44px rgba(149,236,19,.55),inset 0 1px 0 rgba(255,255,255,.25);
 }
 /* fita LED no teto interno */
 .pa-led{
   position:absolute; top:0; left:6%; right:6%; height:5px; border-radius:0 0 6px 6px;
-  background:linear-gradient(90deg,#0047FF,#00C2FF,#7dd7ff,#00C2FF,#0047FF);
-  box-shadow:0 4px 18px rgba(0,194,255,.9);
+  background:linear-gradient(90deg,#95ec13,#95ec13,#c9f587,#95ec13,#95ec13);
+  box-shadow:0 4px 18px rgba(149,236,19,.9);
 }
 /* cooler do processador */
 .pa-cooler{
   position:absolute; left:7%; top:9%; width:27%; aspect-ratio:1; border-radius:14%;
-  background:linear-gradient(150deg,#12307e,#081c4d);
-  border:1px solid rgba(125,215,255,.55);
-  box-shadow:0 0 22px rgba(0,71,255,.5),inset 0 1px 0 rgba(255,255,255,.3);
+  background:linear-gradient(150deg,#537e12,#314d08);
+  border:1px solid rgba(201,245,135,.55);
+  box-shadow:0 0 22px rgba(149,236,19,.5),inset 0 1px 0 rgba(255,255,255,.3);
 }
 .pa-cooler .pa-fan{position:absolute; inset:9%}
 /* pentes de RAM */
 .pa-rams{position:absolute; left:42%; top:8%; display:flex; gap:5px; height:31%}
 .pa-rams i{
   display:block; width:9px; border-radius:3px;
-  background:linear-gradient(180deg,#00C2FF,#0047FF 30%,#0a2470 34%);
-  box-shadow:0 0 12px rgba(0,194,255,.7);
+  background:linear-gradient(180deg,#95ec13,#95ec13 30%,#47700a 34%);
+  box-shadow:0 0 12px rgba(149,236,19,.7);
 }
 /* placa de vídeo */
 .pa-gpu{
   position:absolute; left:6%; top:50%; width:64%; height:14%;
   border-radius:9px;
-  background:linear-gradient(160deg,#16368c,#0a1e52 65%);
-  border:1px solid rgba(0,194,255,.6);
-  box-shadow:0 10px 26px rgba(0,10,40,.55),0 0 24px rgba(0,71,255,.45);
+  background:linear-gradient(160deg,#5d8c16,#35520a 65%);
+  border:1px solid rgba(149,236,19,.6);
+  box-shadow:0 10px 26px rgba(23,37,3,.55),0 0 24px rgba(149,236,19,.45);
 }
 .pa-gpu::before{ /* faixa RGB da GPU */
   content:""; position:absolute; left:0; right:0; top:0; height:4px; border-radius:9px 9px 0 0;
-  background:linear-gradient(90deg,#0047FF,#00C2FF,#bdeaff);
-  box-shadow:0 2px 12px rgba(0,194,255,.95);
+  background:linear-gradient(90deg,#95ec13,#95ec13,#e4fac2);
+  box-shadow:0 2px 12px rgba(149,236,19,.95);
 }
 .pa-gpu .pa-fan{position:absolute; top:16%; width:24%; aspect-ratio:1}
 .pa-gpu .pa-fan.g1{left:7%}.pa-gpu .pa-fan.g2{left:40%}
 .pa-gpu b{
   position:absolute; right:6%; top:50%; transform:translateY(-50%);
   font:700 .58rem ui-monospace,Menlo,Consolas,monospace; letter-spacing:.14em;
-  color:#d9f3ff!important;
+  color:#effcdc!important;
 }
 /* SSD */
 .pa-ssd{
   position:absolute; left:7%; top:71%; width:34%; height:8%;
   border-radius:6px; display:flex; align-items:center; justify-content:center;
-  background:linear-gradient(140deg,#1a3f9e,#0a2470);
-  border:1px solid rgba(125,215,255,.65);
+  background:linear-gradient(140deg,#699e1a,#47700a);
+  border:1px solid rgba(201,245,135,.65);
   font:700 .6rem ui-monospace,Menlo,Consolas,monospace; letter-spacing:.22em;
-  color:#eaf7ff!important;
-  box-shadow:0 0 16px rgba(0,71,255,.6);
+  color:#f6fdec!important;
+  box-shadow:0 0 16px rgba(149,236,19,.6);
 }
 /* capa da fonte */
 .pa-fonte{
   position:absolute; left:0; right:0; bottom:0; height:15%;
-  background:linear-gradient(180deg,#0a1e52,#04102e);
-  border-top:1px solid rgba(125,215,255,.4);
+  background:linear-gradient(180deg,#35520a,#1d2e04);
+  border-top:1px solid rgba(201,245,135,.4);
   display:flex; align-items:center; padding-left:7%;
-  font:800 .62rem system-ui,sans-serif; letter-spacing:.30em; color:#9fdcff!important;
+  font:800 .62rem system-ui,sans-serif; letter-spacing:.30em; color:#d7f8a6!important;
 }
 /* coluna de 3 fans RGB na frente interna */
 .pa-fans{
@@ -143,34 +143,34 @@
 /* ventoinha RGB azul (anel + pás girando + cubo) */
 .pa-fan{
   position:relative; border-radius:50%;
-  border:2px solid rgba(125,215,255,.7);
-  background:radial-gradient(circle,rgba(4,16,46,.92) 30%,rgba(10,36,112,.6) 72%,rgba(0,71,255,.4));
-  box-shadow:0 0 16px rgba(0,71,255,.7),inset 0 0 14px rgba(0,194,255,.5);
+  border:2px solid rgba(201,245,135,.7);
+  background:radial-gradient(circle,rgba(29,46,4,.92) 30%,rgba(71,112,10,.6) 72%,rgba(149,236,19,.4));
+  box-shadow:0 0 16px rgba(149,236,19,.7),inset 0 0 14px rgba(149,236,19,.5);
 }
 .pa-fan::before{
   content:""; position:absolute; inset:7%; border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,rgba(0,194,255,.9) 0 26deg,rgba(0,71,255,.28) 26deg 60deg);
-  -webkit-mask:radial-gradient(circle,transparent 26%,#000 27%);
-          mask:radial-gradient(circle,transparent 26%,#000 27%);
+  background:repeating-conic-gradient(from 0deg,rgba(149,236,19,.9) 0 26deg,rgba(149,236,19,.28) 26deg 60deg);
+  -webkit-mask:radial-gradient(circle,transparent 26%,#000000 27%);
+          mask:radial-gradient(circle,transparent 26%,#000000 27%);
   animation:pa-fan-gira 1.5s linear infinite;
 }
 .pa-fan::after{
   content:""; position:absolute; inset:38%; border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#eaf7ff,#0047FF 72%);
-  box-shadow:0 0 10px rgba(0,194,255,.95);
+  background:radial-gradient(circle at 35% 30%,#f6fdec,#95ec13 72%);
+  box-shadow:0 0 10px rgba(149,236,19,.95);
 }
 @keyframes pa-fan-gira{to{transform:rotate(360deg)}}
 
 /* lateral de vidro temperado (reflexo + parafusos) */
 .pa-vidro{
   position:absolute; inset:0; border-radius:16px; z-index:3; pointer-events:none;
-  background:linear-gradient(118deg,rgba(255,255,255,.22),rgba(125,215,255,.06) 38%,rgba(0,71,255,.10) 72%,rgba(255,255,255,.16));
-  border:1px solid rgba(189,234,255,.65);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 30px rgba(0,194,255,.18);
+  background:linear-gradient(118deg,rgba(255,255,255,.22),rgba(201,245,135,.06) 38%,rgba(149,236,19,.10) 72%,rgba(255,255,255,.16));
+  border:1px solid rgba(228,250,194,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 30px rgba(149,236,19,.18);
 }
 .pa-vidro::after{
   content:""; position:absolute; right:9px; top:12px; width:7px; height:7px; border-radius:50%;
-  background:#eaf7ff; box-shadow:0 calc(var(--pa-w)*1.42 - 31px) 0 #eaf7ff,0 0 8px rgba(0,194,255,.85);
+  background:#f6fdec; box-shadow:0 calc(var(--pa-w)*1.42 - 31px) 0 #f6fdec,0 0 8px rgba(149,236,19,.85);
 }
 
 /* movimento reduzido: sem giro/flutuação, some em ~1s */

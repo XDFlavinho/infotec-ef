@@ -77,7 +77,7 @@ section:not(#orcamento){content-visibility:visible;contain-intrinsic-size:none}
   .hero-ctas .btn{flex:1 1 100%;min-height:48px;padding:12px 16px}
   .chips{gap:6px;margin-top:16px}
   .chip{font-size:13.5px;padding:7px 11px}
-  .hero-art{margin-bottom:12px;box-shadow:7px 7px 0 #0047FF!important}
+  .hero-art{margin-bottom:12px;box-shadow:7px 7px 0 #95ec13!important}
   .hero-art img{height:min(54vw,230px)}
   .status-card{padding:18px!important}
   .status-card dl{margin-top:10px}
@@ -90,7 +90,7 @@ section:not(#orcamento){content-visibility:visible;contain-intrinsic-size:none}
   .art-tile b{font-size:15px}
   .art-tile span{font-size:13.5px}
   .bento{gap:10px;margin:16px 0 2px}
-  .bento .celula{padding:13px 8px;box-shadow:4px 4px 0 #0047FF}
+  .bento .celula{padding:13px 8px;box-shadow:4px 4px 0 #95ec13}
   .bento .celula span{font-size:13px}
 
   /* busca/filtros */

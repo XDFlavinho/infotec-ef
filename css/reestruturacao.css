@@ -1,47 +1,47 @@
 /* reestruturacao.css — InfoTec EF preto + azul profundo + verde-limao (60-30-10).
-   60% preto #080B10 fundo dominante · 30% azul profundo #142943 cards/header/
-   footer/formularios · 10% verde-limao #A3E635 so CTA/preco/selecao/icone.
+   60% preto #0d1008 fundo dominante · 30% azul profundo #304314 cards/header/
+   footer/formularios · 10% verde-limao #a3e635 so CTA/preco/selecao/icone.
    Carregado por ULTIMO: remover este link reverte pro tema anterior.
    Tema padrao: escuro. Alternativa clara: html[data-theme="light"]. */
 :root,html[data-theme="dark"]{
-  --fundo:#080B10; --fundo-2:#0B0F14; --fundo-3:#10151D;
-  --azul:#142943; --azul-2:#1B3554; --azul-3:#203D5E; --azul-4:#263F5D;
-  --verde:#A3E635; --verde-2:#84CC16; --verde-3:#BEF264;
-  --verde-texto:#A3E635; --sobre-verde:#0D1604;
-  --texto:#F4F7FA; --texto-2:#A8B3C2; --borda:#273548; --campo:#111923;
-  --erro:#EF4444; --sucesso:#22C55E;
+  --fundo:#0d1008; --fundo-2:#11150a; --fundo-3:#181e0f;
+  --azul:#304314; --azul-2:#3d541b; --azul-3:#455e20; --azul-4:#475d26;
+  --verde:#a3e635; --verde-2:#84cc16; --verde-3:#bef264;
+  --verde-texto:#a3e635; --sobre-verde:#0d1604;
+  --texto:#f8faf4; --texto-2:#bacf9b; --borda:#3b4b24; --campo:#1c2311;
+  --erro:#abef44; --sucesso:#22c55e;
   --sombra:0 14px 36px rgba(0,0,0,.45);
   /* variaveis legadas remapeadas pra paleta nova */
-  --bg:#080B10!important; --deep:#0B0F14!important; --mid:#203D5E!important;
-  --accent:#A3E635!important; --light:#BEF264!important; --pale:#F4F7FA!important;
-  --white:#F4F7FA!important; --black:#080B10!important; --ink:#F4F7FA!important;
-  --muted:#A8B3C2!important; --faint:#A8B3C2!important;
-  --glass:#142943!important; --glass-soft:#1B3554!important;
-  --edge:#273548!important; --edge-soft:#273548!important;
+  --bg:#0d1008!important; --deep:#11150a!important; --mid:#455e20!important;
+  --accent:#a3e635!important; --light:#bef264!important; --pale:#f8faf4!important;
+  --white:#f8faf4!important; --black:#0d1008!important; --ink:#f8faf4!important;
+  --muted:#bacf9b!important; --faint:#bacf9b!important;
+  --glass:#304314!important; --glass-soft:#3d541b!important;
+  --edge:#3b4b24!important; --edge-soft:#3b4b24!important;
   --shadow:0 14px 36px rgba(0,0,0,.45)!important;
-  --neon:#A3E635!important; --neon-azul:#203D5E!important;
-  --marinho:#142943!important; --gelo:#080B10!important;
-  --laranja:#A3E635!important; --laranja-texto:#A3E635!important;
+  --neon:#a3e635!important; --neon-azul:#455e20!important;
+  --marinho:#304314!important; --gelo:#0d1008!important;
+  --laranja:#a3e635!important; --laranja-texto:#a3e635!important;
   color-scheme:dark;
 }
 html[data-theme="light"]{
-  --fundo:#F4F7FB; --fundo-2:#EAF0F7; --fundo-3:#FFFFFF;
-  --azul:#FFFFFF; --azul-2:#EDF2F8; --azul-3:#DCE7F3; --azul-4:#C7D5E6;
-  --verde:#A3E635; --verde-2:#65A30D; --verde-3:#4D7C0F;
-  --verde-texto:#3F6212; --sobre-verde:#14210A;
-  --texto:#0A2540; --texto-2:#42566B; --borda:#C7D5E6; --campo:#FFFFFF;
-  --erro:#DC2626; --sucesso:#16A34A;
-  --sombra:0 10px 30px rgba(10,37,64,.12);
-  --bg:#F4F7FB!important; --deep:#EAF0F7!important; --mid:#203D5E!important;
-  --accent:#65A30D!important; --light:#4D7C0F!important; --pale:#0A2540!important;
-  --white:#FFFFFF!important; --black:#0A2540!important; --ink:#0A2540!important;
-  --muted:#42566B!important; --faint:#64798F!important;
-  --glass:#FFFFFF!important; --glass-soft:#EDF2F8!important;
-  --edge:#C7D5E6!important; --edge-soft:#C7D5E6!important;
-  --shadow:0 10px 30px rgba(10,37,64,.12)!important;
-  --neon:#65A30D!important; --neon-azul:#203D5E!important;
-  --marinho:#142943!important; --gelo:#F4F7FB!important;
-  --laranja:#A3E635!important; --laranja-texto:#3F6212!important;
+  --fundo:#f8fbf4; --fundo-2:#f2f7ea; --fundo-3:#ffffff;
+  --azul:#ffffff; --azul-2:#f4f8ed; --azul-3:#eaf3dc; --azul-4:#dae6c7;
+  --verde:#a3e635; --verde-2:#65a30d; --verde-3:#4d7c0f;
+  --verde-texto:#3f6212; --sobre-verde:#14210a;
+  --texto:#2a400a; --texto-2:#5d7538; --borda:#dae6c7; --campo:#ffffff;
+  --erro:#93dc26; --sucesso:#16a34a;
+  --sombra:0 10px 30px rgba(42,64,10,.12);
+  --bg:#f8fbf4!important; --deep:#f2f7ea!important; --mid:#455e20!important;
+  --accent:#65a30d!important; --light:#4d7c0f!important; --pale:#2a400a!important;
+  --white:#ffffff!important; --black:#2a400a!important; --ink:#2a400a!important;
+  --muted:#5d7538!important; --faint:#82a44f!important;
+  --glass:#ffffff!important; --glass-soft:#f4f8ed!important;
+  --edge:#dae6c7!important; --edge-soft:#dae6c7!important;
+  --shadow:0 10px 30px rgba(42,64,10,.12)!important;
+  --neon:#65a30d!important; --neon-azul:#455e20!important;
+  --marinho:#304314!important; --gelo:#f8fbf4!important;
+  --laranja:#a3e635!important; --laranja-texto:#3f6212!important;
   color-scheme:light;
 }
 
@@ -344,7 +344,7 @@ footer{background:var(--azul)!important;border:1px solid var(--borda);border-rad
   box-shadow:var(--sombra)!important}
 .float-whatsapp svg{fill:var(--sobre-verde)!important}
 dialog{background:transparent;border:none;max-width:min(680px,calc(100vw - 28px))}
-dialog::backdrop{background:rgba(4,6,10,.72)}
+dialog::backdrop{background:rgba(8,10,4,.72)}
 .modal{padding:26px;max-height:86vh;overflow:auto}
 .modal p,.modal li{color:var(--texto-2)!important}
 .skip{background:var(--verde)!important;color:var(--sobre-verde)!important;font-weight:900}
@@ -352,7 +352,7 @@ dialog::backdrop{background:rgba(4,6,10,.72)}
 .admin-btn{background:var(--verde)!important;color:var(--sobre-verde)!important;border:1px solid var(--verde-2)!important;
   border-radius:999px;padding:11px 18px;font-weight:850;cursor:pointer}
 .admin-btn.ghost{background:var(--azul-2)!important;color:var(--texto)!important;border-color:var(--borda)!important}
-.admin-btn.danger{background:var(--erro)!important;color:#fff!important;border-color:var(--erro)!important}
+.admin-btn.danger{background:var(--erro)!important;color:#ffffff!important;border-color:var(--erro)!important}
 .admin-status{color:var(--texto-2)}
 /* abertura do PC na paleta nova */
 .pc-abertura{background:var(--fundo)!important}
@@ -410,7 +410,7 @@ dialog::backdrop{background:rgba(4,6,10,.72)}
 }
 @media print{
   .float-whatsapp,.float-quote,.dock,.cookies,.to-top,header{display:none!important}
-  body{background:#fff!important;color:#000!important}
+  body{background:#ffffff!important;color:#000000!important}
 }
 
 /* correcoes de cascata: regras antigas genericas (button azul, span/p pretos
@@ -421,7 +421,7 @@ button{background:var(--azul-2)!important;color:var(--texto)!important;
 .send[data-send="whatsapp"],.admin-btn,.dock .btn{
   background:var(--verde)!important;color:var(--sobre-verde)!important;border-color:var(--verde-2)!important}
 .admin-btn.ghost{background:var(--azul-2)!important;color:var(--texto)!important;border-color:var(--borda)!important}
-.admin-btn.danger{background:var(--erro)!important;color:#fff!important;border-color:var(--erro)!important}
+.admin-btn.danger{background:var(--erro)!important;color:#ffffff!important;border-color:var(--erro)!important}
 .clear-btn,.clear-x{background:transparent!important;border-color:transparent!important}
 .tema-btn,.menu-btn{background:var(--azul-2)!important;color:var(--texto)!important;border:1px solid var(--borda)!important}
 .tema-btn:hover,.menu-btn:hover{border-color:var(--verde-2)!important}

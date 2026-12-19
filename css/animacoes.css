@@ -32,11 +32,11 @@ header .nav{animation:assemble .7s cubic-bezier(.22,.9,.3,1) both}
  .nav .logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
  .nav nav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .nav nav::-webkit-scrollbar{display:none}
- .nav nav a,.nav nav button{flex:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(0,71,255,.35);transition:transform .15s,background .2s,box-shadow .2s}
- .nav nav a:active,.nav nav button:active{transform:scale(.94);background:rgba(0,71,255,.35);box-shadow:0 0 18px rgba(0,71,255,.55)}
- .nav nav a.btn-green{background:linear-gradient(135deg,#00C2FF,#0047FF);color:#FFFFFF;box-shadow:0 4px 18px rgba(0,71,255,.45)}
+ .nav nav a,.nav nav button{flex:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(149,236,19,.35);transition:transform .15s,background .2s,box-shadow .2s}
+ .nav nav a:active,.nav nav button:active{transform:scale(.94);background:rgba(149,236,19,.35);box-shadow:0 0 18px rgba(149,236,19,.55)}
+ .nav nav a.btn-green{background:linear-gradient(135deg,#95ec13,#95ec13);color:#ffffff;box-shadow:0 4px 18px rgba(149,236,19,.45)}
 }
 .btn{transition:transform .15s,box-shadow .2s,filter .2s}
 .btn:active{transform:scale(.96);filter:brightness(1.15)}
-.btn:hover{box-shadow:0 6px 24px rgba(0,71,255,.45)}
-.blob,.orb,.liquid-waves{display:none!important} body{background:#fff!important;color:#000!important} p,li,span{color:#000!important;font-weight:600} h1,h2,h3,strong{color:#000!important;font-weight:900}   @media(max-width:760px){}.card,.status-card{background:#fff!important;border:3px solid #0047FF!important;box-shadow:0 0 18px rgba(0,71,255,.55),8px 8px 0 #000!important;color:#000!important} .btn,.add,.filter.on,button{background:#0047FF!important;color:#fff!important;border:2px solid #000!important;box-shadow:0 0 16px rgba(0,71,255,.7)!important;font-weight:900!important}
+.btn:hover{box-shadow:0 6px 24px rgba(149,236,19,.45)}
+.blob,.orb,.liquid-waves{display:none!important} body{background:#ffffff!important;color:#000000!important} p,li,span{color:#000000!important;font-weight:600} h1,h2,h3,strong{color:#000000!important;font-weight:900}   @media(max-width:760px){}.card,.status-card{background:#ffffff!important;border:3px solid #95ec13!important;box-shadow:0 0 18px rgba(149,236,19,.55),8px 8px 0 #000000!important;color:#000000!important} .btn,.add,.filter.on,button{background:#95ec13!important;color:#ffffff!important;border:2px solid #000000!important;box-shadow:0 0 16px rgba(149,236,19,.7)!important;font-weight:900!important}

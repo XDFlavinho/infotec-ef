@@ -1,25 +1,25 @@
 /* correcao.css — 19/12/2026, bugs do vídeo do Flavio.
    Carregado por ÚLTIMO. Tema único escuro XD mask (claro removido:
    misturava painéis pretos em fundo branco e texto branco no branco). */
-html,body{background:#08090D!important;color:#FFFFFF!important}
+html,body{background:#0b0e07!important;color:#ffffff!important}
 body{padding-bottom:104px}
 .tema-btn{display:none!important}
 h1,h2,h3,h4,.btn,.send,.send *{text-shadow:none!important}
 section,.panel,.summary,.modal,.cookies,.dock,.toast{background-color:transparent}
-#achadinhos{background:#0D1B33!important}
+#achadinhos{background:#24330d!important}
 
 /* botões de envio: todos na paleta, legíveis, sem laranja/sombra fantasma */
-.send{background:#0C1322!important;color:#FFFFFF!important;
-  border:1px solid #26395E!important;box-shadow:none!important;
-  -webkit-text-fill-color:#FFFFFF!important}
-.send *{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
-.send small{color:#B9C4D6!important;-webkit-text-fill-color:#B9C4D6!important}
-.send svg{filter:none!important;color:#7FB0FF!important}
-.send:hover{border-color:#1769FF!important;background:#0D1B33!important}
-.send[data-send="whatsapp"]{background:linear-gradient(92deg,#0F53D6,#6A1FB8)!important;
+.send{background:#19220c!important;color:#ffffff!important;
+  border:1px solid #485e26!important;box-shadow:none!important;
+  -webkit-text-fill-color:#ffffff!important}
+.send *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+.send small{color:#cbdbb4!important;-webkit-text-fill-color:#cbdbb4!important}
+.send svg{filter:none!important;color:#caf589!important}
+.send:hover{border-color:#9fee28!important;background:#24330d!important}
+.send[data-send="whatsapp"]{background:linear-gradient(92deg,#86d411,#7bb81f)!important;
   border-color:transparent!important}
-.send[data-send="whatsapp"] small{color:#EAF1FF!important;
-  -webkit-text-fill-color:#EAF1FF!important}
+.send[data-send="whatsapp"] small{color:#f6fdec!important;
+  -webkit-text-fill-color:#f6fdec!important}
 
 /* Achadinhos compacto: nada de card gigante vazio */
 #achadinhos .restore-grid{align-items:start}
@@ -33,17 +33,17 @@ section,.panel,.summary,.modal,.cookies,.dock,.toast{background-color:transparen
 
 /* dock mobile organizado: orçamento esquerda, WhatsApp direita, subir acima */
 .float-quote{left:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;
-  background:linear-gradient(92deg,#0F53D6,#6A1FB8)!important;color:#FFFFFF!important;
+  background:linear-gradient(92deg,#86d411,#7bb81f)!important;color:#ffffff!important;
   border:1px solid transparent!important;box-shadow:0 10px 28px rgba(0,0,0,.5)!important;
   padding:13px 18px!important;max-width:calc(100vw - 96px)}
 .float-whatsapp{right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;
-  background:linear-gradient(92deg,#0F53D6,#6A1FB8)!important;
+  background:linear-gradient(92deg,#86d411,#7bb81f)!important;
   border:1px solid transparent!important;box-shadow:0 10px 28px rgba(0,0,0,.5)!important}
 .to-top{right:16px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;
-  background:#0C1322!important;color:#FFFFFF!important;border:1px solid #26395E!important}
+  background:#19220c!important;color:#ffffff!important;border:1px solid #485e26!important}
 .dock{bottom:calc(84px + env(safe-area-inset-bottom))!important;
-  background:#0C1322!important;color:#FFFFFF!important}
-.cookies{background:#0C1322!important;color:#FFFFFF!important;
+  background:#19220c!important;color:#ffffff!important}
+.cookies{background:#19220c!important;color:#ffffff!important;
   bottom:calc(84px + env(safe-area-inset-bottom))!important}
 
 @media(max-width:640px){
