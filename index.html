@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="InfoTec EF — serviços de informática em Franca e Patrocínio Paulista: formatação, PC lento, montagem de PC gamer, upgrade SSD, backup, impressora e Wi-Fi. Monte seu orçamento e envie pelo Telegram, Instagram, Facebook ou TikTok.">
-<meta name="theme-color" content="#1e0a38">
+<meta name="theme-color" content="#0047FF">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://xdflavinho.github.io/infotec-ef/">
 <meta name="author" content="InfoTec EF">
@@ -28,9 +28,9 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vocês atendem em quais cidades e horários?","acceptedAnswer":{"@type":"Answer","text":"Franca e Patrocínio Paulista, com atendimento presencial, coleta e entrega. Segunda a sexta a partir das 17h, sábado a partir das 13h e domingo a partir das 8h."}},{"@type":"Question","name":"O preço do site é o preço final?","acceptedAnswer":{"@type":"Answer","text":"É a base do orçamento. Se no diagnóstico aparecer algo a mais, você fica sabendo do valor antes de qualquer serviço começar."}},{"@type":"Question","name":"Formatar apaga meus arquivos?","acceptedAnswer":{"@type":"Answer","text":"A formatação limpa o sistema, então o certo é fazer backup antes."}}]}
 </script>
 <title>InfoTec EF — Informática em Franca e Patrocínio Paulista</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261219-viola1">
-<link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=20261219-viola1">
-<link rel="apple-touch-icon" href="favicon.svg?v=20261219-viola1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261218-neon1">
+<link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=20261218-neon1">
+<link rel="apple-touch-icon" href="favicon.svg?v=20261218-neon1">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/componentes.css">
@@ -54,14 +54,7 @@
 <link rel="stylesheet" href="css/utilitarios.css">
 <link rel="stylesheet" href="css/inovacao.css">
 <link rel="stylesheet" href="css/responsivo.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=IBM+Plex+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vidro.css">
-<link rel="stylesheet" href="css/pc-3d.css">
-<link rel="stylesheet" href="css/chuva-pecas.css">
-<link rel="stylesheet" href="css/pressao.css">
-<link rel="stylesheet" href="css/tema-viola.css">
+<link rel="stylesheet" href="css/pc-abertura.css">
 <noscript><link rel="stylesheet" href="css/noscript.css"></noscript>
 
 
@@ -73,10 +66,28 @@
 
 </head>
 <body>
+<div class="pc-abertura" id="pcAbertura" aria-hidden="true">
+  <div class="pc-abertura-caixa">
+    <div class="pa-pc">
+      <div class="pa-corpo">
+        <div class="pa-led"></div>
+        <div class="pa-cooler"><div class="pa-fan"></div></div>
+        <div class="pa-rams"><i></i><i></i><i></i><i></i></div>
+        <div class="pa-gpu"><div class="pa-fan g1"></div><div class="pa-fan g2"></div><b>GPU</b></div>
+        <div class="pa-ssd">SSD</div>
+        <div class="pa-fonte">INFOTEC EF</div>
+        <div class="pa-fans"><div class="pa-fan"></div><div class="pa-fan"></div><div class="pa-fan"></div></div>
+      </div>
+      <div class="pa-vidro"></div>
+    </div>
+    <p class="pc-abertura-marca">InfoTec <span>EF</span></p>
+    <p class="pc-abertura-dica"><i class="pc-abertura-ponto"></i>PC ligado · toque pra entrar</p>
+  </div>
+</div>
+<script src="js/pc-abertura.js"></script>
 <a class="skip" href="#servicos">Pular para os serviços</a>
 <div class="aurora" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><svg class="liquid-waves" viewBox="0 0 2400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C200 60 400 160 600 110 C800 60 1000 160 1200 110 C1400 60 1600 160 1800 110 C2000 60 2200 160 2400 110 L2400 180 L0 180 Z" fill="rgba(0,71,255,.35)"/></svg><svg class="liquid-waves w2" viewBox="0 0 2400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C200 60 400 160 600 110 C800 60 1000 160 1200 110 C1400 60 1600 160 1800 110 C2000 60 2200 160 2400 110 L2400 180 L0 180 Z" fill="rgba(0,71,255,.35)"/></svg></div>
 <div class="grid-overlay" aria-hidden="true"></div>
-<canvas id="chuvaPecas" aria-hidden="true"></canvas>
 
 <div class="wrap">
 <header>
@@ -94,16 +105,13 @@
       <a href="#garantia">Garantia</a>
       <a href="#depoimentos">Avaliações</a>
       <a href="#duvidas">Dúvidas</a>
-      <a class="keep btn btn-green" href="#orcamento">Orçamento <span class="nav-carrinho" id="navCarrinho" hidden>0</span></a>
+      <a class="keep btn btn-green" href="#orcamento">Orçamento</a>
     </nav>
   </div>
 </header>
 
 <div class="anuncio-topo" id="anuncioTopo" role="status"></div><article class="noticia-card" id="noticiaCard"><b>Novidade</b><h2 id="noticiaTitulo"></h2><p id="noticiaTexto"></p><time id="noticiaData"></time></article>
 <main id="topo">
-  <div class="pc-cena" id="pcCena">
-   <div class="pc-sticky">
-  <div class="pc-nome" aria-hidden="true">INFOTEC EF</div>
   <div class="hero">
     <div>
       <h1>PC lento, travando ou <span class="glow">nem liga?</span><br>A gente resolve.</h1>
@@ -118,53 +126,9 @@
         <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Atendimento presencial, coleta e entrega</span>
         <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 90 dias na mão de obra</span>
       </div>
-      <p class="pc-dica" aria-hidden="true">Role pra girar e abrir o PC <span>↓</span></p>
     </div>
-    <div class="hero-side"><div class="pc-palco">
-      <div class="pc-halo" aria-hidden="true"></div>
-      <div class="pc-fita f1" aria-hidden="true"></div>
-      <div class="pc-fita f2" aria-hidden="true"></div>
-      <div class="pc" id="pcGamer" role="button" tabindex="0" aria-label="PC gamer da InfoTec EF: toque para acelerar as ventoinhas; role a página para girar e abrir a lateral de vidro">
-        <div class="pc-fundo" aria-hidden="true"></div>
-        <div class="pc-corpo" aria-hidden="true">
-          <div class="pc-led"></div>
-          <div class="pc-cooler"><div class="fan"></div></div>
-          <div class="pc-rams"><i></i><i></i><i></i><i></i></div>
-          <div class="pc-gpu"><div class="fan g1"></div><div class="fan g2"></div><b>GPU</b></div>
-          <div class="pc-ssd">SSD</div>
-          <div class="pc-fans"><div class="fan"></div><div class="fan"></div><div class="fan"></div></div>
-          <div class="pc-fonte">INFOTEC EF</div>
-        </div>
-        <div class="pc-traseira" aria-hidden="true">
-          <div class="pc-io"><i></i><i></i><i></i><i></i></div>
-          <div class="pc-exaustor"><div class="fan"></div></div>
-          <div class="pc-slots"><i></i><i></i><i></i><i></i></div>
-          <div class="pc-fonte-grade"></div>
-        </div>
-        <div class="pc-vidro" aria-hidden="true"></div>
-        <div class="pc-reflexo" aria-hidden="true"></div>
-        <div class="pc-estalo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <span class="pc-rotulo r-ram" aria-hidden="true">Memória RAM</span>
-      <span class="pc-rotulo r-gpu" aria-hidden="true">Placa de vídeo</span>
-      <span class="pc-rotulo r-ssd" aria-hidden="true">SSD rápido</span>
-      <span class="pc-rotulo r-fans" aria-hidden="true">Fans RGB</span>
-      <div class="pressao" id="pressaoPill" aria-hidden="true"><span class="pressao-rotulo">Pressão</span><span class="pressao-trilho"><span class="pressao-nivel" id="pressaoNivel"></span></span><span class="pressao-valor" id="pressaoValor">0%</span></div>
-      <div class="pc-chao" aria-hidden="true"></div>
-    </div>
-</div>
-    <div class="pc-variantes" role="group" aria-label="Variantes de PC: muda a cor RGB">
-      <button type="button" class="pc-variante" data-rgb="-115">Escritório</button>
-      <button type="button" class="pc-variante on" data-rgb="0" aria-pressed="true">Gamer</button>
-      <button type="button" class="pc-variante" data-rgb="50">Intermediário</button>
-      <button type="button" class="pc-variante" data-rgb="100">MONSTRO</button>
-      <a class="pc-variantes-link" href="#recomendacoes">ver as 4 configs ↓</a>
-    </div>
-  </div>
-   </div>
-  </div>
-
-  <aside class="status-card glass" aria-label="Horários e atendimento">
+    <div class="hero-side"><figure class="hero-art" aria-hidden="true"><img src="img/hero-pc.svg" alt="PC gamer, monitor, caixinha de som, teclado e mouse em desenho cartoon azul e branco" width="900" height="600" loading="eager"></figure>
+<aside class="status-card glass" aria-label="Horários e atendimento">
       <div class="live"><span class="dot" aria-hidden="true"></span><span id="statusText">Atendimento presencial</span></div>
       <dl>
         <div><dt>Segunda a sexta</dt><dd data-hours="segSex">17h às 22h</dd></div>
@@ -177,7 +141,9 @@
         <span>Não sabe o que o PC tem?<br>Diagnóstico abatido se fechar o serviço.</span>
         <div><strong>R$ 60</strong><small>diagnóstico</small></div>
       </div>
-    </aside>
+    </aside></div>
+  </div>
+
 
   <div class="art-strip" aria-label="O que a InfoTec EF resolve">
     <div class="art-tile glass"><svg viewBox="0 0 64 64" fill="none" stroke="#0047FF" stroke-width="3" stroke-linecap="round"><rect x="8" y="10" width="48" height="32" rx="5"/><path d="M24 52h16M32 42v10M18 32l9-10 7 6 12-13"/></svg><b>PC lento</b><span>Otimização e upgrade</span></div>
@@ -194,7 +160,7 @@
     <div class="toolbar">
       <div class="searchbox" id="searchBox">
         <label class="sr-only" for="busca">Buscar serviço</label>
-        <input type="search" id="busca" placeholder="Buscar: formatação, SSD, Wi-Fi, senha..." autocomplete="off" enterkeyhint="search">
+        <input type="search" id="busca" placeholder="Buscar: formatação, SSD, Wi-Fi..." autocomplete="off" enterkeyhint="search">
         <button type="button" class="clear-x" id="clearSearch" aria-label="Limpar busca">×</button>
       </div>
       <div class="sortbox">
@@ -750,12 +716,5 @@
 <script type="module" src="js/admin.js"></script>
 <script src="js/montador.js"></script>
 <script src="js/inovacao.js"></script>
-<script src="js/pc-scroll.js"></script>
-<div class="pc-ligado" id="pcLigado" role="status" aria-live="polite" hidden>
-  <p class="pc-ligado-titulo">PC LIGADO!</p>
-  <p class="pc-ligado-sub">Fans no talo, RGB aceso. É assim que o seu volta da InfoTec EF.</p>
-</div>
-<script src="js/chuva-pecas.js"></script>
-<script src="js/pressao-pc.js"></script>
 </body>
 </html>

@@ -1,19 +1,189 @@
-/* Celular primeiro: bento 2 colunas, scroll-snap, CTA sem cobrir conteúdo, movimento reduzido. */
-/* ===== Responsivo + movimento reduzido (inovação) ===== */
-@media(max-width:640px){
- .bento{grid-template-columns:repeat(2,1fr)}
- /* carrossel com scroll-snap nas listas de recomendados/achadinhos */
- #recomendacoes .restore-grid,#achadinhos .restore-grid{
-  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
-  padding:6px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- #recomendacoes .restore-grid::-webkit-scrollbar,#achadinhos .restore-grid::-webkit-scrollbar{display:none}
- #recomendacoes .restore-card,#achadinhos .restore-card{flex:0 0 86%;scroll-snap-align:start}
- body{padding-bottom:96px}
- .float-quote{bottom:calc(18px + env(safe-area-inset-bottom))}
- .to-top{bottom:calc(92px + env(safe-area-inset-bottom))}
+/* ============================================================
+   InfoTec EF — responsivo 9:16 que encaixa (2026-12-19)
+   Correção do celular: tipografia fluida clamp(), hero compacto
+   sem 100vh vazio, imagens com altura limitada, cards 1–2
+   colunas, montador usável, overflow horizontal 0, dock/CTA sem
+   tapar conteúdo e toque ≥40px. Identidade azul brutalista
+   branco/preto/azul elétrico (base anterior ao roxo).
+   Carrega por último: vence a cascata sem reescrever o resto.
+   ============================================================ */
+
+/* ---------- tipografia fluida (celular: título 28–36px, texto 15–17px) ---------- */
+body{font-size:clamp(15px,14px + .35vw,17px);line-height:1.55}
+h1,.hero h1{font-size:clamp(28px,8.5vw,52px)!important;line-height:1.05!important}
+h2,.sec-head h2{font-size:clamp(23px,6.2vw,38px)!important;line-height:1.12!important}
+h3,.card h3,.combo h3,.restore-card h3,.step h3,.trust h3,.panel h3,.summary h3,
+.review-form h3,.reviews-list-wrap h3,.google-reviews h3{
+  font-size:clamp(16.5px,4.4vw,20px)!important;line-height:1.25}
+.hero p.lead{font-size:clamp(15px,4.2vw,18px);line-height:1.55;margin:14px 0 18px}
+.sec-head p,.card p,.combo .incl,.restore-card p,.restore-card li,.step p,
+.trust p,.trust ul,.ba-card p,details p,.note,.panel .sub,.summary .sub,
+.review-form .sub,.reviews-state,.review-card p,.google-reviews p,
+.montador-grid label,.u-label-bloco,#montadorResumo{
+  font-size:clamp(15px,4vw,16.5px);line-height:1.55}
+.price{font-size:clamp(19px,5.4vw,22px)}
+.price-big,.u-preco-grande,.restore-card .price-big{font-size:clamp(21px,6vw,27px)!important}
+.total-row strong{font-size:clamp(24px,7vw,32px)}
+.status-card .from strong{font-size:clamp(20px,5.5vw,26px)}
+.reviews-summary .avg{font-size:clamp(30px,9vw,42px)}
+.bento .celula b{font-size:clamp(24px,7vw,40px)}
+.btn{font-size:clamp(15px,4vw,16px);min-height:44px;padding:12px 20px}
+.wrap{padding:0 clamp(12px,4vw,20px)!important}
+section{padding:clamp(34px,9vw,52px) 0 8px}
+.sec-head{margin-bottom:20px}
+img,svg,video{max-width:100%}
+.hero-art img,.ba-img{width:100%;object-fit:cover;object-position:center}
+.hero-art img{height:min(58vw,340px)}
+.ba-img{height:min(52vw,300px)}
+.art-tile svg{width:clamp(44px,13vw,64px);height:clamp(44px,13vw,64px)}
+/* marquee dentro da largura (sem sangria 100vw que estoura a tela) */
+.marquee{margin:22px 0 6px;border-radius:14px;max-width:100%}
+/* toque mínimo em tudo que é clicável */
+.filter,.add,.pill span,.foot nav a,.foot nav button,.nav nav a{min-height:42px}
+.qty button,.rm,.searchbox .clear-x{width:42px;height:42px;min-width:42px}
+summary{min-height:48px}
+input[type=text],input[type=search],input[type=email],input[type=tel],
+select,textarea,.searchbox input{font-size:16px;min-height:48px;max-width:100%}
+.montador-grid select{min-height:52px;text-overflow:ellipsis}
+/* âncora não esconde o título atrás do menu fixo */
+section[id]{scroll-margin-top:104px}
+/* menu do topo sem quebrar linha nem estourar */
+.nav .logo{flex:none;white-space:nowrap}
+.logo small{white-space:nowrap}
+.nav nav a{white-space:nowrap}
+@media(min-width:901px){
+  .nav nav{overflow-x:auto;scrollbar-width:none;gap:3px}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav nav a{padding:8px 10px;font-size:14px}
+  .hero{align-items:start;padding-top:44px}
 }
+@media(min-width:1200px){.wrap{max-width:1200px}}
+/* sem content-visibility: âncora/rolagem estáveis, nada some/aparece no caminho */
+section:not(#orcamento){content-visibility:visible;contain-intrinsic-size:none}
+
+/* ---------- celular (9:16: 360×640, 390×844, 412×915) ---------- */
+@media(max-width:760px){
+  section[id]{scroll-margin-top:140px}
+  header{top:8px;margin-top:8px}
+  .nav{padding:10px 12px!important;border-radius:22px!important}
+  .nav .logo{margin-bottom:8px;font-size:17px}
+  .nav .logo svg{width:30px;height:30px}
+  .nav nav{gap:6px;padding:2px 2px 6px}
+  .nav nav a{display:inline-flex;align-items:center;font-size:14.5px;padding:8px 13px}
+
+  /* hero compacto, sem vazio */
+  .hero{padding:20px 0 16px!important;gap:18px!important}
+  .hero-ctas{gap:10px}
+  .hero-ctas .btn{flex:1 1 100%;min-height:48px;padding:12px 16px}
+  .chips{gap:6px;margin-top:16px}
+  .chip{font-size:13.5px;padding:7px 11px}
+  .hero-art{margin-bottom:12px;box-shadow:7px 7px 0 #0047FF!important}
+  .hero-art img{height:min(54vw,230px)}
+  .status-card{padding:18px!important}
+  .status-card dl{margin-top:10px}
+  .status-card dl div{padding:9px 2px;font-size:15px}
+  .status-card .from{margin-top:12px;padding:13px}
+  .status-card .from span{font-size:14px}
+
+  .art-strip{gap:10px;margin:18px 0 2px}
+  .art-tile{padding:14px 10px}
+  .art-tile b{font-size:15px}
+  .art-tile span{font-size:13.5px}
+  .bento{gap:10px;margin:16px 0 2px}
+  .bento .celula{padding:13px 8px;box-shadow:4px 4px 0 #0047FF}
+  .bento .celula span{font-size:13px}
+
+  /* busca/filtros */
+  .toolbar{gap:8px}
+  .searchbox{flex:1 1 100%}
+  .sortbox{flex:1 1 100%}
+  .sortbox select{width:100%}
+  .filters{gap:7px;margin-bottom:16px}
+  .filter{font-size:14.5px;padding:9px 14px}
+
+  /* serviços: 2 colunas compactas que encaixam */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+  .card{padding:14px;border-radius:16px!important}
+  .card .icon{width:42px;height:42px;border-radius:12px;margin-bottom:10px}
+  .card .icon svg{width:24px;height:24px}
+  .card h3{font-size:15.5px!important}
+  .card p{font-size:14.5px;line-height:1.45;margin:6px 0 12px}
+  .card .tag{font-size:11px;padding:3px 8px;margin-bottom:8px}
+  .card .prazo{font-size:12.5px;margin:-4px 0 10px}
+  .card .row{flex-direction:column;align-items:stretch;gap:8px}
+  .card .price{font-size:19px}
+  .card .add{width:100%;min-height:44px;padding:10px 8px;font-size:14.5px}
+  .note{padding:14px 16px}
+
+  /* combos/recomendados/achadinhos/montador */
+  .combo{padding:18px}
+  .combo .btn{min-height:48px}
+  .restore-card{padding:16px}
+  .restore-card ul{padding-left:17px}
+  .montador-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  #montar .admin-actions{gap:10px}
+  #montar .admin-actions .btn{flex:1 1 100%;min-height:48px}
+  .u-legenda-precos{gap:8px;font-size:14px}
+
+  .step,.trust,.ba-card{padding:18px}
+  .ba-img{height:min(50vw,220px)}
+  .trust .trust-icon{width:46px;height:46px;border-radius:14px;margin-bottom:12px}
+  .city-pill{font-size:15px;padding:11px 16px;min-height:44px}
+
+  /* orçamento */
+  .panel,.summary{padding:18px!important}
+  .summary{position:static}
+  .pill span{display:inline-flex;align-items:center;padding:9px 14px;font-size:15px}
+  .send{padding:14px 16px;min-height:56px}
+  .util-grid{gap:8px}
+  .util-grid .btn{font-size:14px;padding:11px 8px;min-height:48px}
+  .sum-item{font-size:15px}
+  summary{padding:16px 18px;font-size:15.5px}
+  details p{padding:0 18px 16px}
+  .modal{padding:22px 18px}
+  .cookies{left:12px;right:12px;padding:16px}
+  .cookies .row .btn{flex:1 1 44%}
+
+  /* dock/CTA flutuante sem tapar conteúdo */
+  body{padding-bottom:118px}
+  footer{margin-top:44px;padding:30px 0 34px}
+  .dock{
+    left:12px!important;right:12px!important;width:auto;
+    transform:translateY(170%);bottom:calc(12px + env(safe-area-inset-bottom));
+    padding:10px 10px 10px 16px;gap:10px;border-radius:18px!important;
+  }
+  .dock.show{transform:translateY(0)}
+  .dock .t strong{font-size:20px}
+  .dock .btn{min-height:48px;padding:12px 16px;flex:none}
+  .float-quote{
+    left:12px;bottom:calc(16px + env(safe-area-inset-bottom));
+    padding:12px 17px;font-size:15px;min-height:48px;
+  }
+  .to-top{right:12px;bottom:calc(78px + env(safe-area-inset-bottom));width:46px;height:46px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));width:calc(100vw - 32px)}
+}
+
+/* telas bem estreitas: 1 coluna de serviços pra não espremer */
+@media(max-width:340px){
+  .grid{grid-template-columns:minmax(0,1fr)!important}
+  .card .row{flex-direction:row;align-items:center}
+  .card .add{width:auto}
+}
+
+/* carrossel com scroll-snap nas listas de recomendados/achadinhos */
+@media(max-width:640px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #recomendacoes .restore-grid,#achadinhos .restore-grid{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:6px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #recomendacoes .restore-grid::-webkit-scrollbar,
+  #achadinhos .restore-grid::-webkit-scrollbar{display:none}
+  #recomendacoes .restore-card,#achadinhos .restore-card{flex:0 0 88%;scroll-snap-align:start}
+}
+
+/* movimento reduzido */
 @media(prefers-reduced-motion:reduce){
- .hero::before,.marquee-trilho{animation:none!important}
- .inov-reveal{opacity:1;transform:none;transition:none}
- .faq details summary::after,.float-quote{transition:none}
+  .hero::before,.marquee-trilho{animation:none!important}
+  .inov-reveal{opacity:1;transform:none;transition:none}
+  .faq details summary::after,.float-quote{transition:none}
 }
