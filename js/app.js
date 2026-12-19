@@ -373,16 +373,23 @@ function copyText(text){
   });
 }
 var LINKS={
+  whatsapp:"https://wa.me/5516994335780",
   telegram:"https://t.me/xdflavi0",
   instagram:"https://ig.me/m/_xd_flavio_",
   facebook:"https://www.facebook.com/profile.php?id=61594462633504",
   tiktok:"https://www.tiktok.com/@xdflavio"
 };
-var NAMES={telegram:"Telegram",instagram:"Instagram",facebook:"Facebook",tiktok:"TikTok"};
+var NAMES={whatsapp:"WhatsApp",telegram:"Telegram",instagram:"Instagram",facebook:"Facebook",tiktok:"TikTok"};
 document.querySelectorAll("[data-send]").forEach(function(btn){
   btn.addEventListener("click",function(){
     if(!validate())return;
     var rede=btn.getAttribute("data-send");
+    if(rede==="whatsapp"){
+      /* WhatsApp aceita o pedido já preenchido no link: é só enviar na conversa */
+      showToast("Abrindo o WhatsApp com o pedido prontinho — é só enviar.");
+      window.open(LINKS.whatsapp+"?text="+encodeURIComponent(buildMessage()),"_blank","noopener");
+      return;
+    }
     copyText(buildMessage()).then(function(){
       showToast("Pedido copiado! É só colar na conversa do "+NAMES[rede]+".");
     }).catch(function(){
