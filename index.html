@@ -1,869 +1,240 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="InfoTec EF — serviços de informática em Franca e Patrocínio Paulista: formatação, PC lento, montagem de PC gamer, upgrade SSD, backup, impressora e Wi-Fi. Monte seu orçamento e envie pelo WhatsApp, Telegram, Instagram, Facebook ou TikTok.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfoTec EF — Informática em Franca e Patrocínio Paulista | XD-Flavio</title>
+<meta name="description" content="Formatação, PC lento, upgrade SSD/memória, montagem de PC e limpeza com garantia de 90 dias em Franca e Patrocínio Paulista. Orçamento grátis no WhatsApp (16) 99433-5780, somente mensagens.">
 <meta name="theme-color" content="#ffffff">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://xdflavinho.github.io/infotec-ef/">
-<meta name="author" content="InfoTec EF">
-<meta name="keywords" content="informática Franca, informática Patrocínio Paulista, formatação Franca, PC lento, montagem PC gamer Franca, upgrade SSD, técnico de informática">
-<meta name="geo.region" content="BR-SP">
-<meta name="geo.placename" content="Franca e Patrocínio Paulista">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://xdflavinho.github.io/infotec-ef/">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="InfoTec EF">
-<meta property="og:title" content="InfoTec EF — Informática em Franca e Patrocínio Paulista">
-<meta property="og:description" content="Formatação, PC lento, montagem de PC gamer, upgrade SSD, backup, impressora e Wi-Fi. Preço na tela e orçamento pelo WhatsApp, Telegram, Instagram, Facebook ou TikTok.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="InfoTec EF — Informática em Franca e Patrocínio Paulista">
-<meta name="twitter:description" content="Monte seu orçamento com preço na tela e envie pelo WhatsApp, Telegram, Instagram, Facebook ou TikTok.">
-<script src="js/tema.js"></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"InfoTec EF","description":"Serviços de informática em Franca e Patrocínio Paulista: formatação, PC lento, montagem de PC gamer, upgrade SSD, backup, impressora e Wi-Fi.","priceRange":"R$ 49–R$ 239","currenciesAccepted":"BRL","paymentAccepted":"Pix, cartão, dinheiro","areaServed":[{"@type":"City","name":"Franca","addressRegion":"SP","addressCountry":"BR"},{"@type":"City","name":"Patrocínio Paulista","addressRegion":"SP","addressCountry":"BR"}],"sameAs":["https://wa.me/5516994335780","https://www.instagram.com/_xd_flavio_","https://www.facebook.com/profile.php?id=61594462633504","https://www.tiktok.com/@xdflavio"]}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vocês atendem em quais cidades e horários?","acceptedAnswer":{"@type":"Answer","text":"Franca e Patrocínio Paulista, com atendimento presencial, coleta e entrega. Segunda a sexta a partir das 17h, sábado a partir das 13h e domingo a partir das 8h."}},{"@type":"Question","name":"O preço do site é o preço final?","acceptedAnswer":{"@type":"Answer","text":"É a base do orçamento. Se no diagnóstico aparecer algo a mais, você fica sabendo do valor antes de qualquer serviço começar."}},{"@type":"Question","name":"Formatar apaga meus arquivos?","acceptedAnswer":{"@type":"Answer","text":"A formatação limpa o sistema, então o certo é fazer backup antes."}}]}
-</script>
-<title>InfoTec EF — Informática em Franca e Patrocínio Paulista</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261219-xdmask">
-<link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=20261219-xdmask">
-<link rel="apple-touch-icon" href="favicon.svg?v=20261219-xdmask">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/componentes.css">
-<link rel="stylesheet" href="css/servicos.css">
-<link rel="stylesheet" href="css/como-funciona.css">
-<link rel="stylesheet" href="css/orcamento.css">
-<link rel="stylesheet" href="css/faq.css">
-<link rel="stylesheet" href="css/rodape-dock.css">
-<link rel="stylesheet" href="css/modais-cookies.css">
-<link rel="stylesheet" href="css/busca-combos.css">
-<link rel="stylesheet" href="css/avaliacoes.css">
-<link rel="stylesheet" href="css/garantia-flutuante.css">
-<link rel="stylesheet" href="css/fundo-animado.css">
-<link rel="stylesheet" href="css/animacoes.css">
-<link rel="stylesheet" href="css/reveal-scroll.css">
-<link rel="stylesheet" href="css/enviar-pedido.css">
-<link rel="stylesheet" href="css/status-ao-vivo.css">
-<link rel="stylesheet" href="css/utilitarios.css">
-<link rel="stylesheet" href="css/responsivo.css">
-<link rel="stylesheet" href="css/pc-abertura.css">
-<link rel="stylesheet" href="css/whatsapp.css">
-<link rel="stylesheet" href="css/reestruturacao.css">
-<noscript><link rel="stylesheet" href="css/noscript.css"></noscript>
-<link rel="stylesheet" href="css/direcao-arte.css">
-<link rel="stylesheet" href="css/admin-metricas.css">
-<link rel="stylesheet" href="css/correcao.css">
-<link rel="stylesheet" href="css/brutalista-final.css?v=20261219d">
-
-
-
-
-
-
-
-
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-<div class="pc-abertura" id="pcAbertura" aria-hidden="true">
-  <div class="pc-abertura-caixa">
-    <div class="pa-pc">
-      <div class="pa-corpo">
-        <div class="pa-led"></div>
-        <div class="pa-cooler"><div class="pa-fan"></div></div>
-        <div class="pa-rams"><i></i><i></i><i></i><i></i></div>
-        <div class="pa-gpu"><div class="pa-fan g1"></div><div class="pa-fan g2"></div><b>GPU</b></div>
-        <div class="pa-ssd">SSD</div>
-        <div class="pa-fonte">INFOTEC EF</div>
-        <div class="pa-fans"><div class="pa-fan"></div><div class="pa-fan"></div><div class="pa-fan"></div></div>
-      </div>
-      <div class="pa-vidro"></div>
-    </div>
-    <p class="pc-abertura-marca">InfoTec <span>EF</span></p>
-    <p class="pc-abertura-dica"><i class="pc-abertura-ponto"></i>PC ligado · toque pra entrar</p>
-  </div>
-</div>
-<script src="js/pc-abertura.js"></script>
-<a class="skip" href="#servicos">Pular para os serviços</a>
-<div class="aurora" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><svg class="liquid-waves" viewBox="0 0 2400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C200 60 400 160 600 110 C800 60 1000 160 1200 110 C1400 60 1600 160 1800 110 C2000 60 2200 160 2400 110 L2400 180 L0 180 Z" fill="rgba(149,236,19,.35)"/></svg><svg class="liquid-waves w2" viewBox="0 0 2400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C200 60 400 160 600 110 C800 60 1000 160 1200 110 C1400 60 1600 160 1800 110 C2000 60 2200 160 2400 110 L2400 180 L0 180 Z" fill="rgba(149,236,19,.35)"/></svg></div>
-<div class="grid-overlay" aria-hidden="true"></div>
-
-<div class="wrap">
-<header>
-  <div class="nav glass">
-    <a class="logo" href="#topo" aria-label="InfoTec EF — início">
-      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="36" height="36" rx="9" fill="#0047ff"/><rect x="25" y="25" width="14" height="14" rx="3" fill="#000000"/><g stroke="#0047ff" stroke-width="4" stroke-linecap="round"><path d="M22 6v8M32 6v8M42 6v8M22 50v8M32 50v8M42 50v8M6 22h8M6 32h8M6 42h8M50 22h8M50 32h8M50 42h8"/></g></svg>
-      <span>InfoTec EF<small>jogos + informática</small></span>
-    </a>
-    <div class="nav-acoes">
-      <button type="button" class="tema-btn" id="temaBtn" aria-pressed="false" aria-label="Alternar tema claro ou escuro" title="Tema claro/escuro"><span aria-hidden="true">◐</span><span class="tema-btn-txt">Tema</span></button>
-      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPrincipal" aria-label="Abrir menu"><span aria-hidden="true">☰</span></button>
-    </div>
-    <nav id="menuPrincipal" aria-label="Navegação principal">
-      <a href="#principais">Principais</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#combos">Combos</a>
-      <a href="#montar">Montar PC</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#garantia">Garantia</a>
-      <a href="#atendimento">Atendimento</a>
-      <a href="#depoimentos">Avaliações</a>
-      <a href="https://xdflavinho.github.io/ofertas-xd-flavio/" target="_blank" rel="noopener">Achadinhos</a>
-      <a href="#duvidas">Dúvidas</a>
-      <a class="keep btn btn-green" href="#orcamento">Orçamento</a>
-    </nav>
-  </div>
+<header class="topo">
+  <a class="logo" href="#inicio"><span class="logo-chip">EF</span> InfoTec EF</a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#servicos">Serviços</a><a href="#combos">Combos</a><a href="#montar">Montar PC</a>
+    <a href="#como-funciona">Como funciona</a><a href="#avaliacoes">Avaliações</a><a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn btn-azul btn-topo" href="#orcamento">Orçamento grátis</a>
 </header>
 
-<div class="anuncio-topo" id="anuncioTopo" role="status"></div><article class="noticia-card" id="noticiaCard"><b>Novidade</b><h2 id="noticiaTitulo"></h2><p id="noticiaTexto"></p><time id="noticiaData"></time></article>
-<main id="topo">
-  <div class="hero">
-    <div>
-      <h1>PC lento, travando ou <span class="glow">nem liga?</span><br>A gente resolve.</h1>
-      <p class="lead">Informática em <strong>Franca e Patrocínio Paulista</strong>, com preço na tela antes de você chamar: formatação, upgrade, montagem de PC gamer e aquela limpeza que o seu computador está pedindo faz tempo.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-green" href="#orcamento">Montar meu orçamento</a>
-        <a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a>
-      </div>
-      <div class="chips">
-        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Franca e Patrocínio Paulista</span>
-        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span data-hours="chip">Seg a sex 17h às 22h · Sáb 13h às 20h · Dom 8h às 18h</span></span>
-        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Atendimento presencial, coleta e entrega</span>
-        <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 90 dias na mão de obra</span>
-      </div>
-    </div>
-    <div class="hero-side"><figure class="hero-art" aria-hidden="true"><svg class="hero-tecnico" viewBox="0 0 640 560" role="img" aria-label="Desenho técnico do interior de um PC: placa-mãe, processador, memória, placa de vídeo e SSD">
-<defs><pattern id="daGrade" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#32421b" stroke-width="1"/></pattern></defs>
-<rect x="8" y="8" width="624" height="544" fill="url(#daGrade)"/>
-<rect x="86" y="34" width="468" height="492" rx="10" fill="#171f0c" stroke="#0047ff" stroke-width="2"/>
-<rect x="86" y="34" width="468" height="492" rx="10" fill="none" stroke="#2d3c16" stroke-width="10" opacity=".55"/>
-<rect x="150" y="66" width="372" height="330" fill="#233010" stroke="#4c622a"/>
-<g stroke="#475e24" fill="none"><path d="M170 110h120l30 30h90"/><path d="M170 350h150l36-36h120"/><path d="M210 380v-70l40-40"/><path d="M480 100v120l-44 44"/><path d="M170 200h64l28 28"/></g>
-<g fill="#0047ff"><circle cx="170" cy="110" r="3"/><circle cx="410" cy="140" r="3"/><circle cx="476" cy="264" r="3"/><circle cx="262" cy="228" r="3"/><circle cx="210" cy="380" r="3"/></g>
-<!-- ventoinhas frontais -->
-<g fill="none" stroke="#0047ff" stroke-width="2"><circle cx="118" cy="128" r="24"/><circle cx="118" cy="128" r="7"/><path d="M118 104v17M118 135v17M94 128h17M125 128h17M101 111l12 12M123 133l12 12M135 111l-12 12M113 133l-12 12"/>
-<circle cx="118" cy="208" r="24"/><circle cx="118" cy="208" r="7"/><path d="M118 184v17M118 215v17M94 208h17M125 208h17M101 191l12 12M123 213l12 12M135 191l-12 12M113 213l-12 12"/>
-<circle cx="118" cy="288" r="24"/><circle cx="118" cy="288" r="7"/><path d="M118 264v17M118 295v17M94 288h17M125 288h17M101 271l12 12M123 293l12 12M135 271l-12 12M113 293l-12 12"/></g>
-<!-- socket CPU + cooler -->
-<rect x="196" y="104" width="128" height="128" fill="#17200a" stroke="#0047ff" stroke-width="2"/>
-<rect x="216" y="124" width="88" height="88" fill="#2d3c16" stroke="#0047ff"/>
-<g stroke="#0047ff"><path d="M216 146h88M216 168h88M216 190h88M238 124v88M260 124v88M282 124v88"/></g>
-<circle cx="260" cy="168" r="26" fill="none" stroke="#89ad54" stroke-width="2"/><circle cx="260" cy="168" r="6" fill="#89ad54"/>
-<g stroke="#0047ff" stroke-width="2"><path d="M260 142v20M260 174v20M234 168h20M266 168h20"/></g>
-<!-- RAM -->
-<g><rect x="352" y="96" width="16" height="150" fill="#304314" stroke="#0047ff"/><rect x="378" y="96" width="16" height="150" fill="#304314" stroke="#0047ff"/><rect x="404" y="96" width="16" height="150" fill="#233010" stroke="#0047ff"/><rect x="430" y="96" width="16" height="150" fill="#304314" stroke="#0047ff"/>
-<g fill="#17200a"><rect x="355" y="110" width="10" height="18"/><rect x="355" y="140" width="10" height="18"/><rect x="355" y="170" width="10" height="18"/><rect x="381" y="110" width="10" height="18"/><rect x="381" y="140" width="10" height="18"/><rect x="381" y="170" width="10" height="18"/><rect x="433" y="110" width="10" height="18"/><rect x="433" y="140" width="10" height="18"/><rect x="433" y="170" width="10" height="18"/></g>
-<path d="M352 96h94" stroke="#0047ff" stroke-width="2"/></g>
-<!-- SSD M.2 -->
-<g transform="rotate(-24 300 300)"><rect x="238" y="288" width="150" height="24" fill="#17200a" stroke="#0047ff"/><rect x="252" y="293" width="34" height="14" fill="#3d541b"/><rect x="294" y="293" width="34" height="14" fill="#3d541b"/><rect x="336" y="293" width="34" height="14" fill="#3d541b"/></g>
-<!-- GPU -->
-<rect x="176" y="410" width="346" height="74" fill="#17200a" stroke="#0047ff" stroke-width="2"/>
-<path d="M176 410h346" stroke="#0047ff" stroke-width="2"/>
-<g fill="none" stroke="#89ad54" stroke-width="2"><circle cx="250" cy="447" r="26"/><circle cx="250" cy="447" r="7"/><path d="M250 421v19M250 454v19M224 447h19M257 447h19"/>
-<circle cx="350" cy="447" r="26"/><circle cx="350" cy="447" r="7"/><path d="M350 421v19M350 454v19M324 447h19M357 447h19"/></g>
-<g stroke="#0047ff"><path d="M420 428h84M420 447h84M420 466h84"/></g>
-<!-- fonte + cabos -->
-<rect x="150" y="494" width="150" height="0" fill="none"/>
-<path d="M522 484c-60 10-120-6-170-16" fill="none" stroke="#0047ff" stroke-width="3"/>
-<path d="M522 500c-80 8-180-4-250-14" fill="none" stroke="#475e24" stroke-width="3"/>
-<circle cx="532" cy="60" r="4" fill="#0047ff"/>
-<!-- rotulos tecnicos -->
-<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" letter-spacing="2" fill="#abc485">
-<text x="196" y="92">CPU</text><text x="352" y="84">MEMÓRIA DDR</text><text x="404" y="278">SSD NVME</text>
-<text x="420" y="404">PLACA DE VÍDEO</text><text x="86" y="552">INFOTEC EF — MONTAGEM E UPGRADE</text>
-<text x="486" y="552">90 DIAS</text></g>
-<g stroke="#0047ff"><path d="M86 536h468"/><path d="M86 530v12M554 530v12"/></g>
-</svg></figure>
-<aside class="status-card glass" aria-label="Horários e atendimento">
-      <div class="live"><span class="dot" aria-hidden="true"></span><span id="statusText">Atendimento presencial</span></div>
-      <dl>
-        <div><dt>Segunda a sexta</dt><dd data-hours="segSex">17h às 22h</dd></div>
-        <div><dt>Sábado</dt><dd data-hours="sab">13h às 20h</dd></div>
-        <div><dt>Domingo</dt><dd data-hours="dom">8h às 18h</dd></div>
-        <div><dt>Cidades</dt><dd>Franca · Patrocínio Paulista</dd></div>
-        <div><dt>Garantia</dt><dd>90 dias na mão de obra</dd></div>
-      </dl>
-      <div class="from">
-        <span>Não sabe o que o PC tem?<br>Diagnóstico abatido se fechar o serviço.</span>
-        <div><strong>R$ 60</strong><small>diagnóstico</small></div>
-      </div>
-    </aside></div>
+<main id="inicio">
+<section class="hero">
+  <p class="kicker">FRANCA · PATROCÍNIO PAULISTA · GARANTIA DE 90 DIAS</p>
+  <h1>Teu PC tá lento?<br><span class="azul">Eu deixo ele utilizável.</span></h1>
+  <p class="lead">Formatação, limpeza, upgrade e montagem sem enrolação: preço fechado antes, garantia de 90 dias na mão de obra e atendimento à noite e no fim de semana.</p>
+  <div class="hero-botoes">
+    <a class="btn btn-azul" href="https://wa.me/5516994335780?text=Oi!%20Vi%20o%20site%20da%20InfoTec%20EF.%20Meu%20PC%2Fnotebook%20t%C3%A1%20com%20esse%20problema%3A%20" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    <a class="btn" href="#servicos">Ver preços</a>
   </div>
-
-
-  <div class="art-strip" aria-label="O que a InfoTec EF resolve">
-    <div class="art-tile glass"><svg viewBox="0 0 64 64" fill="none" stroke="#0047ff" stroke-width="3" stroke-linecap="round"><rect x="8" y="10" width="48" height="32" rx="5"/><path d="M24 52h16M32 42v10M18 32l9-10 7 6 12-13"/></svg><b>PC lento</b><span>Otimização e upgrade</span></div>
-    <div class="art-tile glass"><svg viewBox="0 0 64 64" fill="none" stroke="#0047ff" stroke-width="3" stroke-linecap="round"><rect x="14" y="12" width="36" height="26" rx="4"/><path d="M8 48h48l-5-8H13l-5 8zM26 25h12"/></svg><b>Notebook</b><span>Tela, teclado e bateria</span></div>
-    <div class="art-tile glass"><svg viewBox="0 0 64 64" fill="none" stroke="#0047ff" stroke-width="3" stroke-linecap="round"><path d="M10 26a30 30 0 0 1 44 0M17 35a20 20 0 0 1 30 0M24 44a10 10 0 0 1 16 0"/><circle cx="32" cy="52" r="3" fill="#0047ff"/></svg><b>Wi-Fi e câmeras</b><span>Rede forte em casa</span></div>
-    <div class="art-tile glass"><svg viewBox="0 0 64 64" fill="none" stroke="#0047ff" stroke-width="3" stroke-linecap="round"><rect x="18" y="8" width="28" height="48" rx="6"/><circle cx="32" cy="24" r="8"/><path d="M32 16v16M24 24h16M25 46h14"/></svg><b>PC gamer</b><span>Montagem e limpeza</span></div>
+  <ul class="hero-fatos">
+    <li><strong>R$ 80</strong><span>PC lento a partir de</span></li>
+    <li><strong>R$ 180</strong><span>Formatação com busca e entrega</span></li>
+    <li><strong>R$ 120</strong><span>Formatação na sua casa</span></li>
+    <li><strong>90 dias</strong><span>Garantia na mão de obra</span></li>
+  </ul>
+  <div class="horarios card">
+    <h2>Horários de atendimento</h2>
+    <p><span>Segunda a sexta</span><strong>após as 17h</strong></p>
+    <p><span>Sábado</span><strong>a partir das 13h</strong></p>
+    <p><span>Domingo</span><strong>a partir das 8h</strong></p>
+    <p class="nota">WhatsApp (16) 99433-5780 — <strong>somente mensagens</strong>. Respondo nesses horários.</p>
   </div>
+</section>
 
-  <section id="principais" aria-labelledby="principaisTitulo">
-    <div class="sec-head">
-      <h2 id="principaisTitulo">Principais serviços</h2>
-      <p>Os mais pedidos, com preço na tela. Toque em <strong>Adicionar</strong> que o serviço entra direto no seu orçamento aqui embaixo.</p>
-    </div>
-    <div class="quick-grid">
-      <article class="quick-card glass" data-quick-card="formatacao">
-        <h3>Formatação com busca e entrega</h3>
-        <p>Sistema limpo, drivers e programas. Busco e levo de volta.</p>
-        <div class="quick-row"><span class="price">R$ 180</span><button type="button" class="btn btn-green quick-add" data-quick-add="formatacao" aria-pressed="false" aria-label="Adicionar Formatação com busca e entrega ao orçamento">Adicionar</button></div>
-      </article>
-      <article class="quick-card glass" data-quick-card="formatacao-note">
-        <h3>Formatação na sua casa</h3>
-        <p>Formatação completa feita na casa do cliente, com drivers e programas.</p>
-        <div class="quick-row"><span class="price">R$ 120</span><button type="button" class="btn btn-green quick-add" data-quick-add="formatacao-note" aria-pressed="false" aria-label="Adicionar Formatação na sua casa ao orçamento">Adicionar</button></div>
-      </article>
-      <article class="quick-card glass" data-quick-card="otimizacao">
-        <h3>Otimização — PC lento</h3>
-        <p>Limpeza do sistema, inicialização enxuta e ajustes pra voltar a responder rápido.</p>
-        <div class="quick-row"><span class="price">R$ 80</span><button type="button" class="btn btn-green quick-add" data-quick-add="otimizacao" aria-pressed="false" aria-label="Adicionar Otimização — PC lento ao orçamento">Adicionar</button></div>
-      </article>
-      <article class="quick-card glass" data-quick-card="diagnostico">
-        <h3>Diagnóstico completo</h3>
-        <p>Descobrimos o defeito e passamos o orçamento fechado. Se fechar o serviço, o diagnóstico é abatido — sai de graça.</p>
-        <div class="quick-row"><span class="price">R$ 60</span><button type="button" class="btn btn-green quick-add" data-quick-add="diagnostico" aria-pressed="false" aria-label="Adicionar Diagnóstico completo ao orçamento">Adicionar</button></div>
-      </article>
-      <article class="quick-card glass" data-quick-card="montagem">
-        <h3>Montagem de PC</h3>
-        <p>Completa, cabos organizados, testes e Windows pronto. Somente mão de obra — peça à parte.</p>
-        <div class="quick-row"><span class="price"><small>a partir de </small>R$ 200</span><button type="button" class="btn btn-green quick-add" data-quick-add="montagem" aria-pressed="false" aria-label="Adicionar Montagem de PC ao orçamento">Adicionar</button></div>
-      </article>
-      <article class="quick-card glass quick-card-cta">
-        <h3>Não achou o seu problema?</h3>
-        <p>Tem serviço pra quase tudo: vírus, SSD, tela, Wi-Fi, impressora e mais — tudo com preço.</p>
-        <div class="quick-row"><a class="btn btn-ghost" href="#servicos">Ver todos os serviços</a></div>
-      </article>
-    </div>
-  </section>
+<section id="servicos" class="secao">
+  <p class="kicker">01 — SERVIÇOS E PREÇOS</p>
+  <h2>Preço na tela, sem surpresa</h2>
+  <p class="sub">Onde está escrito “somente mão de obra”, a peça é à parte — ninguém enfia a mão no seu bolso sem avisar o tamanho da conta antes.</p>
+  <div class="filtros">
+    <input id="busca" type="search" placeholder="Buscar: formatação, SSD, Wi-Fi..." aria-label="Buscar serviço">
+    <select id="ordem" aria-label="Ordenar serviços">
+      <option value="padrao">Ordem padrão</option>
+      <option value="menor">Menor preço</option>
+      <option value="maior">Maior preço</option>
+    </select>
+  </div>
+  <div class="abas" role="tablist" aria-label="Categorias">
+    <button class="aba ativa" data-cat="todos">Todos</button>
+    <button class="aba" data-cat="sistema">Sistema e programas</button>
+    <button class="aba" data-cat="hardware">Hardware</button>
+    <button class="aba" data-cat="rede">Rede e casa</button>
+  </div>
+  <div id="listaServicos" class="grade"></div>
+  <p id="semResultado" class="nota" hidden>Nenhum serviço achado com essa busca. Chama no WhatsApp que eu te passo o preço.</p>
+</section>
 
-  <section id="servicos">
-    <div class="sec-head">
-      <h2>Serviços e preços, sem letra miúda</h2>
-      <p>Toque em <strong class="u-cor-clara">Adicionar</strong> nos serviços que você quer e o orçamento monta sozinho aqui embaixo. Onde está escrito “somente mão de obra”, a peça é à parte — aqui ninguém enfia a mão no seu bolso sem avisar o tamanho da conta antes.</p>
-    </div>
-    <div class="toolbar">
-      <div class="searchbox" id="searchBox">
-        <label class="sr-only" for="busca">Buscar serviço</label>
-        <input type="search" id="busca" placeholder="Buscar: formatação, SSD, Wi-Fi..." autocomplete="off" enterkeyhint="search">
-        <button type="button" class="clear-x" id="clearSearch" aria-label="Limpar busca">×</button>
-      </div>
-      <div class="sortbox">
-        <label class="sr-only" for="ordenar">Ordenar serviços</label>
-        <select id="ordenar">
-          <option value="padrao">Ordem padrão</option>
-          <option value="menor">Menor preço</option>
-          <option value="maior">Maior preço</option>
-          <option value="nome">Nome (A–Z)</option>
-        </select>
-      </div>
-    </div>
-    <p class="result-count" id="resultCount" aria-live="polite"></p>
-    <div class="filters" role="group" aria-label="Filtrar serviços">
-      <button class="filter on" data-filter="todos" aria-pressed="true">Todos</button>
-      <button class="filter" data-filter="sistema" aria-pressed="false">Sistema e programas</button>
-      <button class="filter" data-filter="hardware" aria-pressed="false">Hardware e limpeza</button>
-      <button class="filter" data-filter="rede" aria-pressed="false">Rede e casa</button>
-      <button class="filter" data-filter="combos" aria-pressed="false">Combos</button>
-    </div>
-    <div class="grid" id="serviceGrid"></div>
-    <div class="empty-state glass" id="emptyState">
-      <strong>Nenhum serviço encontrado</strong>
-      Tenta outra palavra — por exemplo “lento”, “vírus”, “tela” ou “impressora”. Se não achar, chama no WhatsApp <a href="https://wa.me/5516994335780" target="_blank" rel="noopener">(16) 99433-5780</a> — somente mensagens — que a gente vê o seu caso.
-      <br><button type="button" class="btn btn-green" id="resetSearch">Mostrar todos os serviços</button>
-    </div>
-    <noscript><p class="note glass">Para montar o orçamento aqui no site, ative o JavaScript do navegador. Sem ele, você ainda pode chamar direto no WhatsApp <a href="https://wa.me/5516994335780" target="_blank" rel="noopener">(16) 99433-5780</a> — somente mensagens.</p></noscript>
-    <p class="note glass"><strong>Valor final confirmado no diagnóstico.</strong> Os preços daqui são a base do orçamento; se o equipamento tiver algo a mais (peça com defeito, notebook difícil de abrir), você fica sabendo antes de qualquer serviço começar. Nada é feito sem a sua aprovação.</p>
-  </section>
+<section id="combos" class="secao">
+  <p class="kicker">02 — COMBOS</p>
+  <h2>Junto sai mais barato</h2>
+  <p class="sub">Os mesmos serviços, lado a lado. No combo você paga menos e resolve tudo de uma vez só.</p>
+  <div id="listaCombos" class="grade"></div>
+</section>
 
-  
-<section id="combos">
-    <div class="sec-head">
-      <h2>9 combos: junto sai mais barato</h2>
-      <p>Os mesmos serviços, lado a lado. No combo você paga menos e resolve tudo de uma vez só: junto sai mais barato, e o PC para de pedir socorro em parcelas.</p>
-    </div>
-    <div class="combo-grid"><article class="combo glass reveal"><h3>Combo Essencial</h3><p class="incl">Formatação + remoção de vírus + programas, tudo de uma vez.</p><p class="price-big u-preco-grande">R$ 260</p><button type="button" class="btn btn-green" data-add-combo="combo-essencial">Adicionar Combo Essencial</button></article><article class="combo glass reveal"><h3>Combo Upgrade</h3><p class="incl">Upgrade de SSD ou memória + formatação completa. Mão de obra.</p><p class="price-big u-preco-grande">R$ 220</p><p><b>Somente mão de obra — peça à parte</b></p><button type="button" class="btn btn-green" data-add-combo="combo-upgrade">Adicionar Combo Upgrade</button></article><article class="combo glass reveal"><h3>Combo Formatação + Backup</h3><p class="incl">Backup completo antes + formatação com Windows, drivers e programas. Seus arquivos voltam pro lugar.</p><p class="price-big u-preco-grande">R$ 229</p><button type="button" class="btn btn-green" data-add-combo="combo-formatacao-backup">Adicionar Combo Formatação + Backup</button></article><article class="combo glass reveal"><h3>Combo PC Lento + Vírus</h3><p class="incl">Otimização completa + remoção de vírus e navegador limpo. O PC volta a respirar.</p><p class="price-big u-preco-grande">R$ 149</p><button type="button" class="btn btn-green" data-add-combo="combo-lento-virus">Adicionar Combo PC Lento + Vírus</button></article><article class="combo glass reveal"><h3>Combo Upgrade SSD + RAM</h3><p class="incl">SSD e memória instalados juntos, sistema clonado e teste de velocidade. Mão de obra.</p><p class="price-big u-preco-grande">R$ 169</p><p><b>Somente mão de obra — peça à parte</b></p><button type="button" class="btn btn-green" data-add-combo="combo-ssd-ram">Adicionar Combo Upgrade SSD + RAM</button></article><article class="combo glass reveal"><h3>Combo Montagem + Windows + Drivers</h3><p class="incl">Montagem completa, Windows instalado, drivers e testes. Sai daqui pronto pra jogar. Mão de obra.</p><p class="price-big u-preco-grande">R$ 299</p><p><b>Somente mão de obra — peça à parte</b></p><button type="button" class="btn btn-green" data-add-combo="combo-montagem-windows">Adicionar Combo Montagem + Windows + Drivers</button></article><article class="combo glass reveal"><h3>Combo Notebook Renovado</h3><p class="incl">Formatação de notebook + limpeza física com pasta térmica nova.</p><p class="price-big u-preco-grande">R$ 319</p><button type="button" class="btn btn-green" data-add-combo="combo-notebook">Adicionar Combo Notebook Renovado</button></article><article class="combo glass reveal"><h3>Combo Notebook Gamer Frio e Rápido</h3><p class="incl">Limpeza gamer completa + configuração de desempenho e drivers.</p><p class="price-big u-preco-grande">R$ 279</p><button type="button" class="btn btn-green" data-add-combo="combo-gamer">Adicionar Combo Notebook Gamer Frio e Rápido</button></article><article class="combo glass reveal"><h3>Combo Casa Conectada</h3><p class="incl">Wi-Fi configurado + impressora no Wi-Fi + 1 câmera no celular.</p><p class="price-big u-preco-grande">R$ 229</p><p><b>Somente mão de obra — peça à parte</b></p><button type="button" class="btn btn-green" data-add-combo="combo-casa">Adicionar Combo Casa Conectada</button></article></div>
-  </section>
+<section id="recomendacoes" class="secao">
+  <p class="kicker">03 — PCS RECOMENDADOS</p>
+  <h2>PCs que eu recomendo</h2>
+  <p class="sub">Pré-montados que preenchem o montador sozinhos. Preços das peças são estimativas de 18/12/2026 — conferir na loja antes de fechar.</p>
+  <div id="listaPremontados" class="grade"></div>
+</section>
 
-<section id="recomendacoes"><div class="sec-head"><h2>PCs que eu recomendo você montar</h2><p>Quatro PCs pré-montados compatíveis: Escritório, Gamer, Intermediário e Monstro. Clicou, a config completa encaixa no montador — peça que não combina não entra, igual parente em foto de família. Peça é à parte; confira promoções no Achadinhos. Mão de obra a partir de R$ 200, garantia de 90 dias.</p></div><div class="restore-grid"><article class="restore-card reveal"><h3>Escritório — estudos e trabalho</h3><ul><li><b>Processador:</b> AMD Ryzen 5 5600G (vídeo integrado)</li><li><b>Placa-mãe:</b> A520M (AM4)</li><li><b>Memória:</b> 16GB DDR4 3200MHz (2x8GB)</li><li><b>Armazenamento:</b> SSD NVMe 500GB</li><li><b>Placa de vídeo:</b> Vídeo integrado</li><li><b>Fonte:</b> 450W 80 Plus Bronze</li><li><b>Gabinete:</b> Mid tower ventilado</li><li><b>Cooler:</b> Cooler box</li></ul><p>Peças à parte — mão de obra de montagem a partir de <span class="price-big">R$ 200</span></p><button type="button" class="btn btn-green" data-config="basico">Quero montar esse</button></article><article class="restore-card reveal"><h3>Gamer — 1080p</h3><ul><li><b>Processador:</b> AMD Ryzen 5 5600</li><li><b>Placa-mãe:</b> B550M (AM4)</li><li><b>Memória:</b> 16GB DDR4 3200MHz (2x8GB)</li><li><b>Armazenamento:</b> SSD NVMe 1TB</li><li><b>Placa de vídeo:</b> Radeon RX 6600 8GB</li><li><b>Fonte:</b> 550W 80 Plus Bronze</li><li><b>Gabinete:</b> Mid tower airflow</li><li><b>Cooler:</b> Cooler box ou torre simples</li></ul><p>Peças à parte — mão de obra de montagem a partir de <span class="price-big">R$ 200</span></p><button type="button" class="btn btn-green" data-config="gamer-entrada">Quero montar esse</button></article><article class="restore-card reveal"><h3>Intermediário — 1080p alto / 1440p</h3><ul><li><b>Processador:</b> AMD Ryzen 7 5700X</li><li><b>Placa-mãe:</b> B550M (AM4)</li><li><b>Memória:</b> 32GB DDR4 3200MHz (2x16GB)</li><li><b>Armazenamento:</b> SSD NVMe 1TB</li><li><b>Placa de vídeo:</b> GeForce RTX 4060 8GB</li><li><b>Fonte:</b> 650W 80 Plus Bronze ou Gold</li><li><b>Gabinete:</b> Mid tower airflow</li><li><b>Cooler:</b> Cooler torre 120mm</li></ul><p>Peças à parte — mão de obra de montagem a partir de <span class="price-big">R$ 200</span></p><button type="button" class="btn btn-green" data-config="gamer-intermediario">Quero montar esse</button></article><article class="restore-card reveal"><h3>MONSTRO — o PC mais forte daqui 🔥</h3><ul><li><b>Processador:</b> AMD Ryzen 7 9800X3D</li><li><b>Placa-mãe:</b> X870E (AM5, DDR5)</li><li><b>Memória:</b> 64GB DDR5 6000MHz (2x32GB)</li><li><b>Armazenamento:</b> SSD NVMe 2TB Gen5</li><li><b>Placa de vídeo:</b> GeForce RTX 5090 32GB</li><li><b>Fonte:</b> 1200W 80 Plus Platinum ATX 3.1</li><li><b>Gabinete:</b> Full tower</li><li><b>Cooler:</b> Water cooler 360mm</li></ul><p>Peças à parte — mão de obra de montagem a partir de <span class="price-big">R$ 200</span></p><button type="button" class="btn btn-green" data-config="monstro">Quero montar esse MONSTRO</button></article></div></section>
-<section id="montar"><div class="sec-head"><h2>Monte seu PC peça por peça</h2><p>Você escolhe as peças aqui (ou marca “me ajuda a escolher”) e escolhe como comprar: <strong>Opção 1 — eu compro pra você:</strong> eu passo o valor total das peças + a montagem, você paga/garante esse valor antes, aí eu compro as peças e monto o PC completo. Não compro peça com dinheiro meu — meu bolso já tem os próprios boletos pra sustentar. <strong>Opção 2 — você compra direto:</strong> eu mando os links das peças com o melhor valor que eu encontrar, você compra direto na loja e eu só monto, cobrando só a mão de obra.</p></div><div id="precoLegenda" class="u-legenda-precos">
-<span><span class="dot-live"></span> ao vivo = preço conferido agora na loja</span>
-<span><span class="dot-est">✕</span> valor estimado = preço médio de referência (18/12/2026), conferir na loja antes de comprar</span></div>
-<div class="montador-grid"><div class="restore-card"><label>Processador<select data-piece="0"><option value="">Me ajuda a escolher</option><optgroup label="AMD AM4 (DDR4)"><option>AMD Ryzen 5 5500 (AM4)</option><option>AMD Ryzen 5 5600 (AM4)</option><option>AMD Ryzen 5 5600G (AM4, vídeo integrado)</option><option>AMD Ryzen 5 5600GT (AM4, vídeo integrado)</option><option>AMD Ryzen 5 5600X (AM4)</option><option>AMD Ryzen 7 5700 (AM4)</option><option>AMD Ryzen 7 5700G (AM4, vídeo integrado)</option><option>AMD Ryzen 7 5700X (AM4)</option><option>AMD Ryzen 7 5700X3D (AM4)</option><option>AMD Ryzen 7 5800X (AM4)</option><option>AMD Ryzen 9 5900X (AM4)</option><option>AMD Ryzen 9 5950X (AM4)</option></optgroup><optgroup label="AMD AM5 (DDR5)"><option>AMD Ryzen 5 7500F (AM5)</option><option>AMD Ryzen 5 7600 (AM5)</option><option>AMD Ryzen 5 7600X (AM5)</option><option>AMD Ryzen 5 8400F (AM5)</option><option>AMD Ryzen 5 8500G (AM5, vídeo integrado)</option><option>AMD Ryzen 5 8600G (AM5, vídeo integrado)</option><option>AMD Ryzen 7 7700 (AM5)</option><option>AMD Ryzen 7 7700X (AM5)</option><option>AMD Ryzen 7 7800X3D (AM5)</option><option>AMD Ryzen 7 8700G (AM5, vídeo integrado)</option><option>AMD Ryzen 7 8700F (AM5)</option><option>AMD Ryzen 9 7900 (AM5)</option><option>AMD Ryzen 9 7900X (AM5)</option><option>AMD Ryzen 9 7950X (AM5)</option><option>AMD Ryzen 9 7950X3D (AM5)</option><option>AMD Ryzen 5 9600X (AM5)</option><option>AMD Ryzen 7 9700X (AM5)</option><option>AMD Ryzen 7 9800X3D (AM5)</option><option>AMD Ryzen 9 9900X (AM5)</option><option>AMD Ryzen 9 9900X3D (AM5)</option><option>AMD Ryzen 9 9950X (AM5)</option><option>AMD Ryzen 9 9950X3D (AM5)</option></optgroup><optgroup label="Intel LGA1700 (DDR4 ou DDR5 conforme placa)"><option>Intel Core i3-12100F (LGA1700)</option><option>Intel Core i3-12100 (LGA1700)</option><option>Intel Core i5-12400F (LGA1700)</option><option>Intel Core i5-12400 (LGA1700)</option><option>Intel Core i5-12600KF (LGA1700)</option><option>Intel Core i7-12700 (LGA1700)</option><option>Intel Core i7-12700K (LGA1700)</option><option>Intel Core i5-13400F (LGA1700)</option><option>Intel Core i5-13400 (LGA1700)</option><option>Intel Core i5-13600KF (LGA1700)</option><option>Intel Core i7-13700K (LGA1700)</option><option>Intel Core i9-13900K (LGA1700)</option><option>Intel Core i3-14100F (LGA1700)</option><option>Intel Core i5-14400F (LGA1700)</option><option>Intel Core i5-14600KF (LGA1700)</option><option>Intel Core i7-14700K (LGA1700)</option><option>Intel Core i9-14900K (LGA1700)</option></optgroup><optgroup label="Intel LGA1851 (DDR5)"><option>Intel Core Ultra 5 225F (LGA1851)</option><option>Intel Core Ultra 5 245KF (LGA1851)</option><option>Intel Core Ultra 5 245K (LGA1851)</option><option>Intel Core Ultra 7 265KF (LGA1851)</option><option>Intel Core Ultra 7 265K (LGA1851)</option><option>Intel Core Ultra 9 285K (LGA1851)</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Placa-mãe<select data-piece="1"><option value="">Me ajuda a escolher</option><optgroup label="AMD AM4"><option>Placa-mãe A520M (AM4, DDR4)</option><option>Placa-mãe B450M (AM4, DDR4)</option><option>Placa-mãe B550M (AM4, DDR4)</option><option>Placa-mãe B550 (AM4, DDR4)</option><option>Placa-mãe X570 (AM4, DDR4)</option></optgroup><optgroup label="AMD AM5"><option>Placa-mãe A620M (AM5, DDR5)</option><option>Placa-mãe B650M (AM5, DDR5)</option><option>Placa-mãe A620I (AM5, DDR5)</option><option>Placa-mãe B650I (AM5, DDR5)</option><option>Placa-mãe B650 (AM5, DDR5)</option><option>Placa-mãe B850M (AM5, DDR5)</option><option>Placa-mãe B850 (AM5, DDR5)</option><option>Placa-mãe X670 (AM5, DDR5)</option><option>Placa-mãe X670E (AM5, DDR5)</option><option>Placa-mãe X870 (AM5, DDR5)</option><option>Placa-mãe X870E (AM5, DDR5)</option></optgroup><optgroup label="Intel LGA1700"><option>Placa-mãe H610M (LGA1700, DDR4)</option><option>Placa-mãe B660M (LGA1700, DDR4)</option><option>Placa-mãe B760M (LGA1700, DDR4)</option><option>Placa-mãe B760M (LGA1700, DDR5)</option><option>Placa-mãe B760I (LGA1700, DDR5)</option><option>Placa-mãe B760 (LGA1700, DDR5)</option><option>Placa-mãe Z690 (LGA1700, DDR4)</option><option>Placa-mãe Z690 (LGA1700, DDR5)</option><option>Placa-mãe Z790 (LGA1700, DDR4)</option><option>Placa-mãe Z790 (LGA1700, DDR5)</option></optgroup><optgroup label="Intel LGA1851"><option>Placa-mãe B860M (LGA1851, DDR5)</option><option>Placa-mãe B860 (LGA1851, DDR5)</option><option>Placa-mãe Z890 (LGA1851, DDR5)</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Memória<select data-piece="2"><option value="">Me ajuda a escolher</option><optgroup label="DDR4"><option>8GB DDR4 3200MHz (1x8GB)</option><option>16GB DDR4 3200MHz (2x8GB)</option><option>16GB DDR4 3600MHz (2x8GB)</option><option>32GB DDR4 3200MHz (2x16GB)</option><option>32GB DDR4 3600MHz (2x16GB)</option><option>64GB DDR4 3200MHz (2x32GB)</option></optgroup><optgroup label="DDR5"><option>16GB DDR5 5200MHz (2x8GB)</option><option>16GB DDR5 5600MHz (2x8GB)</option><option>32GB DDR5 5200MHz (2x16GB)</option><option>32GB DDR5 5600MHz (2x16GB)</option><option>32GB DDR5 6000MHz EXPO/XMP (2x16GB)</option><option>32GB DDR5 6400MHz (2x16GB)</option><option>64GB DDR5 5600MHz (2x32GB)</option><option>64GB DDR5 6000MHz (2x32GB)</option><option>96GB DDR5 5600MHz (2x48GB)</option><option>128GB DDR5 5600MHz (2x64GB)</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Armazenamento<select data-piece="3"><option value="">Me ajuda a escolher</option><optgroup label="SSD NVMe"><option>SSD NVMe 500GB Gen3</option><option>SSD NVMe 1TB Gen3</option><option>SSD NVMe 500GB Gen4</option><option>SSD NVMe 1TB Gen4</option><option>SSD NVMe 2TB Gen4</option><option>SSD NVMe 4TB Gen4</option><option>SSD NVMe 1TB Gen5</option><option>SSD NVMe 2TB Gen5</option><option>SSD NVMe 4TB Gen5</option></optgroup><optgroup label="SSD SATA e HD"><option>SSD SATA 480GB</option><option>SSD SATA 960GB/1TB</option><option>SSD SATA 2TB</option><option>HD 1TB 7200rpm</option><option>HD 2TB 7200rpm</option><option>HD 4TB</option><option>HD 8TB</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Placa de vídeo<select data-piece="4"><option value="">Me ajuda a escolher</option><optgroup label="Sem placa dedicada"><option>Vídeo integrado do processador</option></optgroup><optgroup label="NVIDIA GeForce"><option>GeForce RTX 3050 6GB</option><option>GeForce RTX 3050 8GB</option><option>GeForce RTX 3060 12GB</option><option>GeForce RTX 4060 8GB</option><option>GeForce RTX 4060 Ti 8GB</option><option>GeForce RTX 4060 Ti 16GB</option><option>GeForce RTX 4070 12GB</option><option>GeForce RTX 4070 Super 12GB</option><option>GeForce RTX 4070 Ti Super 16GB</option><option>GeForce RTX 4080 Super 16GB</option><option>GeForce RTX 4090 24GB</option><option>GeForce RTX 5060 8GB</option><option>GeForce RTX 5060 Ti 8GB</option><option>GeForce RTX 5060 Ti 16GB</option><option>GeForce RTX 5070 12GB</option><option>GeForce RTX 5070 Ti 16GB</option><option>GeForce RTX 5080 16GB</option><option>GeForce RTX 5090 32GB</option></optgroup><optgroup label="AMD Radeon"><option>Radeon RX 6600 8GB</option><option>Radeon RX 6650 XT 8GB</option><option>Radeon RX 6700 XT 12GB</option><option>Radeon RX 7600 8GB</option><option>Radeon RX 7600 XT 16GB</option><option>Radeon RX 7700 XT 12GB</option><option>Radeon RX 7800 XT 16GB</option><option>Radeon RX 7900 GRE 16GB</option><option>Radeon RX 7900 XT 20GB</option><option>Radeon RX 7900 XTX 24GB</option><option>Radeon RX 9060 XT 8GB</option><option>Radeon RX 9060 XT 16GB</option><option>Radeon RX 9070 16GB</option><option>Radeon RX 9070 XT 16GB</option></optgroup><optgroup label="Intel Arc"><option>Intel Arc B570 10GB</option><option>Intel Arc B580 12GB</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Fonte<select data-piece="5"><option value="">Me ajuda a escolher</option><optgroup label="Fontes ATX"><option>Fonte 450W 80 Plus Bronze</option><option>Fonte 500W 80 Plus Bronze</option><option>Fonte 550W 80 Plus Bronze</option><option>Fonte 600W 80 Plus Bronze</option><option>Fonte 650W 80 Plus Bronze</option><option>Fonte 650W 80 Plus Gold modular</option><option>Fonte 750W 80 Plus Bronze</option><option>Fonte 750W 80 Plus Gold modular</option><option>Fonte 850W 80 Plus Gold modular ATX 3.1</option><option>Fonte 1000W 80 Plus Gold modular ATX 3.1</option><option>Fonte 1200W 80 Plus Platinum modular ATX 3.1</option></optgroup><optgroup label="Formato compacto"><option>Fonte SFX 650W 80 Plus Gold</option><option>Fonte SFX 750W 80 Plus Gold</option><option>Fonte SFX 850W 80 Plus Gold</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Gabinete<select data-piece="6"><option value="">Me ajuda a escolher</option><optgroup label="Gabinetes"><option>Gabinete mid tower airflow (frente mesh)</option><option>Gabinete mid tower vidro temperado</option><option>Gabinete aquário vidro panorâmico</option><option>Gabinete mini tower mATX</option><option>Gabinete mini-ITX compacto</option><option>Gabinete full tower</option><option>Gabinete Montech X3 Mesh</option><option>Gabinete Husky mid tower</option><option>Gabinete Gamemax mid tower</option><option>Gabinete Pichau mid tower</option><option>Gabinete Corsair 4000D Airflow</option><option>Gabinete NZXT H5 Flow</option><option>Gabinete NZXT H7 Flow</option><option>Gabinete Lian Li Lancool 216</option><option>Gabinete DeepCool CH370</option><option>Gabinete DeepCool CH560</option><option>Gabinete Cooler Master TD500 Mesh</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div><div class="restore-card"><label>Cooler<select data-piece="7"><option value="">Me ajuda a escolher</option><optgroup label="Ar (air cooler)"><option>Cooler box do processador</option><option>Cooler torre 90mm</option><option>Cooler torre 120mm</option><option>Cooler torre 120mm dual tower</option><option>DeepCool AG400</option><option>DeepCool AK400</option><option>DeepCool AK620</option><option>Thermalright Peerless Assassin 120</option></optgroup><optgroup label="Water cooler"><option>Water cooler 120mm</option><option>Water cooler 240mm</option><option>Water cooler 280mm</option><option>Water cooler 360mm</option><option>Water cooler 420mm</option></optgroup><optgroup label="Ventoinhas"><option>Kit 3 ventoinhas 120mm</option><option>Kit 5 ventoinhas 120mm ARGB</option></optgroup><option>Já tenho essa peça</option><option>Quero trocar / outra opção</option></select></label></div></div><div class="restore-card u-mt16"><h3>Sua montagem</h3><div id="montadorAviso" role="status" class="u-aviso-montador"></div><div id="montadorResumo">Nenhuma peça escolhida ainda.</div><fieldset class="u-fieldset-azul"><legend class="u-legend-forte">Como você quer comprar as peças?</legend><label class="u-label-bloco"><input type="radio" name="montadorCompra" value="flavio-compra" checked> Opção 1: Flavio compra — ele passa o valor total, eu pago/garanto antes e ele compra e monta.</label><label class="u-label-bloco"><input type="radio" name="montadorCompra" value="links"> Opção 2: eu compro direto — Flavio manda os links das peças com o melhor valor, eu compro na loja e ele só monta, cobrando só a mão de obra.</label></fieldset><div class="admin-actions"><button type="button" class="btn btn-green" id="montadorAdd">Adicionar montagem ao orçamento</button><button type="button" class="btn btn-ghost" id="montadorLimpar">Limpar montagem</button></div></div></section>
-
-  <section id="como-funciona">
-    <div class="sec-head">
-      <h2>Como funciona</h2>
-      <p>Sem cadastro e sem robô fingindo que entendeu. Você monta o pedido aqui e fala direto com o técnico — humano, com nome e garantia.</p>
+<section id="montar" class="secao">
+  <p class="kicker">04 — CONFIGURADOR</p>
+  <h2>Monte seu PC peça por peça</h2>
+  <p class="sub">Peça incompatível fica bloqueada com o motivo — socket, memória, fonte, gabinete e cooler conferidos em qualquer ordem. Mão de obra de montagem a partir de R$ 250.</p>
+  <div id="montador" class="montador"></div>
+  <div class="card resumo-montagem">
+    <h3>Sua montagem</h3>
+    <div id="resumoMontagem"><p class="nota">Nenhuma peça escolhida ainda.</p></div>
+    <p id="avisosMontagem" class="avisos" aria-live="polite"></p>
+    <fieldset class="compra">
+      <legend>Como você quer comprar as peças?</legend>
+      <label><input type="radio" name="compra" value="flavio" checked> <strong>Opção 1: Flavio compra</strong> — você paga/garante o valor antes, ele compra e monta.</label>
+      <label><input type="radio" name="compra" value="cliente"> <strong>Opção 2: eu compro direto</strong> — Flavio manda os links, você compra na loja e ele só monta, cobrando só a mão de obra.</label>
+    </fieldset>
+    <div class="linha-botoes">
+      <button id="addMontagem" class="btn btn-azul" type="button">Adicionar montagem ao orçamento</button>
+      <button id="limparMontagem" class="btn" type="button">Limpar montagem</button>
     </div>
-    <div class="steps">
-      <div class="step glass">
-        <div class="n">1</div>
-        <h3>Escolha os serviços</h3>
-        <p>Adicione o que o seu PC ou notebook precisa. Não sabe o defeito? Coloca o diagnóstico, que ele é abatido se você fechar o serviço.</p>
-      </div>
-      <div class="step glass">
-        <div class="n">2</div>
-        <h3>Preencha o pedido</h3>
-        <p>Nome, cidade, endereço e forma de pagamento. O total estimado aparece na hora, sem surpresa.</p>
-      </div>
-      <div class="step glass">
-        <div class="n">3</div>
-        <h3>Envie pela rede que preferir</h3>
-        <p>WhatsApp, Telegram, Instagram, Facebook ou TikTok: no WhatsApp o pedido já abre prontinho na conversa, é só enviar. Nas outras redes, o site copia o pedido e abre a conversa — é só colar e enviar.</p>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
+<section id="como-funciona" class="secao">
+  <p class="kicker">05 — COMO FUNCIONA</p>
+  <h2>Simples, do jeito que tem que ser</h2>
+  <ol class="passos">
+    <li><strong>1. Você chama no WhatsApp</strong><span>Conta o que o PC tá fazendo. Orçamento grátis, sem compromisso.</span></li>
+    <li><strong>2. Preço fechado antes</strong><span>Diagnóstico de R$ 60, abatido se fechar o serviço. Nada de surpresa depois.</span></li>
+    <li><strong>3. Busca, entrega ou na sua casa</strong><span>Em Franca e Patrocínio Paulista. Formatação R$ 180 com busca e entrega, ou R$ 120 na sua casa.</span></li>
+    <li><strong>4. Garantia de 90 dias</strong><span>Na mão de obra. Se o mesmo problema voltar, eu refaço sem cobrar.</span></li>
+  </ol>
+</section>
 
-  <section id="antes-depois">
-    <div class="sec-head">
-      <h2>Antes e depois da limpeza</h2>
-      <p>Poeira dentro do PC ou notebook segura o calor, faz a ventoinha gritar e o equipamento travar ou desligar sozinho. A limpeza completa com troca de pasta térmica resolve isso na raiz.</p>
-    </div>
-    <div class="ba-grid">
-      <article class="ba-card antes glass reveal">
-        <span class="ba-tag">Antes</span>
-        <img class="ba-img" src="img/poeira-calor.svg" alt="Interior de PC sujo de poeira, ventoinha entupida e calor saindo, em desenho cartoon" width="900" height="600" loading="lazy">
-        <h3>Poeira segurando o calor</h3>
-        <p>Dissipador e ventoinha entupidos: o processador esquenta, perde desempenho pra se proteger e o PC fica lento, barulhento e travando.</p>
-      </article>
-      <article class="ba-card depois glass reveal">
-        <span class="ba-tag">Depois</span>
-        <img class="ba-img" src="img/limpo-frio.svg" alt="Interior de PC limpo, ventoinha azul e ar frio circulando, em desenho cartoon" width="900" height="600" loading="lazy">
-        <h3>Limpo, frio e silencioso</h3>
-        <p>Limpeza completa por dentro e pasta térmica nova: o ar volta a circular, a temperatura cai e o equipamento trabalha no desempenho normal, sem barulho de turbina.</p>
-      </article>
-    </div>
-    <p class="ba-note">Ilustrações próprias da InfoTec EF, só pra mostrar a diferença — não são fotos de clientes.</p>
-  </section>
+<section id="garantia" class="secao faixa">
+  <h2>Garantia de 90 dias na mão de obra</h2>
+  <p>Serviço feito, testado na sua frente e com garantia. Atendo Franca e Patrocínio Paulista: segunda a sexta após as 17h, sábado a partir das 13h e domingo a partir das 8h.</p>
+</section>
 
-  <section id="garantia" aria-labelledby="garantiaTitulo">
-    <div class="sec-head">
-      <h2 id="garantiaTitulo">Garantia de 90 dias na mão de obra</h2>
-      <p>Serviço feito aqui tem garantia por escrito, sem letra miúda.</p>
+<section id="orcamento" class="secao">
+  <p class="kicker">06 — ORÇAMENTO</p>
+  <h2>Seu orçamento</h2>
+  <div class="card">
+    <div id="itensOrcamento"><p class="nota">Nenhum serviço adicionado ainda. Escolhe nos preços acima ou chama direto no WhatsApp.</p></div>
+    <p class="total">Total estimado: <strong id="totalOrcamento">R$ 0</strong></p>
+    <label class="campo">Seu nome
+      <input id="nomeCliente" type="text" autocomplete="name" placeholder="Como te chamo?">
+    </label>
+    <label class="campo">O que seu PC/notebook tá fazendo?
+      <textarea id="problemaCliente" rows="3" placeholder="Ex.: demora 10 minutos pra ligar e trava no Chrome"></textarea>
+    </label>
+    <div class="linha-botoes">
+      <button id="enviarWhats" class="btn btn-azul" type="button">Enviar no WhatsApp</button>
+      <button id="limparOrcamento" class="btn" type="button">Limpar</button>
     </div>
-    <div class="trust-grid trust-grid-1">
-      <article class="trust glass reveal">
-        <div class="trust-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Garantia de <span class="big">90 dias</span> na mão de obra</h3>
-        <p>Por escrito, sem letra miúda: se o <strong class="u-cor-tinta">mesmo defeito</strong> que foi consertado voltar dentro de 90 dias, a gente refaz o serviço <strong class="u-cor-tinta">sem cobrar a mão de obra de novo</strong>.</p>
-        <ul>
-          <li><strong>Peças novas</strong> seguem a garantia do fabricante ou da loja onde foram compradas.</li>
-          <li>Não cobre defeito diferente do que foi consertado, queda, líquido derramado, mau uso ou vírus novo depois da entrega.</li>
-          <li>É só chamar na mesma conversa do atendimento e combinar a revisão.</li>
-        </ul>
-      </article>
+    <p class="nota">Abre o WhatsApp da loja (16) 99433-5780 com tudo preenchido — somente mensagens.</p>
+  </div>
+</section>
+
+<section id="avaliacoes" class="secao">
+  <p class="kicker">07 — AVALIAÇÕES</p>
+  <h2>Quem já chamou, avaliou</h2>
+  <p class="sub"><span id="reviewsAvgStars" aria-hidden="true"></span> <strong id="reviewsAvg"></strong> <span id="reviewsTotal"></span>
+  · <a href="https://share.google/KezUAuAnWCiKyYkHR" target="_blank" rel="noopener">Avaliações no Google</a></p>
+  <div id="reviewsList" class="grade"><p class="nota">Carregando avaliações...</p></div>
+  <form id="reviewForm" class="card">
+    <h3>Deixa sua avaliação</h3>
+    <div class="star-pick" role="radiogroup" aria-label="Nota">
+      <label data-star="1"><input type="radio" name="reviewNota" value="1">★</label>
+      <label data-star="2"><input type="radio" name="reviewNota" value="2">★</label>
+      <label data-star="3"><input type="radio" name="reviewNota" value="3">★</label>
+      <label data-star="4"><input type="radio" name="reviewNota" value="4">★</label>
+      <label data-star="5"><input type="radio" name="reviewNota" value="5">★</label>
+      <span id="starLabel"></span>
     </div>
-  </section>
+    <label class="campo">Nome <input id="reviewName" type="text" maxlength="60" autocomplete="name"></label>
+    <label class="campo">Comentário <textarea id="reviewComment" rows="3" maxlength="500"></textarea></label>
+    <p class="nota"><span id="reviewCount">0</span>/500</p>
+    <button id="reviewSubmit" class="btn btn-azul" type="submit">Publicar avaliação</button>
+    <p id="reviewStatus" class="review-status" aria-live="polite"></p>
+  </form>
+</section>
 
-  <section id="atendimento" aria-labelledby="atendimentoTitulo">
-    <div class="sec-head">
-      <h2 id="atendimentoTitulo">Área e horários de atendimento</h2>
-      <p>Atendimento presencial, com coleta e entrega, em Franca e Patrocínio Paulista. Segunda a sexta após as 17h, sábado a partir das 13h e domingo a partir das 8h.</p>
-    </div>
-    <div class="trust-grid trust-grid-1">
-      <article class="trust glass reveal" aria-label="Área de atendimento">
-        <div class="trust-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
-        <h3>Área de atendimento</h3>
-        <p>Atendimento presencial, com coleta e entrega, nestas duas cidades:</p>
-        <div class="city-pills">
-          <span class="city-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Franca/SP</span>
-          <span class="city-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Patrocínio Paulista/SP</span>
-        </div>
-        <ul>
-          <li data-hours="trust"><strong>Segunda a sexta</strong> 17h às 22h · <strong>sábado</strong> 13h às 20h · <strong>domingo</strong> 8h às 18h.</li>
-          <li>É de outra cidade perto daqui? Manda o pedido mesmo assim e a gente conversa pra ver se dá pra atender.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
+<section id="achadinhos" class="secao faixa">
+  <h2>Achadinhos XD-Flavio</h2>
+  <p>Promoções de peças e acessórios garimpadas todo dia no site de ofertas do canal.</p>
+  <a class="btn" href="https://xdflavinho.github.io/ofertas-xd-flavio/" target="_blank" rel="noopener">Ver ofertas</a>
+</section>
 
-  <section id="orcamento">
-    <div class="sec-head">
-      <h2>Monte seu orçamento</h2>
-      <p>Leva menos de um minuto. O pedido fica salvo neste aparelho se você precisar voltar depois.</p>
-    </div>
-    <div class="quote">
-      <form class="panel glass" id="quoteForm" novalidate>
-        <h3>Seus dados</h3>
-        <p class="sub">Só o necessário pra gente combinar o atendimento.</p>
-
-        <div class="field">
-          <label for="nome">Seu nome</label>
-          <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como posso te chamar?" aria-describedby="nomeErr" maxlength="80">
-          <p class="err-msg" id="nomeErr">Coloca seu nome pra eu saber com quem estou falando.</p>
-        </div>
-
-        <div class="two">
-          <div class="field">
-            <label for="cidade">Cidade</label>
-            <select id="cidade" name="cidade">
-              <option value="Franca">Franca</option>
-              <option value="Patrocínio Paulista">Patrocínio Paulista</option>
-              <option value="Outra cidade">Outra cidade</option>
-            </select>
-            <p class="city-note" id="cityNote">Atendemos Franca e Patrocínio Paulista — manda o pedido que a gente conversa sobre a sua cidade.</p>
-          </div>
-          <div class="field">
-            <label for="bairro">Bairro <small>(se souber)</small></label>
-            <input type="text" id="bairro" name="bairro" autocomplete="address-level3" placeholder="Ex.: Centro">
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="endereco">Endereço <small>(rua e número, para atendimento ou coleta)</small></label>
-          <input type="text" id="endereco" name="endereco" autocomplete="street-address" placeholder="Ex.: Rua das Flores, 123" aria-describedby="enderecoErr" maxlength="140">
-          <p class="err-msg" id="enderecoErr">Coloca rua e número pra gente combinar o atendimento ou a coleta. Se for levar até o técnico, pode deixar vazio.</p>
-        </div>
-
-        <div class="field">
-          <label>Como prefere o atendimento?</label>
-          <div class="pills" role="radiogroup" aria-label="Forma de atendimento">
-            <label class="pill"><input type="radio" name="atendimento" value="Atendimento na minha casa" checked><span>Na minha casa</span></label>
-            <label class="pill"><input type="radio" name="atendimento" value="Coleta e entrega"><span>Coleta e entrega</span></label>
-            <label class="pill"><input type="radio" name="atendimento" value="Levo até o técnico"><span>Levo até o técnico</span></label>
-          </div>
-        </div>
-
-        <div class="two">
-          <div class="field">
-            <label>Forma de pagamento</label>
-            <div class="pills" role="radiogroup" aria-label="Forma de pagamento">
-              <label class="pill"><input type="radio" name="pagamento" value="Pix" checked><span>Pix</span></label>
-              <label class="pill"><input type="radio" name="pagamento" value="Cartão"><span>Cartão</span></label>
-              <label class="pill"><input type="radio" name="pagamento" value="Dinheiro"><span>Dinheiro</span></label>
-            </div>
-          </div>
-          <div class="field">
-            <label for="horario">Melhor horário</label>
-            <select id="horario" name="horario">
-              <option data-hour-option="segSex" value="Segunda a sexta, 17h às 22h">Seg a sex, 17h às 22h</option>
-              <option data-hour-option="sab" value="Sábado, 13h às 20h">Sábado, 13h às 20h</option>
-              <option data-hour-option="dom" value="Domingo, 8h às 18h">Domingo, 8h às 18h</option>
-              <option value="Combinamos na conversa">Combinamos na conversa</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field u-mb0">
-          <label for="obs">O que está acontecendo com o equipamento? <small>(opcional, mas ajuda muito)</small></label>
-          <textarea id="obs" name="obs" maxlength="600" placeholder="Ex.: notebook demora 10 minutos pra ligar e esquenta muito..."></textarea>
-          <p class="char-count"><span id="obsCount">0</span>/600</p>
-        </div>
-      </form>
-
-      <aside class="summary glass" aria-label="Resumo do orçamento">
-        <h3>Seu pedido</h3>
-        <p class="sub">Serviços escolhidos e total estimado.</p>
-        <div class="sum-list" id="sumList"></div>
-        <p class="err-msg" id="svcErr">Escolhe pelo menos um serviço aqui em cima pra montar o pedido.</p>
-        <div class="total-row">
-          <span>Total estimado</span>
-          <strong id="totalValue" aria-live="polite">R$ 0</strong>
-        </div>
-        <div class="prazo-row" id="prazoRow" hidden><span>Tempo estimado</span><strong id="prazoValue"></strong></div>
-        <div class="hint" id="comboHint" role="status"></div>
-        <p class="sum-note">Peças, quando necessárias, são cobradas à parte e combinadas antes. O valor final é confirmado no diagnóstico, sem compromisso.</p>
-
-        <p class="send-label">Enviar pedido por:</p>
-        <p class="whats-numero">WhatsApp <a href="https://wa.me/5516994335780" target="_blank" rel="noopener">(16) 99433-5780</a> — somente mensagens</p>
-        <div class="send-grid">
-          <button type="button" class="send" data-send="whatsapp">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-            <span>WhatsApp<small>(16) 99433-5780 — somente mensagens</small></span>
-          </button>
-          <button type="button" class="send" data-send="telegram">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.6 13.2 3.1 11.8c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.5.2 1.1.7z"/></svg>
-            <span>Telegram<small>@xdflavi0 — atendimento</small></span>
-          </button>
-          <button type="button" class="send" data-send="instagram">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
-            <span>Instagram<small>@_xd_flavio_</small></span>
-          </button>
-          <button type="button" class="send" data-send="facebook">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 21v-7h2.6l.5-3.2h-3.1V8.6c0-.9.4-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H8.8V14h2.7v7h3z"/></svg>
-            <span>Facebook<small>Página InfoTec EF</small></span>
-          </button>
-          <button type="button" class="send" data-send="tiktok">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3c-1.6 0-3-.5-4.1-1.3v6.5c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-3V3h3.1z"/></svg>
-            <span>TikTok<small>@xdflavio</small></span>
-          </button>
-        </div>
-        <button type="button" class="btn btn-ghost copy-btn" id="copyBtn">Só copiar o pedido</button>
-        <div class="util-grid">
-          <button type="button" class="btn btn-ghost" id="shareBtn">Compartilhar orçamento</button>
-          <button type="button" class="btn btn-ghost" id="printBtn">Imprimir / salvar PDF</button>
-          <button type="button" class="btn btn-ghost" id="downloadBtn">Baixar orçamento (.txt)</button>
-          <button type="button" class="btn btn-ghost" id="copyLinkBtn">Copiar link do site</button>
-        </div>
-        <button type="button" class="clear-btn" id="clearBtn">Limpar pedido e começar de novo</button>
-        <p class="paste-note"><strong>Como funciona o envio:</strong> no WhatsApp, o pedido já abre <strong>prontinho na conversa</strong> — é só tocar em enviar lá. Nas outras redes, nenhuma deixa o site colar a mensagem sozinho: ao tocar em enviar, o pedido é <strong>copiado</strong> e a conversa abre — é só <strong>colar e enviar</strong>.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section id="depoimentos">
-    <div class="sec-head">
-      <h2>O que os clientes dizem</h2>
-      <p>Avaliações reais e públicas, visíveis pra qualquer pessoa que entrar neste site. Já foi atendido pela InfoTec EF? Conta como foi — ajuda outros clientes de Franca e Patrocínio Paulista.</p>
-    </div>
-    <div class="reviews-summary glass" aria-live="polite">
-      <div class="avg" id="reviewsAvg">—</div>
-      <div>
-        <div class="stars" id="reviewsAvgStars" aria-hidden="true">☆☆☆☆☆</div>
-        <p id="reviewsTotal">Carregando avaliações…</p>
-      </div>
-    </div>
-    <div class="reviews-grid">
-      <form class="review-form glass" id="reviewForm" novalidate>
-        <h3>Deixe sua avaliação</h3>
-        <p class="sub">Ela aparece aqui no site pra todo mundo ver, na hora. Não coloque telefone, endereço ou documento no comentário.</p>
-        <div class="field">
-          <label for="reviewName">Seu nome</label>
-          <input type="text" id="reviewName" maxlength="60" autocomplete="name" placeholder="Ex.: Maria S." required>
-        </div>
-        <div class="field">
-          <label id="starPickLabel">Sua nota</label>
-          <div class="star-pick" role="radiogroup" aria-labelledby="starPickLabel">
-            <input type="radio" name="reviewNota" id="nota1" value="1"><label for="nota1" data-star="1" aria-label="1 estrela">★</label>
-            <input type="radio" name="reviewNota" id="nota2" value="2"><label for="nota2" data-star="2" aria-label="2 estrelas">★</label>
-            <input type="radio" name="reviewNota" id="nota3" value="3"><label for="nota3" data-star="3" aria-label="3 estrelas">★</label>
-            <input type="radio" name="reviewNota" id="nota4" value="4"><label for="nota4" data-star="4" aria-label="4 estrelas">★</label>
-            <input type="radio" name="reviewNota" id="nota5" value="5"><label for="nota5" data-star="5" aria-label="5 estrelas">★</label>
-          </div>
-          <div class="star-label" id="starLabel" aria-live="polite"></div>
-        </div>
-        <div class="field">
-          <label for="reviewComment">Seu comentário</label>
-          <textarea id="reviewComment" maxlength="500" placeholder="Como foi o atendimento? O problema foi resolvido?" required></textarea>
-          <div class="char-count"><span id="reviewCount">0</span>/500</div>
-        </div>
-        <button type="submit" class="btn btn-green review-submit" id="reviewSubmit">Publicar avaliação</button>
-        <div class="review-status" id="reviewStatus" role="status" aria-live="polite"></div>
-      </form>
-      <div class="reviews-list-wrap glass">
-        <h3>Avaliações dos clientes</h3>
-        <div class="reviews-list" id="reviewsList">
-          <p class="reviews-state" id="reviewsState">Carregando avaliações…</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="avaliacoes-google" aria-labelledby="googleTitulo">
-    <div class="sec-head">
-      <h2 id="googleTitulo">Avaliações no Google</h2>
-      <p>Além das avaliações aqui do site, você pode ver e deixar a sua no perfil da InfoTec EF no Google.</p>
-    </div>
-    <div class="google-reviews glass">
-        <h3>Avaliações no Google</h3>
-      <p>Prefere avaliar no Google? A avaliação também fica pública no perfil da InfoTec EF no Google Maps, visível pra qualquer pessoa que procurar a empresa.</p>
-      <div class="google-actions">
-        <a class="btn btn-green" href="https://share.google/KezUAuAnWCiKyYkHR" target="_blank" rel="noopener">Avaliar no Google</a>
-        <a class="btn btn-ghost" href="https://share.google/KezUAuAnWCiKyYkHR" target="_blank" rel="noopener">Ver avaliações no Google</a>
-      </div>
-      <p class="review-note">Não coloque telefone, endereço ou documento no comentário.</p>
-    </div>
-  </section>
-
-  <section id="achadinhos"><div class="sec-head"><h2>Achadinhos XD-Flavio — peças que eu recomendo</h2><p>Preço pode mudar na loja, confira antes de fechar. Links de afiliado: você não paga nada a mais e eu ganho uma comissão.</p></div><div class="restore-grid"><article class="restore-card reveal"><div class="oferta-visual" aria-hidden="true"><svg viewBox="0 0 120 92" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="34" width="84" height="26" rx="3"/><rect x="28" y="41" width="20" height="12"/><rect x="54" y="41" width="20" height="12"/><path d="M86 41h8M86 47h8M86 53h8"/></svg></div><h3>SSD Kingston NV3 500GB NVMe</h3><p>KaBuM</p><p class="price-big">R$ 799,99</p><a class="btn btn-green" href="https://www.awin1.com/cread.php?awinmid=17729&awinaffid=3189456&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F621161" target="_blank" rel="noopener sponsored">Conferir oferta <span aria-hidden="true">→</span></a></article><article class="restore-card reveal"><div class="oferta-visual" aria-hidden="true"><svg viewBox="0 0 120 92" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="30" width="92" height="30"/><rect x="22" y="38" width="14" height="14"/><rect x="42" y="38" width="14" height="14"/><rect x="62" y="38" width="14" height="14"/><rect x="82" y="38" width="14" height="14"/><path d="M20 68v6M32 68v6M44 68v6M56 68v6M68 68v6M80 68v6M92 68v6"/></svg></div><h3>RAM DDR4 Kingston ValueRAM 16GB 3200</h3><p>Mercado Livre</p><p class="price-big">R$ 789,49</p><a class="btn btn-green" href="https://meli.la/17oJ4HY" target="_blank" rel="noopener sponsored">Conferir oferta <span aria-hidden="true">→</span></a></article><article class="restore-card reveal"><div class="oferta-visual" aria-hidden="true"><svg viewBox="0 0 120 92" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="18" width="68" height="58" rx="4"/><circle cx="60" cy="47" r="17"/><circle cx="60" cy="47" r="4"/><path d="M60 30v13M60 51v13M43 47h13M64 47h13"/></svg></div><h3>Fonte MSI 650W</h3><p>KaBuM</p><p class="price-big">R$ 289,99</p><a class="btn btn-green" href="https://www.awin1.com/cread.php?awinmid=17729&awinaffid=3189456&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F1051918" target="_blank" rel="noopener sponsored">Conferir oferta <span aria-hidden="true">→</span></a></article><article class="restore-card reveal"><div class="oferta-visual" aria-hidden="true"><svg viewBox="0 0 120 92" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="18" width="56" height="56" rx="4"/><rect x="46" y="32" width="28" height="28"/><path d="M40 18V8M52 18V8M64 18V8M76 18V8M40 84V74M52 84V74M64 84V74M76 84V74M32 30H22M32 44H22M32 58H22M98 30H88M98 44H88M98 58H88"/></svg></div><h3>Ryzen 5 5500</h3><p>KaBuM</p><p class="price-big">R$ 599,99</p><a class="btn btn-green" href="https://www.awin1.com/cread.php?awinmid=17729&awinaffid=3189456&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F320799" target="_blank" rel="noopener sponsored">Conferir oferta <span aria-hidden="true">→</span></a></article><article class="restore-card reveal"><div class="oferta-visual" aria-hidden="true"><svg viewBox="0 0 120 92" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="16" width="84" height="62"/><rect x="30" y="28" width="26" height="26"/><path d="M68 26v34M78 26v34M88 26v34M28 66h52"/></svg></div><h3>Placa-Mãe Gigabyte B550M K</h3><p>Mercado Livre</p><p class="price-big">R$ 699</p><a class="btn btn-green" href="https://meli.la/1Us9hk3" target="_blank" rel="noopener sponsored">Conferir oferta <span aria-hidden="true">→</span></a></article><article class="restore-card reveal"><div class="oferta-visual" aria-hidden="true"><svg viewBox="0 0 120 92" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="28" width="96" height="38" rx="4"/><circle cx="40" cy="47" r="13"/><circle cx="78" cy="47" r="13"/><circle cx="40" cy="47" r="3"/><circle cx="78" cy="47" r="3"/><path d="M22 74h34"/></svg></div><h3>RX 580 Husky</h3><p>KaBuM</p><p class="price-big">R$ 929,99</p><a class="btn btn-green" href="https://www.awin1.com/cread.php?awinmid=17729&awinaffid=3189456&ued=https%3A%2F%2Fwww.kabum.com.br%2Fproduto%2F692461" target="_blank" rel="noopener sponsored">Conferir oferta <span aria-hidden="true">→</span></a></article></div><p class="u-mt16"><a class="btn btn-green" href="https://xdflavinho.github.io/ofertas-xd-flavio/" target="_blank" rel="noopener">Ver todas as ofertas no Achadinhos</a></p></section><section id="duvidas">
-    <div class="sec-head">
-      <h2>Dúvidas frequentes</h2>
-    </div>
-    <div class="faq">
-      <details class="glass">
-        <summary>Vocês atendem em quais cidades e horários?</summary>
-        <p data-hours="faq">Franca e Patrocínio Paulista, com atendimento presencial, coleta e entrega. Segunda a sexta 17h às 22h, sábado 13h às 20h e domingo 8h às 18h. De manhã, respondo as mensagens assim que dá.</p>
-      </details>
-      <details class="glass">
-        <summary>O preço do site é o preço final?</summary>
-        <p>É a base do orçamento e vale para a maioria dos casos. Se no diagnóstico aparecer algo a mais — uma peça com defeito, um notebook muito difícil de abrir — você fica sabendo do valor antes de qualquer serviço começar, e só segue se aprovar.</p>
-      </details>
-      <details class="glass">
-        <summary>“Somente mão de obra” quer dizer o quê?</summary>
-        <p>Que o valor é só do serviço: montagem, upgrade, troca de tela, teclado, bateria e cooler. A peça é à parte — você pode comprar por conta própria ou a gente combina a compra junto, sempre com o valor fechado antes.</p>
-      </details>
-      <details class="glass">
-        <summary>Formatar apaga meus arquivos?</summary>
-        <p>A formatação limpa o sistema, então o certo é fazer backup antes. Dá pra adicionar o serviço de backup no orçamento, ou o Combo Essencial, que já junta formatação, remoção de vírus e programas.</p>
-      </details>
-      <details class="glass">
-        <summary>Quanto tempo demora o serviço?</summary>
-        <p>Cada serviço aqui do site mostra um tempo estimado, e o orçamento soma tudo pra você. É uma estimativa: o prazo certo é confirmado no diagnóstico, antes de começar, porque depende do estado do equipamento e de peça, quando precisa.</p>
-      </details>
-      <details class="glass">
-        <summary>Preciso levar o computador até vocês?</summary>
-        <p>Não precisa. Dá pra atender na sua casa ou coletar e entregar, em Franca e Patrocínio Paulista. Se preferir, você também pode levar até o técnico — é só escolher no pedido.</p>
-      </details>
-      <details class="glass">
-        <summary>Atendem outra cidade?</summary>
-        <p>O atendimento é em Franca e Patrocínio Paulista. Se você é de outra cidade perto daqui, manda o pedido mesmo assim e a gente conversa pra ver se dá pra atender.</p>
-      </details>
-      <details class="glass">
-        <summary>O serviço tem garantia?</summary>
-        <p>Tem: 90 dias de garantia na mão de obra. Se o mesmo defeito que foi consertado voltar nesse prazo, a gente refaz o serviço sem cobrar a mão de obra de novo. Peças novas seguem a garantia do fabricante ou da loja. A garantia não cobre defeito diferente, queda, líquido derramado, mau uso ou vírus novo depois da entrega.</p>
-      </details>
-      <details class="glass"><summary>Preciso comprar a peça antes?</summary><p>Não necessariamente. No upgrade e na montagem eu te ajudo a escolher a peça certa pro seu PC e orçamento, pra você não gastar com peça incompatível.</p></details><details class="glass"><summary>Você faz suporte remoto?</summary><p>Não. O atendimento é presencial: em casa ou com coleta e entrega em Franca e Patrocínio Paulista. Assim eu testo a máquina de verdade antes de entregar.</p></details><details class="glass">
-        <summary>Como pago?</summary>
-        <p>Pix, cartão ou dinheiro, combinado na conversa. Você escolhe a forma no pedido aqui do site pra já adiantar.</p>
-      </details>
-    </div>
-  </section>
+<section id="duvidas" class="secao">
+  <p class="kicker">08 — DÚVIDAS</p>
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Você atende em quais horários?</summary><p>Segunda a sexta após as 17h, sábado a partir das 13h e domingo a partir das 8h, em Franca e Patrocínio Paulista.</p></details>
+  <details><summary>Formatação apaga meus arquivos?</summary><p>Só se você quiser. Com backup antes (R$ 120), suas fotos e documentos voltam pro lugar.</p></details>
+  <details><summary>Preciso comprar a peça antes?</summary><p>Não. Ou você paga/garante antes e eu compro, ou eu mando os links e você compra direto na loja — aí cobro só a mão de obra.</p></details>
+  <details><summary>Tem garantia?</summary><p>90 dias na mão de obra. Peça nova segue a garantia da loja/fabricante.</p></details>
+  <details><summary>Como pago?</summary><p>Pix ou dinheiro na entrega do serviço. Peças compradas por mim são pagas/garantidas antes.</p></details>
+</section>
 </main>
 
-<footer>
-  <div class="foot">
-    <div>
-      <a class="logo" href="#topo" aria-label="InfoTec EF — voltar ao topo">
-        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="36" height="36" rx="9" fill="#0047ff"/><rect x="25" y="25" width="14" height="14" rx="3" fill="#000000"/><g stroke="#0047ff" stroke-width="4" stroke-linecap="round"><path d="M22 6v8M32 6v8M42 6v8M22 50v8M32 50v8M42 50v8M6 22h8M6 32h8M6 42h8M50 22h8M50 32h8M50 42h8"/></g></svg>
-        <span>InfoTec EF</span>
-      </a>
-      <p data-hours="footer">Serviços de informática em Franca e Patrocínio Paulista/SP. Atendimento presencial, coleta e entrega: segunda a sexta 17h às 22h, sábado 13h às 20h, domingo 8h às 18h.</p>
-      <p class="whats-numero">WhatsApp <a href="https://wa.me/5516994335780" target="_blank" rel="noopener">(16) 99433-5780</a> — somente mensagens</p>
-      <p>© <span id="year">2026</span> InfoTec EF. Todos os direitos reservados. É proibida a cópia, reprodução ou uso do conteúdo, textos, preços e identidade visual deste site sem autorização prévia.</p>
-    </div>
-    <nav aria-label="Links do rodapé">
-      <a href="https://wa.me/5516994335780" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://t.me/xdflavi0" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://www.instagram.com/_xd_flavio_" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/profile.php?id=61594462633504" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.tiktok.com/@xdflavio" target="_blank" rel="noopener">TikTok</a>
-      <button type="button" data-open="modalPrivacidade">Privacidade</button>
-      <button type="button" data-open="modalCookies">Cookies</button>
-      <button type="button" data-open="modalTermos">Termos de uso</button>
-    </nav>
-  </div>
+<footer class="rodape">
+  <p><strong>InfoTec EF</strong> = XD-Flavio · Informática em Franca e Patrocínio Paulista</p>
+  <p>WhatsApp <a href="https://wa.me/5516994335780" target="_blank" rel="noopener">(16) 99433-5780</a> (somente mensagens) · Seg–sex após 17h · Sáb 13h · Dom 8h</p>
+  <nav class="redes" aria-label="Redes sociais">
+    <a href="https://www.instagram.com/_xd_flavio_" target="_blank" rel="noopener">Instagram @_xd_flavio_</a>
+    <a href="https://www.youtube.com/@xd-flavio" target="_blank" rel="noopener">YouTube XD-Flavio</a>
+    <a href="https://www.tiktok.com/@xdflavio" target="_blank" rel="noopener">TikTok @xdflavio</a>
+    <a href="https://www.facebook.com/infotecef" target="_blank" rel="noopener">Página InfoTec EF</a>
+    <a href="https://t.me/xdflavi0" target="_blank" rel="noopener">Telegram @xdflavi0</a>
+  </nav>
 </footer>
-</div>
 
-<div class="dock glass" id="dock" aria-hidden="true">
-  <div class="t"><small id="dockCount">0 serviços</small><strong id="dockTotal">R$ 0</strong></div>
-  <a class="btn btn-green" href="#orcamento">Ver orçamento</a>
-</div>
+<a class="btn btn-azul flutuante-orcamento" href="#orcamento">Montar orçamento</a>
+<a class="flutuante-whats" href="https://wa.me/5516994335780" target="_blank" rel="noopener" aria-label="WhatsApp da loja, somente mensagens">✆</a>
 
-<div class="cookies glass" id="cookieBanner" role="region" aria-label="Aviso de cookies">
-  <h3>Cookies, só os necessários</h3>
-  <p>Este site guarda no seu aparelho apenas o que precisa pra funcionar: o seu pedido em andamento e este aviso. Nada de rastreamento ou propaganda.</p>
-  <div class="row">
-    <button type="button" class="btn btn-green" id="cookieOk">Entendi</button>
-    <button type="button" class="btn btn-ghost" data-open="modalCookies">Saiba mais</button>
+<section id="admin" class="admin" hidden aria-label="Área do dono">
+  <div class="admin-caixa">
+    <h2>Admin InfoTec EF</h2>
+    <form id="adminLogin">
+      <label class="campo">E-mail <input id="adminEmail" type="email" autocomplete="username" required></label>
+      <label class="campo">Senha <input id="adminSenha" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-azul" type="submit">Entrar</button>
+      <p id="adminStatus" class="review-status" aria-live="polite"></p>
+    </form>
+    <div id="adminPainel" hidden>
+      <div class="linha-botoes"><button id="adminSair" class="btn" type="button">Sair</button></div>
+      <h3>Métricas (últimos 30 dias)</h3>
+      <div id="metResumo" class="grade"></div>
+      <div id="metGrafico" class="met-grafico"></div>
+      <h4>Origem das visitas</h4><div id="metOrigem"></div>
+      <h4>Seções mais vistas</h4><div id="metSecoes"></div>
+      <h4>Serviços mais adicionados</h4><div id="metServicos"></div>
+      <h3>Alterar preço</h3>
+      <label class="campo">Serviço <select id="admPrecoServico"></select></label>
+      <label class="campo">Novo preço (R$) <input id="admPrecoValor" type="number" min="0" step="1"></label>
+      <button id="admPrecoSalvar" class="btn btn-azul" type="button">Salvar preço</button>
+      <h3>Moderar avaliações</h3>
+      <div id="admAvaliacoes"></div>
+    </div>
+    <p><a href="#inicio">← Voltar ao site</a></p>
   </div>
-</div>
+</section>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo">↑</button>
-<a class="float-quote" id="floatQuote" href="#orcamento" aria-label="Montar meu orçamento">
-  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v15l-3-2.2L14 20l-2-2.2L10 20l-3-2.2L4 20V5a1 1 0 0 1 1-1z"/><path d="M8.5 9h7M8.5 13h4.5"/></svg>
-  Montar orçamento
-</a>
-<a class="float-whatsapp" href="https://wa.me/5516994335780" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp (16) 99433-5780 — somente mensagens">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-</a>
-<div id="printArea" aria-hidden="true"></div>
-
-<dialog id="modalPrivacidade" aria-labelledby="privTitle">
-  <div class="modal glass">
-    <h3 id="privTitle">Política de privacidade</h3>
-    <p>A InfoTec EF respeita a sua privacidade e trata seus dados conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
-    <h4>Quais dados são coletados</h4>
-    <p>Os que você mesmo preenche no orçamento: nome, cidade, bairro, endereço, forma de atendimento, forma de pagamento, horário preferido e a descrição do problema. E, se você publicar uma avaliação, o nome, a nota e o comentário que você escrever. Este site não pede senha, documento nem dados de cartão.</p>
-    <h4>Para que servem</h4>
-    <ul>
-      <li>Montar e enviar o seu pedido de orçamento;</li>
-      <li>Combinar o atendimento e responder suas mensagens;</li>
-      <li>Executar o serviço contratado.</li>
-    </ul>
-    <h4>Como o pedido chega até nós</h4>
-    <p>O pedido de orçamento o site não envia sozinho: no WhatsApp, ele abre a conversa com o pedido já preenchido pra você revisar e enviar; nas outras redes, ele copia o pedido e abre a rede social que você escolher (Telegram, Instagram, Facebook ou TikTok). A conversa passa a seguir também as políticas dessas plataformas. Já a avaliação publicada aqui no site é enviada e fica guardada no Firebase (Google), e o nome, a nota e o comentário ficam <strong>públicos</strong>, visíveis pra qualquer visitante — por isso não coloque telefone, endereço ou documento no comentário.</p>
-    <h4>Compartilhamento</h4>
-    <p>Seus dados não são vendidos nem compartilhados com terceiros para propaganda. Os dados do orçamento ficam só entre você e a InfoTec EF; a avaliação que você publicar fica pública no site, como explicado acima.</p>
-    <h4>Seus direitos</h4>
-    <p>Você pode pedir a qualquer momento, pela conversa no WhatsApp <a href="https://wa.me/5516994335780" target="_blank" rel="noopener">(16) 99433-5780</a> — somente mensagens — ou no Instagram <a href="https://www.instagram.com/_xd_flavio_" target="_blank" rel="noopener">@_xd_flavio_</a>, o acesso, a correção ou a exclusão dos seus dados.</p>
-    <h4>Arquivos do seu equipamento</h4>
-    <p>Durante backup, formatação ou recuperação, seus arquivos são acessados apenas para executar o serviço pedido, sem cópia ou uso para qualquer outro fim.</p>
-    <button type="button" class="btn btn-green close" data-close>Fechar</button>
-  </div>
-</dialog>
-
-<dialog id="modalCookies" aria-labelledby="cookTitle">
-  <div class="modal glass">
-    <h3 id="cookTitle">Cookies e armazenamento local</h3>
-    <p>Este site usa apenas armazenamento <strong>necessário</strong> no seu próprio aparelho:</p>
-    <ul>
-      <li><strong>Pedido em andamento:</strong> guarda os serviços e dados que você preencheu, pra não perder tudo se fechar a página;</li>
-      <li><strong>Aviso de cookies:</strong> lembra que você já viu o aviso, pra ele não aparecer de novo;</li>
-      <li><strong>Tema claro ou escuro:</strong> lembra a sua escolha de aparência;</li>
-    </ul>
-    <p>Não usamos cookies de rastreamento, análise de audiência nem propaganda. O único envio é a avaliação que você mesmo publicar, guardada no Firebase (Google) pra ficar visível no site.</p>
-    <p>Você pode apagar esses dados quando quiser nas configurações do seu navegador, limpando os dados deste site.</p>
-    <button type="button" class="btn btn-green close" data-close>Fechar</button>
-  </div>
-</dialog>
-
-<dialog id="modalTermos" aria-labelledby="termTitle">
-  <div class="modal glass">
-    <h3 id="termTitle">Termos de uso</h3>
-    <h4>Orçamento</h4>
-    <p>Os valores exibidos são estimativas de mão de obra e servem como base do orçamento. O valor final é confirmado no diagnóstico do equipamento, antes do início de qualquer serviço, e só é executado com a sua aprovação.</p>
-    <h4>Peças</h4>
-    <p>Nos serviços marcados como “somente mão de obra”, as peças não estão incluídas. Peças podem ser fornecidas por você ou adquiridas em conjunto, com valor combinado previamente.</p>
-    <h4>Garantia</h4>
-    <p>Todo serviço tem garantia de 90 dias na mão de obra, contados da entrega do equipamento: se o mesmo defeito consertado voltar nesse prazo, o serviço é refeito sem nova cobrança de mão de obra. Peças novas seguem a garantia do fabricante ou do fornecedor. A garantia não cobre defeito diferente do consertado, danos por queda, líquido, mau uso, nem infecção por vírus posterior à entrega.</p>
-    <h4>Atendimento</h4>
-    <p data-hours="terms">Atendimento presencial em Franca e Patrocínio Paulista/SP, com coleta e entrega combinadas na conversa. Horários: segunda a sexta 17h às 22h, sábado 13h às 20h e domingo 8h às 18h.</p>
-    <h4>Propriedade intelectual</h4>
-    <p>© <span class="year">2026</span> InfoTec EF. Todo o conteúdo deste site — textos, tabela de preços, identidade visual, layout e código — é protegido por direitos autorais. É proibida a cópia, reprodução, distribuição ou uso comercial, total ou parcial, sem autorização prévia e por escrito da InfoTec EF.</p>
-    <h4>Responsabilidade</h4>
-    <p>Recomendamos backup dos arquivos importantes antes de qualquer serviço. Em casos de mídia com defeito físico, a recuperação de dados é tentada com o maior cuidado, mas nem sempre é possível recuperar tudo — isso é informado no diagnóstico.</p>
-    <button type="button" class="btn btn-green close" data-close>Fechar</button>
-  </div>
-</dialog>
-
-<script src="dados/icones.js"></script>
+<script>function __adminHash(){document.getElementById("admin").hidden=location.hash!=="#admin"}addEventListener("hashchange",__adminHash);__adminHash();</script>
 <script src="dados/servicos.js"></script>
-<script src="dados/tempos.js"></script>
-<script src="dados/palavras-chave.js"></script>
 <script src="dados/combos.js"></script>
 <script src="dados/configs-pc.js"></script>
+<script src="dados/pecas.js"></script>
+<script src="dados/precos-pecas.js"></script>
 <script src="dados/gabinetes-meta.js"></script>
 <script src="dados/coolers-meta.js"></script>
-<script src="dados/precos-pecas.js"></script>
-<script src="dados/admin-secoes.js"></script>
-<script src="dados/admin-premontados.js"></script>
+<script src="dados/tempos.js"></script>
+<script src="dados/palavras-chave.js"></script>
 <script src="dados/firebase-config.js"></script>
 <script src="js/app.js"></script>
-
-<script type="module" src="js/avaliacoes.js"></script>
-<div id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
-  <div class="admin-wrap">
-    <div class="admin-top">
-      <h2 id="adminTitle">Admin <em>InfoTec EF</em></h2>
-      <button type="button" class="admin-btn ghost" id="adminClose">&larr; Voltar pro site</button>
-    </div>
-    <p class="admin-sub">Personaliza o site sem pedir pra ninguém: horários, anúncio, notícia, promoções, preços, serviços novos e moderação de avaliações. Área restrita: entra com teu login pra liberar as ferramentas.</p>
-    <p class="admin-status" id="adminStatus" aria-live="polite"></p>
-
-    <div class="admin-card" id="adminLoginCard">
-      <h3>Entrar</h3>
-      <p class="hint">Use o e-mail e a senha do admin criados no Firebase. Nunca mande essa senha pra ninguém, nem pra Aurora.</p>
-      <p class="admin-login-state" id="adminLoginState">Você não está logado.</p>
-      <label>E-mail <input type="email" id="admEmail" autocomplete="username" placeholder="seu e-mail do admin"></label>
-      <label>Senha <input type="password" id="admSenha" autocomplete="current-password" placeholder="sua senha do admin"></label>
-      <div class="admin-actions">
-        <button type="button" class="admin-btn" id="admEntrar">Entrar no admin</button>
-        <button type="button" class="admin-btn danger" id="admSair" hidden>Sair</button>
-      </div>
-    </div>
-
-    <div id="adminArea" hidden>
-    <div class="admin-card" id="adminMetricasCard"><h3>Métricas do site</h3>
-      <p class="hint">Visualizações, origem, serviços e orçamentos — sem dado pessoal.</p>
-      <div class="met-kpis">
-        <div class="met-kpi"><b id="metTotal">–</b><span>visualizações (30 dias)</span></div>
-        <div class="met-kpi"><b id="metHoje">–</b><span>hoje</span></div>
-        <div class="met-kpi"><b id="met7">–</b><span>últimos 7 dias</span></div>
-        <div class="met-kpi"><b id="met30">–</b><span>últimos 30 dias</span></div>
-        <div class="met-kpi"><b id="metUnicos">–</b><span>visitantes únicos aprox.</span></div>
-        <div class="met-kpi"><b id="metOrc">–</b><span>orçamentos enviados</span></div>
-        <div class="met-kpi"><b id="metWhats">–</b><span>cliques WhatsApp</span></div>
-        <div class="met-kpi"><b id="metConv">–</b><span>conversão visita → orçamento</span></div>
-      </div>
-      <div class="met-periodo"><button type="button" data-met-periodo="7" class="ativo">7 dias</button>
-      <button type="button" data-met-periodo="30">30 dias</button></div>
-      <div class="met-box"><h4>Visualizações por dia</h4><div id="metGrafico"></div></div>
-      <div class="met-cols">
-        <div class="met-box"><h4>De onde veio</h4><div id="metOrigem"></div></div>
-        <div class="met-box"><h4>Dispositivo</h4><div id="metDisp"></div></div>
-        <div class="met-box"><h4>Seções mais vistas</h4><div id="metSecoes"></div></div>
-        <div class="met-box"><h4>Serviços mais adicionados</h4><div id="metServicos"></div></div>
-        <div class="met-box"><h4>Orçamento enviado por canal</h4><div id="metCanais"></div></div>
-      </div>
-      <p class="hint" id="metNota">Carregando métricas…</p>
-    </div>
-
-    <div class="admin-card" id="adminHoursCard">
-      <h3>Horários de funcionamento</h3>
-      <p class="hint">Esses horários aparecem no topo do site, no cartão de atendimento, nas dúvidas, no rodapé e nas opções do pedido.</p>
-      <div class="admin-row">
-        <label>Segunda a sexta — abre <input type="time" id="admSegAbre" value="17:00"></label>
-        <label>Segunda a sexta — fecha <input type="time" id="admSegFecha" value="22:00"></label>
-      </div>
-      <div class="admin-row">
-        <label>Sábado — abre <input type="time" id="admSabAbre" value="13:00"></label>
-        <label>Sábado — fecha <input type="time" id="admSabFecha" value="20:00"></label>
-      </div>
-      <div class="admin-row">
-        <label>Domingo — abre <input type="time" id="admDomAbre" value="08:00"></label>
-        <label>Domingo — fecha <input type="time" id="admDomFecha" value="18:00"></label>
-      </div>
-      <div class="admin-actions">
-        <button type="button" class="admin-btn" id="admSalvarFirebase" disabled>Salvar e publicar pra todo mundo</button>
-      </div>
-    </div>
-
-    <div class="admin-card"><h3>Anúncio no topo</h3><p class="hint">Faixa azul no topo do site.</p>
-      <label class="admin-check"><input type="checkbox" id="admAnuncioAtivo"> Mostrar anúncio</label>
-      <label>Texto do anúncio <input type="text" id="admAnuncioTexto" maxlength="180" placeholder="Ex.: Semana do SSD: upgrade com desconto até sábado!"></label>
-      <label>Link ao tocar (opcional) <input type="url" id="admAnuncioLink" placeholder="https://..."></label></div>
-    <div class="admin-card"><h3>Notícia / novidade</h3>
-      <label class="admin-check"><input type="checkbox" id="admNoticiaAtivo"> Mostrar notícia</label>
-      <label>Título <input type="text" id="admNoticiaTitulo" maxlength="120"></label>
-      <label>Texto <textarea id="admNoticiaTexto" maxlength="600"></textarea></label>
-      <label>Data <input type="date" id="admNoticiaData"></label></div>
-    <div class="admin-card"><h3>Promoções e descontos</h3><p class="hint">Escolhe serviço/combo, desconto em % ou preço promocional e validade. Venceu, some sozinha.</p>
-      <div id="admPromoLista"></div>
-      <label>Serviço ou combo <select id="admPromoItem"></select></label>
-      <div class="admin-row"><label>Tipo <select id="admPromoTipo"><option value="percentual">Desconto em %</option><option value="fixo">Preço promocional R$</option></select></label>
-      <label>Valor <input type="number" id="admPromoValor" min="1" step="1"></label></div>
-      <div class="admin-row"><label>Texto do selo <input type="text" id="admPromoSelo" maxlength="40" placeholder="Ex.: -20% esta semana"></label>
-      <label>Válida até <input type="date" id="admPromoValidade"></label></div>
-      <div class="admin-actions"><button type="button" class="admin-btn ghost" id="admPromoAdd">+ Adicionar promoção</button></div></div>
-    <div class="admin-card"><h3>Preços dos serviços</h3><p class="hint">Muda o preço de qualquer serviço/combo. Vazio volta ao preço da tabela.</p>
-      <label>Buscar serviço <input type="search" id="admPrecoBusca" placeholder="Ex.: formatação"></label>
-      <div id="admPrecoLista"></div></div>
-    <div class="admin-card"><h3>Adicionar / editar serviço</h3><p class="hint">Serviço novo entra no catálogo e no orçamento. Para editar, toca em Editar na lista.</p>
-      <div id="admExtraLista"></div>
-      <label>Nome do serviço <input type="text" id="admExtraNome" maxlength="80"></label>
-      <label>Descrição <textarea id="admExtraDesc" maxlength="240"></textarea></label>
-      <div class="admin-row"><label>Preço R$ <input type="number" id="admExtraPreco" min="1" step="1"></label>
-      <label>Categoria <select id="admExtraCat"><option value="sistema">Sistema</option><option value="hardware">Hardware</option><option value="rede">Rede e casa</option><option value="combos">Combos</option></select></label></div>
-      <label class="admin-check"><input type="checkbox" id="admExtraMO"> Somente mão de obra (peça à parte)</label>
-      <div class="admin-actions"><button type="button" class="admin-btn ghost" id="admExtraAdd">+ Salvar serviço</button></div></div>
-    <div class="admin-card"><h3>Avaliações — moderação</h3><p class="hint">Ocultar ou apagar avaliação ofensiva/spam. Só funciona logado no admin e pede confirmação. Ocultar é reversível; apagar é definitivo.</p>
-      <div id="admReviewsLista"><p>Carregando avaliações…</p></div></div>
-    <div class="admin-card"><h3>Personalização do site</h3><p class="hint">Textos, cidades, garantia, cor, links, seções e pré-montados. Vazio = volta ao padrão do site. Salva junto no botão Publicar tudo (só logado escreve no Firebase).</p>
-      <label>Título principal (hero) <textarea id="admHeroTitulo" maxlength="140" placeholder="PC lento, travando ou nem liga? A gente resolve."></textarea></label>
-      <label>Texto abaixo do título <textarea id="admHeroTexto" maxlength="400"></textarea></label>
-      <div class="admin-row"><label>Cidades atendidas <input type="text" id="admCidades" maxlength="80" placeholder="Franca · Patrocínio Paulista"></label>
-      <label>Garantia (dias) <input type="number" id="admGarantiaDias" min="0" step="1" placeholder="90"></label></div>
-      <div class="admin-row"><label>Mão de obra montagem R$ <input type="number" id="admMaoObra" min="1" step="1" placeholder="200"></label>
-      <label>Cor de destaque <input type="color" id="admCor" value="#0047ff"></label></div>
-      <label>Link Instagram <input type="url" id="admLinkInstagram" placeholder="https://www.instagram.com/_xd_flavio_"></label>
-      <label>Link Telegram <input type="url" id="admLinkTelegram" placeholder="https://t.me/xdflavi0"></label>
-      <label>Link Facebook <input type="url" id="admLinkFacebook" placeholder="https://www.facebook.com/infotecef"></label>
-      <label>Link TikTok <input type="url" id="admLinkTiktok" placeholder="https://www.tiktok.com/@xdflavio"></label>
-      <label>Link YouTube <input type="url" id="admLinkYoutube" placeholder="https://www.youtube.com/@xd-flavio"></label>
-      <h4 class="u-mt16">Seções do site (desmarcado = some)</h4>
-      <div id="admSecoes"></div>
-      <h4 class="u-mt16">PCs pré-montados (desmarcado = some)</h4>
-      <div id="admPreMontados"></div>
-    </div>
-    <div class="admin-card"><h3>Publicar tudo</h3><p class="hint">Salva horários, anúncio, notícia, promoções, preços, serviços novos e personalização no Firebase, pra todo visitante.</p>
-      <div class="admin-actions"><button type="button" class="admin-btn" id="admSalvarTudo" disabled>Salvar e publicar tudo</button>
-</div></div>
-    </div>
-  </div>
-</div>
-<script src="js/horarios.js"></script>
-<script type="module" src="js/admin.js"></script>
-<script type="module" src="js/metricas.js"></script>
-<script type="module" src="js/admin-metricas.js"></script>
 <script src="js/montador.js"></script>
-<script src="js/inovacao.js"></script>
-<script src="js/reestruturacao.js"></script>
+<script type="module" src="js/avaliacoes.js"></script>
+<script type="module" src="js/metricas.js"></script>
+<script type="module" src="js/admin.js"></script>
 </body>
 </html>
