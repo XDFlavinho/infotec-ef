@@ -1,0 +1,79 @@
+/* BRUTALISTA FINAL — branco/preto/azul elétrico. Uma paleta só. */
+:root,html[data-theme]{--bg:#fff!important;--deep:#fff!important;--mid:#0047ff!important;--accent:#0047ff!important;--light:#0047ff!important;--pale:#fff!important;--white:#fff!important;--black:#000!important;--ink:#0a0a0a!important;--muted:#222!important;--faint:#444!important;--glass:#fff!important;--glass-soft:#f2f5ff!important;--edge:#000!important;--edge-soft:#000!important;--shadow:6px 6px 0 #000!important;--radius:14px!important;--radius-s:10px!important}
+html,body{background:#fff!important;color:#0a0a0a!important;overflow-x:clip!important;max-width:100%!important}
+body{font-weight:500}
+.aurora,.orb,.blob,.liquid-waves,.grid-overlay,.chuva-pecas{display:none!important}
+section,header,footer,main,.wrap{background:transparent!important;color:#0a0a0a!important}
+h1,h2,h3,h4,strong,b{color:#0a0a0a!important;font-weight:900!important;overflow-wrap:break-word}
+h1{font-size:clamp(2rem,8vw,3.6rem)!important;line-height:1.02!important;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,6vw,2.3rem)!important;line-height:1.08!important}
+p,li,dd,dt,summary,label,span,small{color:#222}
+a{color:#0047ff;font-weight:800}
+.glow,.price,[class*=price],.price-big{color:#0047ff!important;font-weight:900!important;background:none!important;-webkit-text-fill-color:#0047ff!important}
+.glass,.card,.step,.panel,.summary,.status-card,.combo,.faq details,.cookies,.modal,.hero-art,.art-tile,.trust,.ba-card,.restore-card,.noticia-card,.admin-card,.met-box,.met-kpi,.google-reviews,.empty-state,.field,.quote,.montador-grid>*{
+ background:#fff!important;color:#0a0a0a!important;border:3px solid #000!important;border-radius:14px!important;
+ box-shadow:6px 6px 0 #000!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.glass::before{display:none!important}
+.nav{background:#fff!important;border:3px solid #000!important;border-radius:14px!important;box-shadow:5px 5px 0 #0047ff!important;backdrop-filter:none!important}
+.card.selected,.filter.on{border-color:#0047ff!important;box-shadow:6px 6px 0 #0047ff!important}
+.btn,.btn-green,.card.selected .add,button[type=submit],.admin-btn:not(.ghost):not(.danger){
+ background:#0047ff!important;color:#fff!important;border:3px solid #000!important;border-radius:12px!important;
+ box-shadow:4px 4px 0 #000!important;font-weight:900!important;background-image:none!important}
+.btn *, .btn-green *{color:#fff!important}
+.btn-ghost,.filter,.chip,.tag,.pill,.city-pill,.admin-btn.ghost{
+ background:#fff!important;color:#0a0a0a!important;border:2px solid #000!important;border-radius:999px!important;box-shadow:3px 3px 0 #000!important;background-image:none!important}
+.chip.on,.pill.on,.city-pill.on,.filter.on{background:#0047ff!important;color:#fff!important}
+.chip.on *, .filter.on *{color:#fff!important}
+input,select,textarea{background:#fff!important;color:#0a0a0a!important;border:2px solid #000!important;border-radius:10px!important;max-width:100%}
+::placeholder{color:#666!important}
+.dock{background:#fff!important;color:#0a0a0a!important;border:3px solid #000!important;border-radius:16px!important;box-shadow:5px 5px 0 #0047ff!important;background-image:none!important;max-width:calc(100vw - 20px)!important}
+.dock a,.dock button{background:#fff!important;color:#0a0a0a!important;background-image:none!important}
+.dock .ativo,.dock a.ativo{background:#0047ff!important;color:#fff!important}
+.float-whatsapp{background:#0047ff!important;color:#fff!important;border:3px solid #000!important;box-shadow:4px 4px 0 #000!important;background-image:none!important}
+.float-whatsapp *{color:#fff!important}
+.hero-art{background:#fff!important;box-shadow:10px 10px 0 #0047ff!important}
+.hero-art svg *{stroke:#000}
+.ba-tag{border:2px solid #000!important;background:#fff!important;color:#000!important}
+.ba-card.depois .ba-tag{background:#0047ff!important;color:#fff!important}
+.logo,.logo *{color:#0a0a0a!important}
+.dot-live,.live{background:#0047ff!important;color:#fff!important}
+.reveal{opacity:1!important;transform:none!important;filter:none!important}
+/* anti-overlap: nada absoluto sobre texto nas seções */
+.sec-head{position:static!important;margin:0 0 18px!important}
+section{position:relative;margin:0 auto;padding:34px 0!important;clear:both}
+.hero{padding-top:26px!important}
+img,svg,video,canvas{max-width:100%!important;height:auto}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(252px,100%),1fr))!important}
+.combo table{display:block;overflow-x:auto;max-width:100%}
+.admin-wrap{background:#fff!important;color:#0a0a0a!important}
+.admin-btn.danger{background:#fff!important;color:#000!important;border:3px solid #000!important}
+@media(max-width:760px){
+ .wrap{padding:0 14px!important}
+ .hero,.quote,.steps,.combo-grid,.testi-grid,.reviews-grid,.ba-grid,.trust-grid,.two,.montador-grid,.met-cols{grid-template-columns:1fr!important}
+ .art-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .hero-ctas .btn{flex:1 1 100%;text-align:center;justify-content:center}
+ .dock{left:10px!important;right:10px!important}
+ section{padding:26px 0!important}
+}
+/* trava final anti-vazamento de tema antigo */
+body *{color:#0a0a0a!important;text-shadow:none!important}
+body .btn,body .btn *,body .btn-green,body .btn-green *,body .float-whatsapp,body .float-whatsapp *,body .dock .ativo,body .dock .ativo *,body .chip.on,body .chip.on *,body .filter.on,body .filter.on *,body .ba-card.depois .ba-tag,body button[type=submit],body button[type=submit] *{color:#fff!important}
+body a,body .price,body [class*=price],body .glow{color:#0047ff!important;-webkit-text-fill-color:#0047ff!important}
+body .btn,body a.btn{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.hero,.hero-side,.hero-tecnico,.status-card,.admin-wrap,main,section,div{background-image:none!important}
+input,select,textarea{background:#fff!important;color:#0a0a0a!important}
+.logo svg *{stroke:#000!important;fill:#0047ff!important}
+body *{-webkit-text-fill-color:#0a0a0a!important}
+body .btn,body .btn *,body .btn-green,body .btn-green *,body .float-whatsapp,body .float-whatsapp *,body .dock .ativo,body .dock .ativo *,body .chip.on,body .chip.on *,body .filter.on,body .filter.on *,body button[type=submit],body button[type=submit] *{-webkit-text-fill-color:#fff!important}
+body a:not(.btn),body .price,body [class*=price]{-webkit-text-fill-color:#0047ff!important}
+input,textarea{background:#fff!important}
+body .btn-ghost,body .btn-ghost *{color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;background:#fff!important}
+#adminPanel,#adminPanel .admin-wrap{background:#fff!important}
+#adminPanel input,#adminPanel select,#adminPanel textarea{background:#fff!important;color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;border:2px solid #000!important}
+#adminPanel .admin-btn:not(.ghost){color:#fff!important;-webkit-text-fill-color:#fff!important}
+h1 em,h1 .glow{text-decoration-color:#0047ff!important;border-color:#0047ff!important}
+*{text-decoration-color:#0047ff!important}
+.card,.restore-card,.combo,.step,.panel,.status-card,.art-tile,.ba-card,.admin-card{padding:18px!important}
+.card .price,.card [class*=price]{position:static!important;float:none!important;text-align:left!important}
+.card .add,button.add{background:#0047ff!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:3px solid #000!important;border-radius:10px!important;box-shadow:3px 3px 0 #000!important;font-weight:900!important;padding:10px 16px!important}
+.art-tile svg *,.card svg *{stroke:#0047ff!important}
