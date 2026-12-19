@@ -749,7 +749,7 @@
       <h2 id="adminTitle">Admin <em>InfoTec EF</em></h2>
       <button type="button" class="admin-btn ghost" id="adminClose">&larr; Voltar pro site</button>
     </div>
-    <p class="admin-sub">Personaliza o site sem pedir pra ninguém: horários, anúncio, notícia, promoções, preços, serviços novos e moderação de avaliações. Entrando com seu login e salvando no Firebase, vale pra todo visitante. Sem login, dá pra pré-visualizar e salvar só neste aparelho.</p>
+    <p class="admin-sub">Personaliza o site sem pedir pra ninguém: horários, anúncio, notícia, promoções, preços, serviços novos e moderação de avaliações. Área restrita: entra com teu login pra liberar as ferramentas.</p>
     <p class="admin-status" id="adminStatus" aria-live="polite"></p>
 
     <div class="admin-card" id="adminLoginCard">
@@ -764,6 +764,7 @@
       </div>
     </div>
 
+    <div id="adminArea" hidden>
     <div class="admin-card" id="adminMetricasCard"><h3>Métricas do site</h3>
       <p class="hint">Visualizações, origem, serviços e orçamentos — sem dado pessoal.</p>
       <div class="met-kpis">
@@ -806,9 +807,6 @@
       </div>
       <div class="admin-actions">
         <button type="button" class="admin-btn" id="admSalvarFirebase" disabled>Salvar e publicar pra todo mundo</button>
-        <button type="button" class="admin-btn ghost" id="admPrever">Pré-visualizar</button>
-        <button type="button" class="admin-btn ghost" id="admSalvarLocal">Salvar só neste aparelho</button>
-        <button type="button" class="admin-btn ghost" id="admPadrao">Voltar ao padrão</button>
       </div>
     </div>
 
@@ -861,7 +859,8 @@
     </div>
     <div class="admin-card"><h3>Publicar tudo</h3><p class="hint">Salva horários, anúncio, notícia, promoções, preços, serviços novos e personalização no Firebase, pra todo visitante.</p>
       <div class="admin-actions"><button type="button" class="admin-btn" id="admSalvarTudo" disabled>Salvar e publicar tudo</button>
-      <button type="button" class="admin-btn ghost" id="admPreverTudo">Pré-visualizar tudo</button></div></div>
+</div></div>
+    </div>
   </div>
 </div>
 <script src="js/horarios.js"></script>

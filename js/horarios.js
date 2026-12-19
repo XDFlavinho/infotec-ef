@@ -65,21 +65,6 @@
     applyHours(valido(cache)?cache:PADRAO);
   }catch(e){applyHours(PADRAO);}
   setInterval(function(){applyHours(atual);},60000);
-  document.getElementById("admPrever").addEventListener("click",function(){
-    var h=lerInputs();
-    if(!valido(h)){status("Confere os horários: o fechamento tem que ser depois da abertura.",true);return;}
-    applyHours(h);status("Pré-visualizando no site (ainda não salvou). Fecha o admin pra ver como ficou.");
-  });
-  document.getElementById("admSalvarLocal").addEventListener("click",function(){
-    var h=lerInputs();
-    if(!valido(h)){status("Confere os horários: o fechamento tem que ser depois da abertura.",true);return;}
-    try{localStorage.setItem("infotecef-horarios",JSON.stringify(h));}catch(e){}
-    applyHours(h);status("Salvo só neste aparelho. Pra valer pra todo visitante, entra no admin e toca em Salvar e publicar.");
-  });
-  document.getElementById("admPadrao").addEventListener("click",function(){
-    try{localStorage.removeItem("infotecef-horarios");}catch(e){}
-    applyHours(PADRAO);status("Voltou ao padrão: seg a sex 17h às 22h, sábado 13h às 20h, domingo 8h às 18h. Pra publicar esse padrão pra todo mundo, salva no Firebase logado.");
-  });
   var panel=document.getElementById("adminPanel");
   function syncRoute(){
     var open=location.hash==="#admin";

@@ -79,7 +79,6 @@ document.querySelectorAll("[data-met-periodo]").forEach(b=>
   b.onclick=()=>{ periodo=+b.dataset.metPeriodo; grafico(); });
 
 async function carregar(){
-  if(new URLSearchParams(location.search).has("metricas-demo")){ render(demo(), true); return; }
   try{
     const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
     const { getFirestore, collection, query, where, orderBy, limit, getDocs } =
@@ -95,4 +94,7 @@ async function carregar(){
     render([], false);
   }
 }
-carregar();
+let _metCarregou=false;
+const _metTimer=setInterval(()=>{const a=document.getElementById("adminArea");
+  if(a&&!a.hidden&&!_metCarregou){_metCarregou=true;carregar();}
+  if(a&&a.hidden)_metCarregou=false;},800);

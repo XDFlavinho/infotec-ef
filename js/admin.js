@@ -78,6 +78,7 @@ function renderExtraLista(){const box=$id("admExtraLista");if(!box)return;
   $id("admExtraNome").value=x.nome;$id("admExtraDesc").value=x.descricao||"";$id("admExtraPreco").value=x.preco;$id("admExtraCat").value=x.categoria||"sistema";$id("admExtraMO").checked=!!x.maoDeObra;});
  box.querySelectorAll("[data-extra-del]").forEach(b=>b.onclick=()=>{if(confirm("Apagar este serviço extra do site?")){extrasDraft.splice(+b.dataset.extraDel,1);renderExtraLista();}});}
 function fillAdmin(cfg){
+ if(!auth.currentUser)return;
  cfgAtual=cfg||{};
  const a=cfgAtual.anuncio||{},n=cfgAtual.noticia||{};
  $id("admAnuncioAtivo").checked=!!a.ativo;$id("admAnuncioTexto").value=a.texto||"";$id("admAnuncioLink").value=a.link||"";
@@ -113,20 +114,19 @@ function collectCfg(){
 }
 function applyCfg(cfg){applyDisplay(cfg);if(window.__applyCatalogConfig)window.__applyCatalogConfig(cfg);
  if(cfg.horarios&&window.__horariosValidos(cfg.horarios))window.__applyHours(cfg.horarios);renderPromoSelect();}
-$id("admPromoAdd").onclick=()=>{const item=$id("admPromoItem").value,tipo=$id("admPromoTipo").value,valor=Math.round(+$id("admPromoValor").value);
+$id("admPromoAdd").onclick=()=>{if(!auth.currentUser)return;const item=$id("admPromoItem").value,tipo=$id("admPromoTipo").value,valor=Math.round(+$id("admPromoValor").value);
  if(!item||!(valor>=1)){status("Escolhe o serviço e um valor de promoção válido.",true);return;}
  promosDraft=promosDraft.filter(p=>p.item!==item);
  promosDraft.push({item,tipo,valor,selo:$id("admPromoSelo").value.trim()||"Promoção",validade:$id("admPromoValidade").value,ativo:true});
  renderPromoLista();status("Promoção adicionada na prévia. Salva e publica pra valer pra todo mundo.");};
 $id("admPrecoBusca").oninput=renderPrecoLista;
-$id("admExtraAdd").onclick=()=>{const nome=$id("admExtraNome").value.trim(),preco=Math.round(+$id("admExtraPreco").value);
+$id("admExtraAdd").onclick=()=>{if(!auth.currentUser)return;const nome=$id("admExtraNome").value.trim(),preco=Math.round(+$id("admExtraPreco").value);
  if(nome.length<3||!(preco>=1)){status("Preenche nome e preço do serviço.",true);return;}
  const id=editExtraId||("extra-"+nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
  const item={id,nome,descricao:$id("admExtraDesc").value.trim(),preco,categoria:$id("admExtraCat").value,maoDeObra:$id("admExtraMO").checked,extra:true};
  const ix=extrasDraft.findIndex(x=>x.id===id);if(ix>=0)extrasDraft[ix]=item;else extrasDraft.push(item);
  editExtraId=null;$id("admExtraNome").value="";$id("admExtraDesc").value="";$id("admExtraPreco").value="";$id("admExtraMO").checked=false;
  renderExtraLista();status("Serviço salvo na prévia. Salva e publica pra entrar no site.");};
-$id("admPreverTudo").onclick=()=>{const cfg=collectCfg();applyCfg(cfg);status("Pré-visualizando tudo no site (ainda não salvou). Fecha o admin pra ver.");};
 async function salvarTudo(){
  if(!auth.currentUser){status("Entra no admin primeiro pra publicar pra todo mundo.",true);return;}
  const cfg=collectCfg();
@@ -141,6 +141,7 @@ $id("admSalvarTudo").onclick=salvarTudo;
 /* moderação de avaliações: só admin logado, com confirmação */
 function renderAdminReviews(docs){
  const box=$id("admReviewsLista");if(!box)return;
+ if(!auth.currentUser){box.innerHTML="";return;}
  if(!docs.length){box.innerHTML="<p>Nenhuma avaliação.</p>";return;}
  box.innerHTML=docs.map(d=>{const a=d.data();const oculta=a.oculta===true;
   return '<div class="extra-row"><span><b>'+escA(a.nome||"Cliente")+"</b> — "+escA(a.nota||0)+"★"+(oculta?" (oculta)":"")+"<br>"+escA(a.comentario||"")+'</span><span class="row-actions">'
@@ -172,7 +173,7 @@ try {
       if (window.__horariosValidos && window.__horariosValidos(data.horarios)) {
         try { localStorage.setItem("infotecef-horarios", JSON.stringify(data.horarios)); } catch(e) {}
       }
-      applyCfg(data); fillAdmin(data);
+      applyCfg(data); cfgAtual=data; fillAdmin(data);
     }
   }, () => { /* sem leitura publica ainda: fica cache/padrao */ });
 } catch(e) {}
@@ -181,7 +182,8 @@ const btnSalvar = document.getElementById("admSalvarFirebase");
 const btnEntrar = document.getElementById("admEntrar");
 const btnSair = document.getElementById("admSair");
 onAuthStateChanged(auth, (user) => {
-  if (user) {
+  const area=document.getElementById("adminArea"); if(area)area.hidden=!user;
+  if (user) { if(cfgAtual&&Object.keys(cfgAtual).length)fillAdmin(cfgAtual);
     loginState.textContent = "Logado como " + (user.email || "admin") + ". Já pode salvar e publicar.";
     btnSalvar.disabled = false; document.getElementById("admSalvarTudo").disabled=false; btnSair.hidden = false; btnEntrar.hidden = true; document.querySelectorAll("[data-review-hide],[data-review-del]").forEach(b=>b.disabled=false);
   } else {
