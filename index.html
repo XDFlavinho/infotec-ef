@@ -61,6 +61,7 @@
 <noscript><link rel="stylesheet" href="css/noscript.css"></noscript>
 <link rel="stylesheet" href="css/direcao-arte.css">
 <link rel="stylesheet" href="css/xd-mask.css">
+<link rel="stylesheet" href="css/admin-metricas.css">
 <link rel="stylesheet" href="css/correcao.css">
 
 
@@ -763,6 +764,31 @@
       </div>
     </div>
 
+    <div class="admin-card" id="adminMetricasCard"><h3>Métricas do site</h3>
+      <p class="hint">Visualizações, origem, serviços e orçamentos — sem dado pessoal.</p>
+      <div class="met-kpis">
+        <div class="met-kpi"><b id="metTotal">–</b><span>visualizações (30 dias)</span></div>
+        <div class="met-kpi"><b id="metHoje">–</b><span>hoje</span></div>
+        <div class="met-kpi"><b id="met7">–</b><span>últimos 7 dias</span></div>
+        <div class="met-kpi"><b id="met30">–</b><span>últimos 30 dias</span></div>
+        <div class="met-kpi"><b id="metUnicos">–</b><span>visitantes únicos aprox.</span></div>
+        <div class="met-kpi"><b id="metOrc">–</b><span>orçamentos enviados</span></div>
+        <div class="met-kpi"><b id="metWhats">–</b><span>cliques WhatsApp</span></div>
+        <div class="met-kpi"><b id="metConv">–</b><span>conversão visita → orçamento</span></div>
+      </div>
+      <div class="met-periodo"><button type="button" data-met-periodo="7" class="ativo">7 dias</button>
+      <button type="button" data-met-periodo="30">30 dias</button></div>
+      <div class="met-box"><h4>Visualizações por dia</h4><div id="metGrafico"></div></div>
+      <div class="met-cols">
+        <div class="met-box"><h4>De onde veio</h4><div id="metOrigem"></div></div>
+        <div class="met-box"><h4>Dispositivo</h4><div id="metDisp"></div></div>
+        <div class="met-box"><h4>Seções mais vistas</h4><div id="metSecoes"></div></div>
+        <div class="met-box"><h4>Serviços mais adicionados</h4><div id="metServicos"></div></div>
+        <div class="met-box"><h4>Orçamento enviado por canal</h4><div id="metCanais"></div></div>
+      </div>
+      <p class="hint" id="metNota">Carregando métricas…</p>
+    </div>
+
     <div class="admin-card" id="adminHoursCard">
       <h3>Horários de funcionamento</h3>
       <p class="hint">Esses horários aparecem no topo do site, no cartão de atendimento, nas dúvidas, no rodapé e nas opções do pedido.</p>
@@ -840,6 +866,8 @@
 </div>
 <script src="js/horarios.js"></script>
 <script type="module" src="js/admin.js"></script>
+<script type="module" src="js/metricas.js"></script>
+<script type="module" src="js/admin-metricas.js"></script>
 <script src="js/montador.js"></script>
 <script src="js/inovacao.js"></script>
 <script src="js/reestruturacao.js"></script>
