@@ -1,0 +1,60 @@
+/* Tema brutalista branco/preto forte/azul elétrico (override original). */
+/* Moderno: fundo branco, preto e azul elétrico. */
+:root,html[data-theme="light"]{
+ --bg:#fff!important;--deep:#fff!important;--mid:#0047FF!important;--accent:#0047FF!important;
+ --light:#0047FF!important;--pale:#fff!important;--white:#fff!important;--black:#000!important;
+ --ink:#0a0a0a!important;--muted:#3d4451!important;--faint:#6b7280!important;
+ --glass:#fff!important;--glass-soft:#f4f7ff!important;
+ --edge:#0047FF!important;--edge-soft:#d7e1f5!important;
+ --shadow:0 10px 30px rgba(0,71,255,.12)!important;--radius:20px!important;--radius-s:14px!important;
+}
+html,body{overflow-x:clip!important;max-width:100%!important;background:#fff!important}
+body{background:#fff!important;color:#0a0a0a!important}
+.aurora,.orb,.blob,.liquid-waves,.grid-overlay{display:none!important}
+img,svg,video,canvas{max-width:100%!important;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px!important}
+h1,h2,h3{color:#0a0a0a!important;overflow-wrap:break-word}
+h1{font-size:clamp(2rem,8vw,4rem)!important;line-height:1.02!important}
+h2{font-size:clamp(1.5rem,6vw,2.4rem)!important}
+p,li,dd,dt,summary,label{color:var(--muted)}
+strong{color:#0a0a0a}
+a{color:#0047FF}
+.glow,.price,[class*=price]{color:#0047FF!important;font-weight:900}
+.glass,.card,.step,.panel,.summary,.status-card,.combo,.faq details,.cookies,.modal,.nav,.hero-art,.art-tile,.trust,.ba-card{
+ background:#fff!important;color:#0a0a0a!important;border:1px solid #d7e1f5!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(0,71,255,.10)!important;backdrop-filter:none!important}
+.card.selected{border-color:#0047FF!important;box-shadow:0 12px 34px rgba(0,71,255,.22)!important}
+.btn,.btn-green,.filter.on,.card.selected .add{
+ background:#0047FF!important;color:#fff!important;border:1px solid #0047FF!important;border-radius:999px!important;box-shadow:0 8px 22px rgba(0,71,255,.30)!important;font-weight:800}
+.btn-ghost,.filter,.chip,.tag,.nav nav a,.nav nav button{
+ background:#fff!important;color:#0a0a0a!important;border:1px solid #d7e1f5!important;border-radius:999px!important;box-shadow:none!important}
+.chips,.hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.chip{white-space:normal!important}
+input[type=text],input[type=search],select,textarea,.searchbox input{
+ background:#fff!important;color:#0a0a0a!important;border:1px solid #c9d6f2!important;border-radius:14px!important;width:100%;max-width:100%}
+::placeholder{color:#8a94a6!important}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(252px,100%),1fr))!important}
+.combo table{display:block;overflow-x:auto;max-width:100%}
+.dock,.cookies,.toast,.float-quote{max-width:calc(100vw - 24px)!important;flex-wrap:wrap}
+.dock{background:#0a0a0a!important;color:#fff!important;border-radius:18px!important}
+.reveal{opacity:1!important;transform:none!important;filter:none!important}
+section,header,footer{background:transparent!important}
+@media(max-width:760px){
+ .wrap{padding:0 14px!important}
+ .hero,.quote,.steps,.combo-grid,.testi-grid,.reviews-grid,.ba-grid,.trust-grid,.two{grid-template-columns:1fr!important}
+ .art-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .hero{padding-top:28px!important;gap:22px!important}
+ .hero-ctas .btn{flex:1 1 100%;text-align:center;justify-content:center}
+ .nav{padding:12px!important}
+ .dock{left:12px!important;right:12px!important}
+ .float-quote{left:12px!important}
+ .to-top{right:12px!important;background:#0047FF!important;color:#fff!important}
+}
+.aurora,.grid-overlay{display:none!important}
+.hero-art{background:#fff!important;border:3px solid #000!important;box-shadow:10px 10px 0 #0047FF!important;border-radius:18px!important}
+.hero-art img,.ba-img{display:block;width:100%;height:auto;background:#fff}
+.ba-card{background:#fff!important;border:3px solid #000!important;box-shadow:8px 8px 0 #0047FF!important}
+.ba-img{border:2px solid #000;border-radius:14px}
+.ba-card.antes .ba-tag{color:#000!important;background:#ffe1d6!important;border:2px solid #000!important}
+.ba-card.depois .ba-tag{color:#fff!important;background:#0047FF!important;border:2px solid #000!important}
+html,body{overflow-x:clip!important;max-width:100%}
+img{max-width:100%}

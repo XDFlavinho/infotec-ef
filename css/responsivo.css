@@ -1,0 +1,19 @@
+/* Celular primeiro: bento 2 colunas, scroll-snap, CTA sem cobrir conteúdo, movimento reduzido. */
+/* ===== Responsivo + movimento reduzido (inovação) ===== */
+@media(max-width:640px){
+ .bento{grid-template-columns:repeat(2,1fr)}
+ /* carrossel com scroll-snap nas listas de recomendados/achadinhos */
+ #recomendacoes .restore-grid,#achadinhos .restore-grid{
+  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:6px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #recomendacoes .restore-grid::-webkit-scrollbar,#achadinhos .restore-grid::-webkit-scrollbar{display:none}
+ #recomendacoes .restore-card,#achadinhos .restore-card{flex:0 0 86%;scroll-snap-align:start}
+ body{padding-bottom:96px}
+ .float-quote{bottom:calc(18px + env(safe-area-inset-bottom))}
+ .to-top{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero::before,.marquee-trilho{animation:none!important}
+ .inov-reveal{opacity:1;transform:none;transition:none}
+ .faq details summary::after,.float-quote{transition:none}
+}

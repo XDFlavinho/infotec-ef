@@ -1,0 +1,42 @@
+/* CSS original do InfoTec — trecho 'animacoes' (ordem de carregamento preserva a cascata). */
+/* brilho líquido passando no vidro */
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;
+ background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.13) 50%,transparent 62%);
+ background-size:240% 100%;background-position:120% 0;transition:background-position 1.1s ease}
+.glass:hover::after{background-position:-60% 0}
+/* montagem ao rolar: variantes com atraso em cascata via --d */
+.reveal{opacity:0;transform:translateY(34px) scale(.975);filter:blur(6px);
+ transition:opacity .75s cubic-bezier(.22,.9,.3,1) var(--d,0ms),transform .75s cubic-bezier(.22,.9,.3,1) var(--d,0ms),filter .75s ease var(--d,0ms)}
+.reveal.r-left{transform:translateX(-44px) scale(.98)}
+.reveal.r-right{transform:translateX(44px) scale(.98)}
+.reveal.r-zoom{transform:translateY(18px) scale(.92)}
+.reveal.in{opacity:1;transform:none;filter:none}
+/* hero se monta na abertura */
+@keyframes assemble{from{opacity:0;transform:translateY(30px) scale(.97);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+.hero>*{animation:assemble .9s cubic-bezier(.22,.9,.3,1) both}
+.hero>*:nth-child(2){animation-delay:.16s}
+header .nav{animation:assemble .7s cubic-bezier(.22,.9,.3,1) both}
+@media(prefers-reduced-motion:reduce){
+ .blob,.liquid-waves,.hero>*,header .nav{animation:none!important}
+ .reveal{opacity:1;transform:none;filter:none;transition:none}
+ .glass::after{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+@media(max-width:900px){
+ .nav{display:block;padding:14px;border-radius:26px}
+ .nav .logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+ .nav nav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .nav nav::-webkit-scrollbar{display:none}
+ .nav nav a,.nav nav button{flex:none;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(0,71,255,.35);transition:transform .15s,background .2s,box-shadow .2s}
+ .nav nav a:active,.nav nav button:active{transform:scale(.94);background:rgba(0,71,255,.35);box-shadow:0 0 18px rgba(0,71,255,.55)}
+ .nav nav a.btn-green{background:linear-gradient(135deg,#00C2FF,#0047FF);color:#FFFFFF;box-shadow:0 4px 18px rgba(0,71,255,.45)}
+}
+.btn{transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:active{transform:scale(.96);filter:brightness(1.15)}
+.btn:hover{box-shadow:0 6px 24px rgba(0,71,255,.45)}
+.blob,.orb,.liquid-waves{display:none!important} body{background:#fff!important;color:#000!important} p,li,span{color:#000!important;font-weight:600} h1,h2,h3,strong{color:#000!important;font-weight:900}   @media(max-width:760px){}.card,.status-card{background:#fff!important;border:3px solid #0047FF!important;box-shadow:0 0 18px rgba(0,71,255,.55),8px 8px 0 #000!important;color:#000!important} .btn,.add,.filter.on,button{background:#0047FF!important;color:#fff!important;border:2px solid #000!important;box-shadow:0 0 16px rgba(0,71,255,.7)!important;font-weight:900!important}

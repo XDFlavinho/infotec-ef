@@ -1,0 +1,9 @@
+/* CSS original do InfoTec — trecho 'como-funciona' (ordem de carregamento preserva a cascata). */
+/* como funciona */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{padding:26px}
+.step .n{font-family:var(--mono);font-size:.85rem;font-weight:700;color:var(--bg);background:linear-gradient(180deg,var(--light),var(--accent));
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;
+  box-shadow:0 8px 18px rgba(0,71,255,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.step h3{color:var(--white);font-size:1.08rem;margin-bottom:8px;letter-spacing:-.015em}
+.step p{color:var(--muted);font-size:.95rem}

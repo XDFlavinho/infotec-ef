@@ -1,0 +1,18 @@
+/* CSS original do InfoTec — trecho 'rodape-dock' (ordem de carregamento preserva a cascata). */
+/* rodapé */
+footer{margin-top:70px;padding:38px 0 130px;border-top:1px solid rgba(255,255,255,.09)}
+.foot{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.foot p{color:var(--faint);font-size:.88rem;max-width:46em;margin-top:12px;line-height:1.6}
+.foot nav{display:flex;gap:8px;flex-wrap:wrap}
+.foot nav button,.foot nav a{background:rgba(255,255,255,.06);border:1px solid var(--edge-soft);color:var(--ink);
+  padding:9px 16px;border-radius:999px;font-weight:650;font-size:.88rem;text-decoration:none;transition:background .2s}
+.foot nav button:hover,.foot nav a:hover{background:rgba(255,255,255,.13)}
+
+/* dock inferior */
+.dock{visibility:hidden;position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
+  display:flex;align-items:center;gap:16px;padding:11px 11px 11px 22px;border-radius:999px;
+  transition:transform .45s cubic-bezier(.2,.9,.25,1.15);max-width:calc(100vw - 28px)}
+.dock.show{visibility:visible;transform:translate(-50%,0)}
+.dock .t small{display:block;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.dock .t strong{font-size:1.3rem;color:var(--light);letter-spacing:-.02em;white-space:nowrap}
+.dock .btn{white-space:nowrap}

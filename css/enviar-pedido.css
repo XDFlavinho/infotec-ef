@@ -1,0 +1,10 @@
+/* Card de enviar pedido: texto branco forte sobre azul (override original). */
+/* Card enviar pedido: TODAS as letras branco puro forte sobre o azul, sem cinza */
+.send,.send *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.55)!important}
+.send{font-weight:950!important}
+.send span{font-weight:950!important;font-size:1.06rem!important}
+.send small{font-weight:900!important;font-size:.86rem!important}
+.send svg{color:#ffffff!important;fill:#ffffff!important;stroke:#ffffff!important;filter:drop-shadow(0 0 6px rgba(0,194,255,.95))!important}
+.send svg path,.send svg rect,.send svg circle{fill:#ffffff!important;stroke:#ffffff!important}
+.send[data-send="instagram"] svg,.send[data-send="instagram"] svg rect,.send[data-send="instagram"] svg circle{fill:none!important;stroke:#ffffff!important}
+.send[data-send="instagram"] svg circle:last-child{fill:#ffffff!important;stroke:none!important}

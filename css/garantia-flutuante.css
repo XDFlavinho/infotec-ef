@@ -1,0 +1,47 @@
+/* CSS original do InfoTec — trecho 'garantia-flutuante' (ordem de carregamento preserva a cascata). */
+/* antes/depois, garantia, área de atendimento, botão flutuante */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.ba-card{padding:22px;overflow:hidden}
+.ba-card .ba-tag{display:inline-block;font-size:.74rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.ba-card.antes .ba-tag{color:#FFFFFF;border:1px solid rgba(255,122,89,.45);background:rgba(255,122,89,.10)}
+.ba-card.depois .ba-tag{color:var(--light);border:1px solid rgba(0,71,255,.45);background:rgba(0,71,255,.12)}
+.ba-card svg{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--edge-soft)}
+.ba-card h3{color:var(--ink);font-size:1.08rem;letter-spacing:-.015em;margin:16px 0 6px}
+.ba-card p{color:var(--muted);font-size:.94rem;line-height:1.6}
+.ba-note{font-size:.82rem;color:var(--faint);margin:-4px 0 16px}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trust{padding:28px}
+.trust .trust-icon{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;color:var(--light);
+  background:linear-gradient(145deg,rgba(0,194,255,.24),rgba(0,71,255,.18));border:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.30);margin-bottom:16px}
+.trust h3{color:var(--ink);font-size:1.28rem;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}
+.trust h3 .big{color:var(--light)}
+.trust p{color:var(--muted);font-size:.96rem;line-height:1.65}
+.trust ul{margin:12px 0 0 20px;color:var(--muted);font-size:.93rem;line-height:1.65}
+.trust ul strong{color:var(--ink)}
+.city-pills{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.city-pill{display:inline-flex;align-items:center;gap:8px;font-weight:850;font-size:1.02rem;color:#FFFFFF;
+  background:linear-gradient(180deg,var(--light),var(--accent));padding:12px 20px;border-radius:999px;
+  box-shadow:0 10px 26px rgba(0,71,255,.38),inset 0 1px 0 rgba(255,255,255,.75)}
+.city-pill svg{flex:none}
+.float-quote{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:61;
+  display:inline-flex;align-items:center;gap:9px;padding:15px 22px;border-radius:999px;text-decoration:none;
+  font-weight:850;font-size:.98rem;color:#FFFFFF;background:linear-gradient(180deg,var(--light),var(--accent) 55%,#0047FF);
+  box-shadow:0 16px 40px rgba(0,0,0,.5),0 8px 26px rgba(0,71,255,.45),inset 0 1px 0 rgba(255,255,255,.8);
+  transition:opacity .3s,transform .3s}
+.float-quote:hover{transform:translateY(-2px)}
+.float-quote:active{transform:scale(.97)}
+.float-quote svg{flex:none}
+.dock.show ~ .float-quote,.cookies.show ~ .float-quote,.float-quote.hide{opacity:0;pointer-events:none;transform:translateY(16px)}
+@media(max-width:900px){.ba-grid,.trust-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.float-quote{left:12px;padding:14px 19px;font-size:.94rem}.trust{padding:22px}.ba-card{padding:18px}}
+@media print{.float-quote{display:none!important}}
+
+@media print{
+  body>*{display:none!important}
+  #printArea{display:block!important;color:#000;background:#fff;font-family:Arial,sans-serif;padding:24px}
+  #printArea h1{font-size:22px;margin-bottom:4px}
+  #printArea pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.6;margin-top:16px}
+  #printArea .foot-print{margin-top:22px;font-size:12px;color:#444;border-top:1px solid #ccc;padding-top:10px}
+}

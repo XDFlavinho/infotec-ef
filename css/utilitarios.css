@@ -1,0 +1,11 @@
+/* Classes migradas dos style inline estáticos do HTML original. */
+.u-cor-clara{color:var(--light)}
+.u-legenda-precos{display:flex;gap:16px;flex-wrap:wrap;font-weight:900;margin:10px 0}
+.u-mt16{margin-top:16px}
+.u-aviso-montador{font-weight:900;margin-bottom:10px}
+.u-fieldset-azul{border:2px solid #0047FF;border-radius:14px;padding:12px;margin:12px 0}
+.u-legend-forte{font-weight:950;padding:0 6px}
+.u-label-bloco{display:block;font-weight:900;margin:8px 0}
+.u-preco-grande{font-size:1.7rem;font-weight:950;color:#0047FF}
+.u-cor-tinta{color:var(--ink)}
+.u-mb0{margin-bottom:0}

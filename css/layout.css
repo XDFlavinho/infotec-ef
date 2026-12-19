@@ -1,0 +1,47 @@
+/* CSS original do InfoTec — trecho 'layout' (ordem de carregamento preserva a cascata). */
+/* topo */
+header{position:sticky;top:14px;z-index:50;margin-top:14px}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--white);font-weight:800;font-size:1.12rem;letter-spacing:-.02em}
+.logo svg{flex:none;filter:drop-shadow(0 0 10px rgba(0,71,255,.55))}
+.logo small{display:block;font-size:.66rem;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.nav nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav nav a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 13px;border-radius:999px;transition:background .2s,color .2s}
+.nav nav a:hover{background:rgba(255,255,255,.10);color:var(--white)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;
+  font-weight:700;font-size:.95rem;padding:12px 22px;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-green{background:linear-gradient(180deg,var(--light),var(--accent) 55%,#0047FF);color:#FFFFFF;
+  box-shadow:0 10px 28px rgba(0,71,255,.40),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.18)}
+.btn-green:hover{box-shadow:0 14px 36px rgba(0,71,255,.55),inset 0 1px 0 rgba(255,255,255,.8)}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--white);border:1px solid var(--edge-soft);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.15)}
+.nav .btn{padding:10px 18px}
+
+/* hero */
+.hero{padding:64px 0 30px;display:grid;grid-template-columns:1.25fr .85fr;gap:34px;align-items:center}
+.hero h1{font-size:3.2rem;font-size:clamp(2.3rem,6vw,4rem);line-height:1.04;font-weight:850;letter-spacing:-.035em;color:var(--white)}
+.hero h1 .glow{color:var(--light);text-shadow:0 0 34px rgba(0,71,255,.65)}
+.hero p.lead{margin:20px 0 26px;font-size:clamp(1.02rem,2.4vw,1.18rem);color:var(--muted);max-width:34em}
+.hero p.lead strong{color:var(--pale)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-ctas .btn{padding:15px 26px;font-size:1rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:600;color:var(--pale);
+  padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--edge-soft);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.chip svg{color:var(--accent)}
+.status-card{padding:28px}
+.status-card .live{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--white);font-size:1.02rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(0,71,255,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,71,255,.55)}70%{box-shadow:0 0 0 11px rgba(0,71,255,0)}100%{box-shadow:0 0 0 0 rgba(0,71,255,0)}}
+.status-card dl{margin-top:18px;display:grid;gap:0}
+.status-card dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 2px;border-top:1px solid rgba(255,255,255,.10);font-size:.95rem}
+.status-card dt{color:var(--muted)}
+.status-card dd{font-weight:700;color:var(--white);text-align:right}
+.status-card .from{margin-top:18px;padding:16px;border-radius:var(--radius-s);background:rgba(11,20,5,.45);
+  border:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.status-card .from span{font-size:.88rem;color:var(--muted);line-height:1.35}
+.status-card .from strong{font-size:1.65rem;color:var(--light);letter-spacing:-.02em;white-space:nowrap}
+.status-card .from small{display:block;font-size:.72rem;color:var(--faint);font-weight:600}

@@ -1,0 +1,33 @@
+/* CSS original do InfoTec — trecho 'avaliacoes' (ordem de carregamento preserva a cascata). */
+/* avaliações públicas (Firebase) */
+.reviews-summary{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 26px;margin-bottom:16px}
+.reviews-summary .avg{font-size:2.6rem;font-weight:850;letter-spacing:-.04em;color:var(--light);line-height:1}
+.reviews-summary .stars{color:var(--accent);letter-spacing:3px;font-size:1.15rem}
+.reviews-summary p{color:var(--muted);font-size:.92rem;margin-top:4px}
+.reviews-grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;align-items:start;margin-bottom:16px}
+.review-form{padding:26px}
+.review-form h3,.reviews-list-wrap h3{color:var(--ink);font-size:1.15rem;letter-spacing:-.015em;margin-bottom:6px}
+.review-form .sub{color:var(--muted);font-size:.92rem;line-height:1.55;margin-bottom:18px}
+.star-pick{display:flex;gap:2px;margin:2px 0 4px}
+.star-pick input{position:absolute;opacity:0;pointer-events:none}
+.star-pick label{font-size:2rem;line-height:1;color:var(--faint);cursor:pointer;padding:4px 3px;transition:color .15s,transform .15s}
+.star-pick label:hover{transform:scale(1.12)}
+.star-pick label.on{color:var(--accent);text-shadow:0 0 14px rgba(0,71,255,.5)}
+.star-pick input:focus-visible+label{outline:2px solid var(--light);outline-offset:2px;border-radius:8px}
+.star-label{font-size:.85rem;font-weight:700;color:var(--light);min-height:1.2em}
+.char-count{text-align:right;font-size:.78rem;color:var(--faint);margin-top:6px}
+.review-submit{width:100%;margin-top:6px;padding:15px;font-size:1rem}
+.review-submit:disabled{opacity:.55;cursor:wait}
+.review-status{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;font-size:.9rem;line-height:1.5}
+.review-status.show{display:block}
+.review-status.ok{background:rgba(0,71,255,.13);border:1px solid rgba(0,71,255,.4);color:var(--ink)}
+.review-status.err{background:rgba(255,122,89,.12);border:1px solid rgba(255,122,89,.45);color:var(--ink)}
+.reviews-list-wrap{padding:26px}
+.reviews-list{display:grid;gap:12px;margin-top:16px}
+.review-card{padding:18px;border:1px solid var(--edge-soft);border-radius:18px;background:rgba(255,255,255,.05)}
+.review-card .stars{color:var(--accent);letter-spacing:2px;font-size:.95rem}
+.review-card p{color:var(--ink);font-size:.96rem;line-height:1.6;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-card .who{font-weight:750;color:var(--ink);font-size:.9rem;overflow-wrap:anywhere}
+.review-card time{color:var(--faint);font-size:.8rem;font-weight:600;margin-left:8px}
+.reviews-state{color:var(--muted);font-size:.94rem;line-height:1.6;padding:8px 0}
+@media(max-width:900px){.reviews-grid{grid-template-columns:1fr}}

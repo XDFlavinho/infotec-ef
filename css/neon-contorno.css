@@ -1,0 +1,39 @@
+/* Contorno neon azul só nos essenciais (override original). */
+/* Contorno neon azul + contraste forte (pedido 2026-12-18) */
+:root{--neon:#00C2FF;--neon-azul:#0047FF;--faint:#374151!important;--muted:#26303d!important}
+.send-label{color:#000!important;font-weight:900!important;font-size:1.02rem!important}
+.send{background:linear-gradient(180deg,#0057ff,#0047FF)!important;color:#fff!important;border:3px solid var(--neon)!important;box-shadow:0 0 0 2px #000,0 0 18px rgba(0,194,255,.80),5px 5px 0 #000!important}
+.send span,.send small{color:#fff!important;opacity:1!important}
+.send small{font-weight:800!important}
+.send svg{color:#fff!important;filter:drop-shadow(0 0 6px rgba(0,194,255,.95))}
+.send:hover{background:linear-gradient(180deg,#0066ff,#0047FF)!important;border-color:#fff!important;box-shadow:0 0 0 2px #000,0 0 26px rgba(0,194,255,.95),5px 5px 0 #000!important}
+.paste-note{color:#000!important;background:#eef6ff!important;border:2px solid var(--neon)!important;box-shadow:0 0 0 1px var(--neon-azul),0 0 14px rgba(0,194,255,.50)!important;font-weight:650}
+.paste-note strong{color:#0047FF!important}
+.nav,.glass,.card,.status-card,.panel,.summary,.combo,.step,.art-tile,.trust,.ba-card,.hero-art,.testi,.review-card,.google-reviews,.reviews-summary,.review-form,.reviews-list-wrap,details,.cookies,.modal,.dock{border:2px solid var(--neon-azul)!important;box-shadow:0 0 0 1px var(--neon),0 0 16px rgba(0,194,255,.42),6px 6px 0 rgba(0,0,0,.92)!important}
+.card.selected{border:3px solid var(--neon)!important;box-shadow:0 0 0 2px #000,0 0 24px rgba(0,194,255,.75),7px 7px 0 #000!important}
+.btn,.btn-ghost,.add,.filter,.chip,.tag,.nav nav a,.nav nav button,.pill span,.save-badge,.ba-tag,.testi .ex,.city-pill,.float-quote,input[type=text],input[type=search],input[type=email],input[type=tel],select,textarea,.searchbox input{border:2px solid var(--neon-azul)!important;box-shadow:0 0 0 1px rgba(0,194,255,.90),0 0 12px rgba(0,194,255,.48)!important}
+.btn,.btn-green,.filter.on,.card.selected .add,.city-pill,.float-quote{color:#fff!important}
+.btn span,.btn-green span,.filter.on span,.city-pill span,.float-quote span{color:#fff!important}
+.btn-ghost,.filter,.chip,.tag,.nav nav a{color:#000!important;background:#fff!important}
+.btn-ghost span,.filter span,.chip span,.tag span{color:#000!important}
+input[type=text],input[type=search],input[type=email],input[type=tel],select,textarea,.searchbox input{background:#fff!important;color:#000!important;font-weight:650}
+input:focus,select:focus,textarea:focus,.searchbox input:focus{outline:3px solid var(--neon)!important;outline-offset:1px;border-color:#000!important;box-shadow:0 0 0 2px #000,0 0 20px rgba(0,194,255,.85)!important}
+::placeholder{color:#334155!important;opacity:1!important}
+.hero-art img,.ba-img,.ba-card img,.art-tile img,.card img{border:3px solid var(--neon-azul)!important;box-shadow:0 0 0 1px var(--neon),0 0 16px rgba(0,194,255,.55)!important;border-radius:14px}
+.sec-head{border-left:7px solid var(--neon);padding-left:16px;filter:drop-shadow(-3px 0 6px rgba(0,194,255,.45))}
+.logo span{color:#000!important}
+.logo small{color:#0047FF!important;font-weight:850!important}
+.logo svg{filter:drop-shadow(0 0 8px rgba(0,194,255,.90))!important}
+.dock{background:#000!important}
+.dock,.dock span,.dock small{color:#fff!important}
+.dock strong{color:var(--neon)!important}
+.cookies p,.modal,.modal p,.modal li{color:#000!important}
+.foot nav a,.foot nav button{border:2px solid var(--neon-azul)!important;box-shadow:0 0 0 1px rgba(0,194,255,.85),0 0 10px rgba(0,194,255,.42)!important;color:#000!important;background:#fff!important}
+/* Cartao horarios: valores preto forte (antes branco no branco) */
+.status-card{background:#fff!important;color:#000!important}
+.status-card .live,.status-card dt,.status-card dd,.status-card .from span,.status-card .from small{color:#000!important;opacity:1!important}
+.status-card dt{font-weight:800!important}
+.status-card dd{font-weight:950!important;text-align:right}
+.status-card dl div{border-top:2px solid #d7e1f5!important}
+.status-card .from{background:#eef6ff!important;border:2px solid var(--neon-azul)!important}
+.status-card .from strong{color:#0047FF!important}

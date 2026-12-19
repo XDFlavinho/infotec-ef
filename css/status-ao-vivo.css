@@ -1,0 +1,4 @@
+/* Bolinha de status ao vivo (bloco que ficava no corpo da página). */
+.dot-live{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e00;vertical-align:-2px;animation:pulseLive 1s infinite}
+@keyframes pulseLive{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(238,0,0,.6)}50%{opacity:.35;box-shadow:0 0 0 6px rgba(238,0,0,0)}}
+.dot-est{display:inline-flex;width:14px;height:14px;border-radius:50%;background:#333;color:#fff;font-size:10px;font-weight:950;align-items:center;justify-content:center;vertical-align:-2px}

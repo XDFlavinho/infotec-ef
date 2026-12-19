@@ -1,0 +1,40 @@
+/* CSS original do InfoTec — trecho 'modais-cookies' (ordem de carregamento preserva a cascata). */
+/* cookies + toast + modal */
+.cookies{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;
+  max-width:640px;margin:0 auto;padding:20px 22px;display:none}
+.cookies.show{display:block;animation:rise .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.cookies h3{color:var(--white);font-size:1.02rem;margin-bottom:6px}
+.cookies p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.cookies .row{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:80;
+  background:linear-gradient(180deg,var(--light),var(--accent));color:#FFFFFF;font-weight:750;font-size:.94rem;
+  padding:13px 22px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.75);
+  opacity:0;pointer-events:none;transition:all .35s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{border:none;background:transparent;padding:0;max-width:min(640px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal{padding:32px;max-height:min(78vh,720px);overflow:auto;color:var(--muted);font-size:.95rem}
+.modal h3{color:var(--white);font-size:1.35rem;letter-spacing:-.02em;margin-bottom:14px}
+.modal h4{color:var(--pale);font-size:1rem;margin:20px 0 6px}
+.modal p{margin-bottom:10px}
+.modal ul{margin:0 0 10px 20px}
+.modal .close{margin-top:22px;width:100%}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:42px}
+  .quote{grid-template-columns:1fr}
+  .summary{position:static}
+  .steps{grid-template-columns:1fr}
+  .nav{flex-wrap:wrap;border-radius:28px}
+  .nav nav{order:3;width:100%;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+  .nav nav a{white-space:nowrap}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .two{grid-template-columns:1fr}
+  .panel,.summary,.status-card{padding:22px}
+  .hero-ctas .btn{flex:1}
+  .logo small{display:none}
+  section{padding-top:42px}
+}
