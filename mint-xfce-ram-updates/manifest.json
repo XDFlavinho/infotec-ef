@@ -1,6 +1,6 @@
 {
-  "version": "1.0.7",
-  "package_url": "https://drive.google.com/uc?export=download&id=1Uj3N7MbxYXbKW60ftRCGrawepCcyVO-L",
-  "sha256": "7189fee957d3f4e728d32de633bc9ac73af16efb5b1789eec097574175ab4d45",
-  "changelog": "Corrige os wallpapers e os atalhos: instala TODOS os wallpapers ja gerados (96 no total) em /usr/share/backgrounds/aurora-2b e aplica o padrao Aurora de costas andando pra agua na area de trabalho e na tela de login. Corrige a permissao dos atalhos da area de trabalho (Instalar opcionais, Atualizar sistema, Chrome, Discord) que davam Permissao negada. Remove a linha cdrom que derrubava a atualizacao com erro 100. Inclui tudo da 1.0.6: medidor tipo Afterburner como opcional, logo XD-Flavio, Antigravity, VS Code, kit dev, monitor na maior taxa, tema escuro e otimizacao. Depois de atualizar, reinicie."
+  "version": "1.0.8",
+  "package_url": "https://drive.google.com/uc?export=download&id=1I4D2aNbC1JU6Zbl_TiPnnm00zdxG-yxP",
+  "sha256": "9305c9918b6f97c7dcda86207b59389c77741f360a5b5909b829c3f351496fde",
+  "changelog": "Instala o driver NVIDIA 470 pela propria atualizacao e corrige o monitor: teto de 100Hz no HDMI e cor automatica, sem imagem escura. Atalho Aurora (Muse) na area de trabalho abrindo o muse.ai em modo app. Atalho Wallpapers Pinterest para baixar e aplicar wallpaper direto. Corrige o instalador de opcionais. Inclui tudo da 1.0.7: 96 wallpapers, atalhos corrigidos, linha cdrom removida, Antigravity, VS Code, kit dev, tema escuro e otimizacao. Depois de atualizar, reinicie para o driver valer."
 }
