@@ -1,6 +1,6 @@
 {
-  "version": "1.0.8",
-  "package_url": "https://drive.google.com/uc?export=download&id=1I4D2aNbC1JU6Zbl_TiPnnm00zdxG-yxP",
-  "sha256": "9305c9918b6f97c7dcda86207b59389c77741f360a5b5909b829c3f351496fde",
-  "changelog": "Instala o driver NVIDIA 470 pela propria atualizacao e corrige o monitor: teto de 100Hz no HDMI e cor automatica, sem imagem escura. Atalho Aurora (Muse) na area de trabalho abrindo o muse.ai em modo app. Atalho Wallpapers Pinterest para baixar e aplicar wallpaper direto. Corrige o instalador de opcionais. Inclui tudo da 1.0.7: 96 wallpapers, atalhos corrigidos, linha cdrom removida, Antigravity, VS Code, kit dev, tema escuro e otimizacao. Depois de atualizar, reinicie para o driver valer."
+  "version": "1.0.9",
+  "package_url": "https://drive.google.com/uc?export=download&id=1M8sfTrRGnNI2NfGUBjBZcn2vHcqeT6I6",
+  "sha256": "af48dd46459360b4b9e552752f55a536161e27bec5d1bdf86a1a734ea4247cce",
+  "changelog": "Corrige o erro 100 da 1.0.8: as chaves dos repositorios do VS Code e do Antigravity estavam ruins e o apt-get update derrubava a atualizacao antes do driver. Agora a atualizacao valida e restaura as chaves oficiais ou desativa a lista quebrada, e repositorio de terceiro nunca derruba a OTA. Instala o driver NVIDIA 470 pela propria atualizacao, monitor estavel com teto de 100Hz no HDMI e cor automatica, atalho Aurora (Muse), atalho Wallpapers Pinterest e instalador de opcionais corrigido. Inclui tudo da 1.0.7: 96 wallpapers, atalhos corrigidos, Antigravity, VS Code, kit dev, tema escuro e otimizacao. Depois de atualizar, reinicie para o driver valer."
 }
