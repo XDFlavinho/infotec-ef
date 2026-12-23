@@ -1,6 +1,6 @@
 {
-  "version": "1.0.4",
-  "package_url": "https://drive.google.com/uc?export=download&id=1pCYDdVuHS1U3eHbMPY51uDTBB8D4CWbZ",
-  "sha256": "ed97bb1d1b6400c1f183412eb5e57e1f36fc6ab009f414a2178fe922cb69d339",
-  "changelog": "Instala Antigravity IDE, VS Code e kit de desenvolvimento (Git, Python, Node), monitor na maior taxa segura com RGB completo, tema escuro e a otimizacao. Driver NVIDIA 470 e editor de video NAO sao instalados agora: eles viram opcao no atalho novo Instalar opcionais (na area de trabalho e no menu), com caixinhas para voce escolher o que quer, quando quiser. Precisa de internet e da persistencia ativa com pelo menos 4 GB livres. Depois de atualizar, reinicie."
+  "version": "1.0.5",
+  "package_url": "https://drive.google.com/uc?export=download&id=1gBMKTaTzwcsAArU8PKdC3saN1Tf4_B4h",
+  "sha256": "dda5822c81ef4bc0e62f80fa4b7ba147d5521e7f713f226a00fd34e6379901a2",
+  "changelog": "Boot mais limpo: desliga a tentativa de montar o efivars que gerava o aviso mounting efivars failed (o PC boota em modo Legacy, sem UEFI) e reduz os avisos do kernel na tela. Inclui tudo da 1.0.4: Antigravity, VS Code, kit dev, monitor na maior taxa segura com RGB completo, tema escuro, otimizacao e o atalho Instalar opcionais com driver NVIDIA e editor de video para voce escolher. Precisa de internet e da persistencia ativa com pelo menos 4 GB livres. Depois de atualizar, reinicie."
 }
