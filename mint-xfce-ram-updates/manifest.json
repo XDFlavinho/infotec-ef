@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1",
-  "package_url": "https://drive.google.com/uc?export=download&id=1n-Xmlbv58FuBKRj0UPZfMyfs-FgRTk4I",
-  "sha256": "053ba578d81ca7a21e680f705654f259b2a003ae072c2e6f6ae947f7c9b25778",
-  "changelog": "Otimizacao para o pendrive: memoria comprimida maior (zram ate 6 GB), ajustes de memoria para nao travar, CPU em modo performance, desliga tarefas de fundo que pesam no pendrive (indexacao, atualizacao automatica de listas, trim) e servicos que nao servem neste PC, limpa cache velho e o desligamento fica mais rapido. Nada dos seus arquivos e apagado. Depois de atualizar, reinicie para valer tudo."
+  "version": "1.0.2",
+  "package_url": "https://drive.google.com/uc?export=download&id=13xwHUknoMNge2kHOzZbD52iGGy1CMwvd",
+  "sha256": "4544a98631b5e18701c32e3e619f2f98f16edd71bc6b42d651ae8184d8e6c738",
+  "changelog": "Instala o Google Antigravity IDE e o VS Code pelos repositorios oficiais (baixa uns 420 MB, precisa de internet e da persistencia ativa, com pelo menos 4 GB livres). Ajusta o monitor para a maior taxa que a conexao aguenta a cada login (na GTX 750 Ti pelo HDMI o teto em 1080p e 120 Hz, mesmo o monitor sendo 240 Hz) e forca a cor em RGB completo, que corrige a imagem escura. Deixa o tema escuro Mint-Y-Dark como padrao. Inclui tambem a otimizacao da 1.0.1. Depois de atualizar, reinicie."
 }
