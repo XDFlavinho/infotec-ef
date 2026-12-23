@@ -1,6 +1,6 @@
 {
-  "version": "1.0.9",
-  "package_url": "https://drive.google.com/uc?export=download&id=1M8sfTrRGnNI2NfGUBjBZcn2vHcqeT6I6",
-  "sha256": "af48dd46459360b4b9e552752f55a536161e27bec5d1bdf86a1a734ea4247cce",
-  "changelog": "Corrige o erro 100 da 1.0.8: as chaves dos repositorios do VS Code e do Antigravity estavam ruins e o apt-get update derrubava a atualizacao antes do driver. Agora a atualizacao valida e restaura as chaves oficiais ou desativa a lista quebrada, e repositorio de terceiro nunca derruba a OTA. Instala o driver NVIDIA 470 pela propria atualizacao, monitor estavel com teto de 100Hz no HDMI e cor automatica, atalho Aurora (Muse), atalho Wallpapers Pinterest e instalador de opcionais corrigido. Inclui tudo da 1.0.7: 96 wallpapers, atalhos corrigidos, Antigravity, VS Code, kit dev, tema escuro e otimizacao. Depois de atualizar, reinicie para o driver valer."
+  "version": "1.0.10",
+  "package_url": "https://drive.google.com/uc?export=download&id=1K3hcsAWWeWw6znHSF2qGKq2ajpDjUdpa",
+  "sha256": "f4e06a7acc972da7dbcb3e6d8e1a533fa1d35d0c21edd330964031f90c2ecfe9",
+  "changelog": "Remove os atalhos Wallpapers Pinterest e Aurora (Muse). Medidor de FPS: MangoHud nos jogos (Shift+F12) e medidor na area de trabalho. Framegen open source afmf-linux (Shift+F9, vale pro proximo jogo; na Steam: mint-ram-framegen %command%). Desinstalar aplicativos com protecao do sistema. Monitor: digite qualquer taxa de Hz e escolha a cor (RGB completo e outros perfis), com volta automatica. Anti-engasgo: cache e log na RAM, escrita leve no USB, servicos de fundo desligados e limpeza. Driver NVIDIA 580 (o certo pra GTX 750 Ti Maxwell) no lugar do 470, GameMode e Steam instalados pela atualizacao. Personalizar: 8 barras de tarefas (inclui Windows 10 e Windows 11), icones, wallpaper dos 96 e volta ao padrao. Inclui tudo da 1.0.9: correcao das chaves VS Code/Antigravity sem erro 100, 96 wallpapers, Antigravity, VS Code, kit dev, tema escuro e otimizacao. Depois de atualizar, reinicie para o driver valer."
 }
