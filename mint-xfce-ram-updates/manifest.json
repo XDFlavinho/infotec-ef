@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
-  "package_url": "https://drive.google.com/uc?export=download&id=1gBMKTaTzwcsAArU8PKdC3saN1Tf4_B4h",
-  "sha256": "dda5822c81ef4bc0e62f80fa4b7ba147d5521e7f713f226a00fd34e6379901a2",
-  "changelog": "Boot mais limpo: desliga a tentativa de montar o efivars que gerava o aviso mounting efivars failed (o PC boota em modo Legacy, sem UEFI) e reduz os avisos do kernel na tela. Inclui tudo da 1.0.4: Antigravity, VS Code, kit dev, monitor na maior taxa segura com RGB completo, tema escuro, otimizacao e o atalho Instalar opcionais com driver NVIDIA e editor de video para voce escolher. Precisa de internet e da persistencia ativa com pelo menos 4 GB livres. Depois de atualizar, reinicie."
+  "version": "1.0.7",
+  "package_url": "https://drive.google.com/uc?export=download&id=1Uj3N7MbxYXbKW60ftRCGrawepCcyVO-L",
+  "sha256": "7189fee957d3f4e728d32de633bc9ac73af16efb5b1789eec097574175ab4d45",
+  "changelog": "Corrige os wallpapers e os atalhos: instala TODOS os wallpapers ja gerados (96 no total) em /usr/share/backgrounds/aurora-2b e aplica o padrao Aurora de costas andando pra agua na area de trabalho e na tela de login. Corrige a permissao dos atalhos da area de trabalho (Instalar opcionais, Atualizar sistema, Chrome, Discord) que davam Permissao negada. Remove a linha cdrom que derrubava a atualizacao com erro 100. Inclui tudo da 1.0.6: medidor tipo Afterburner como opcional, logo XD-Flavio, Antigravity, VS Code, kit dev, monitor na maior taxa, tema escuro e otimizacao. Depois de atualizar, reinicie."
 }
