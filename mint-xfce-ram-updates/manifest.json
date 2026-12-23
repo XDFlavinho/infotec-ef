@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "package_url": "",
-  "sha256": "",
-  "changelog": "Versao inicial da ISO. Nenhuma atualizacao pendente."
+  "version": "1.0.1",
+  "package_url": "https://drive.google.com/uc?export=download&id=1n-Xmlbv58FuBKRj0UPZfMyfs-FgRTk4I",
+  "sha256": "053ba578d81ca7a21e680f705654f259b2a003ae072c2e6f6ae947f7c9b25778",
+  "changelog": "Otimizacao para o pendrive: memoria comprimida maior (zram ate 6 GB), ajustes de memoria para nao travar, CPU em modo performance, desliga tarefas de fundo que pesam no pendrive (indexacao, atualizacao automatica de listas, trim) e servicos que nao servem neste PC, limpa cache velho e o desligamento fica mais rapido. Nada dos seus arquivos e apagado. Depois de atualizar, reinicie para valer tudo."
 }
