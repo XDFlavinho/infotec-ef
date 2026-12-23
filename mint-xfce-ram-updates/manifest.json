@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "package_url": "https://drive.google.com/uc?export=download&id=13xwHUknoMNge2kHOzZbD52iGGy1CMwvd",
-  "sha256": "4544a98631b5e18701c32e3e619f2f98f16edd71bc6b42d651ae8184d8e6c738",
-  "changelog": "Instala o Google Antigravity IDE e o VS Code pelos repositorios oficiais (baixa uns 420 MB, precisa de internet e da persistencia ativa, com pelo menos 4 GB livres). Ajusta o monitor para a maior taxa que a conexao aguenta a cada login (na GTX 750 Ti pelo HDMI o teto em 1080p e 120 Hz, mesmo o monitor sendo 240 Hz) e forca a cor em RGB completo, que corrige a imagem escura. Deixa o tema escuro Mint-Y-Dark como padrao. Inclui tambem a otimizacao da 1.0.1. Depois de atualizar, reinicie."
+  "version": "1.0.3",
+  "package_url": "https://drive.google.com/uc?export=download&id=1fCz0WlN2qOXicNCfJjLworbUdBQ0bKoY",
+  "sha256": "c160ad9fc98190775743d183246ad0c131fb014e012bd160a110642810dbf027",
+  "changelog": "Driver NVIDIA 470 (o ultimo que suporta a GTX 750 Ti) para corrigir imagem escura/travada e acelerar o sistema, mais kit de desenvolvimento: Git, Python, Node e compilador. Inclui tudo da 1.0.2 (Antigravity IDE, VS Code, monitor na maior taxa segura com RGB completo, tema escuro) e a otimizacao da 1.0.1. Baixa bastante coisa, precisa de internet e da persistencia ativa com pelo menos 4 GB livres. Depois de atualizar, REINICIE para o driver valer."
 }
