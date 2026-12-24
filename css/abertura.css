@@ -1,0 +1,26 @@
+/* Abertura animada roxo+preto (24/12) */
+.abertura{position:fixed;inset:0;z-index:999;background:#0B0A10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+.abertura-saindo{opacity:0;pointer-events:none;transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+.abertura-eyebrow{color:#B18CFF;font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin:0}
+.abertura-titulo{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:clamp(30px,7vw,46px);letter-spacing:-.02em;color:#F4F1FA;margin:6px 16px 0;text-align:center;line-height:1.05;animation:ab-titulo .5s cubic-bezier(.22,1,.36,1) .55s both}
+.abertura-titulo span{color:#B18CFF}
+.abertura-dica{color:#8E84A8;font-weight:600;font-size:13px;margin:2px 0 0;animation:ab-titulo .5s cubic-bezier(.22,1,.36,1) .8s both}
+@keyframes ab-titulo{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.abertura-palco{width:min(88vw,460px)}
+.abertura-palco svg{width:100%;height:auto;display:block;overflow:visible}
+@media(prefers-reduced-motion:reduce){.abertura *{animation:none!important}}
+/* PC sendo limpo e decolando igual foguete */
+.ab-pc{animation:ab-decola 3.05s cubic-bezier(.22,1,.36,1) both}
+@keyframes ab-decola{0%,52%{transform:translateY(0)}58%{transform:translateY(3px) rotate(-1deg)}62%{transform:translateY(0) rotate(1deg)}66%{transform:translateY(-8px)}100%{transform:translateY(-430px)}}
+.ab-escova{animation:ab-escova 1.5s ease-in-out both}
+@keyframes ab-escova{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-58px,26px) rotate(-14deg)}40%{transform:translate(6px,58px) rotate(10deg)}60%{transform:translate(-52px,92px) rotate(-12deg)}80%{transform:translate(0,120px) rotate(8deg)}100%{transform:translate(70px,150px) rotate(24deg);opacity:0}}
+.ab-po{opacity:0;animation:ab-po 1.5s ease-out both}
+@keyframes ab-po{0%,15%{opacity:0}35%{opacity:.75}100%{opacity:0;transform:translate(-70px,-34px) scale(1.7)}}
+.ab-brilho{opacity:0;transform-origin:center;transform-box:fill-box;animation:ab-brilho .7s ease-out both}
+@keyframes ab-brilho{0%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1}100%{opacity:0;transform:scale(1.25) rotate(50deg)}}
+.ab-fan{transform-origin:center;transform-box:fill-box;animation:ab-gira .4s linear infinite}
+@keyframes ab-gira{to{transform:rotate(360deg)}}
+.ab-fogo{opacity:0;transform-origin:top center;transform-box:fill-box;animation:ab-fogo 1.15s ease-in 1.95s both}
+@keyframes ab-fogo{0%{opacity:0;transform:scaleY(.2)}25%{opacity:1;transform:scaleY(1)}70%{opacity:1;transform:scaleY(1.25)}100%{opacity:1;transform:scaleY(1.6)}}
+.ab-fumaca{opacity:0;animation:ab-fumaca 1.2s ease-out 2s both}
+@keyframes ab-fumaca{0%{opacity:0;transform:scale(.5)}35%{opacity:.6}100%{opacity:0;transform:scale(2.1) translateY(14px)}}
