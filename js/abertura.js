@@ -14,5 +14,5 @@
   }
   el.addEventListener("pointerdown",fechar);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar();});
-  setTimeout(fechar,reduz?900:3200);
+  setTimeout(fechar,reduz?400:1400);
 })();
