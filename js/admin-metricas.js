@@ -2,7 +2,7 @@
 // ?metricas-demo=1 mostra dados de exemplo rotulados, só pra prévia/print.
 
 const $ = id => document.getElementById(id);
-const esc = x => String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const esc = x => String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const hojeStr = () => new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"});
 function diasAtras(n){ const d=new Date(hojeStr()+"T12:00:00"); d.setDate(d.getDate()-n);
   return d.toISOString().slice(0,10); }

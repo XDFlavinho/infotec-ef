@@ -7,14 +7,20 @@ import { getFirestore, collection, query, orderBy, limit, getDocs, doc, setDoc, 
 const app=initializeApp(window.FIREBASE_CONFIG,"infotec-admin");
 const auth=getAuth(app), db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const esc=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const esc=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 function mostrarAdmin(){ $("admin").hidden = location.hash!=="#admin"; }
 addEventListener("hashchange",mostrarAdmin); mostrarAdmin();
 function status(msg,ok){const s=$("adminStatus");s.textContent=msg;s.className="review-status "+(ok?"ok":"err")}
+let falhasLogin=0;
 $("adminLogin").addEventListener("submit",async e=>{
   e.preventDefault();
-  try{await signInWithEmailAndPassword(auth,$("adminEmail").value.trim(),$("adminSenha").value);status("Entrou.",true)}
-  catch(err){status("Login não aceito. Confere e-mail e senha.",false)}
+  const btn=e.target.querySelector("button[type=submit],button");if(btn)btn.disabled=true;
+  try{await signInWithEmailAndPassword(auth,$("adminEmail").value.trim().slice(0,120),$("adminSenha").value);
+    falhasLogin=0;status("Entrou.",true)}
+  catch(err){falhasLogin++;const espera=Math.min(30,falhasLogin*falhasLogin*2);
+    status("Login não aceito. Confere e-mail e senha."+(espera>2?" Espera "+espera+"s pra tentar de novo.":""),false);
+    await new Promise(r=>setTimeout(r,espera*1000))}
+  if(btn)btn.disabled=false;
 });
 $("adminSair").addEventListener("click",()=>signOut(auth));
 onAuthStateChanged(auth,user=>{

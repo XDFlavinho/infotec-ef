@@ -3,7 +3,7 @@
 "use strict";
 var pecas=window.PECAS||[], precos=window.PRECOS_PECAS||{};
 var box=document.getElementById("montador"); if(!box)return;
-var esc=function(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+var esc=function(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")};
 var moeda=function(v){return "R$ "+Number(v).toLocaleString("pt-BR")};
 box.innerHTML=pecas.map(function(p,i){
   return '<div class="peca"><label for="peca'+i+'">'+(i+1)+". "+esc(p.label)+'</label>'+
@@ -90,7 +90,7 @@ function atualizar(){
   document.getElementById("avisosMontagem").textContent=avisos.join("\n");
   document.getElementById("resumoMontagem").innerHTML=escolhidas.length?
     escolhidas.map(function(x){return '<div class="linha-item"><span>'+esc(x.label)+": "+esc(x.nome)+'</span><strong>'+(x.preco?"~"+moeda(x.preco):"a conferir")+'</strong></div>'}).join("")+
-    '<p class="total">Peças ~'+moeda(totalPecas)+' + mão de obra '+moeda(window.__maoObraMontagem||250)+' = <strong>'+moeda(totalPecas+250)+'</strong></p>'
+    '<p class="total">Peças ~'+moeda(totalPecas)+' + mão de obra '+moeda(window.__maoObraMontagem||250)+' = <strong>'+moeda(totalPecas+(window.__maoObraMontagem||250))+'</strong></p>'
     :'<p class="nota">Nenhuma peça escolhida ainda.</p>';
   return{escolhidas:escolhidas,totalPecas:totalPecas,avisos:avisos};
 }
@@ -111,7 +111,7 @@ document.getElementById("addMontagem").addEventListener("click",function(){
   var nome="Montagem de PC ("+r.escolhidas.map(function(x){return x.nome}).join("; ")+") — "+
     (compra==="flavio"?"Flavio compra as peças":"cliente compra pelos links")+" — peças ~"+moeda(r.totalPecas)+" + mão de obra";
   window.__addOrcamento("montagem-pc",nome,r.totalPecas+(window.__maoObraMontagem||250));
-  document.getElementById("orcamento").scrollIntoView({behavior:"smooth"});
+  location.hash="orcamento";
 });
 atualizar();
 })();

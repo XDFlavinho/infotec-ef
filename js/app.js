@@ -12,12 +12,16 @@ var carrinho=[]; // {id,nome,preco}
 var $=function(id){return document.getElementById(id)};
 var esc=function(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
 var moeda=function(v){return "R$ "+Number(v).toLocaleString("pt-BR")};
-function precoBase(s){return precosOverride[s[0]]!=null?Number(precosOverride[s[0]]):s[3]}
+var urlSegura=function(u){try{var x=new URL(u);return x.protocol==="https:"?x.href:""}catch(e){return ""}};
+var precoValido=function(v){v=Math.round(Number(v));return isFinite(v)&&v>=1&&v<=100000?v:null};
+function precoBase(s){var v=precoValido(precosOverride[s[0]]);return v!=null?v:s[3]}
 function promoDe(s){var p=promosAtivas[s[0]];if(!p)return null;
   var hoje=new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"});
   if(p.ativo===false||(p.validade&&p.validade<hoje))return null;return p}
 function preco(s){var p=promoDe(s),base=precoBase(s);if(!p)return base;
-  return p.tipo==="fixo"?Number(p.valor):Math.max(1,Math.round(base*(1-Number(p.valor)/100)))}
+  if(p.tipo==="fixo"){var f=precoValido(p.valor);return f!=null?f:base}
+  var pct=Number(p.valor);if(!isFinite(pct)||pct<1||pct>90)return base;
+  return Math.max(1,Math.round(base*(1-pct/100)))}
 function tempo(id){var t=(window.TIMES||{})[id];if(!t)return"";var f=function(m){return m>=60?(m/60).toString().replace(".",",")+"h":m+"min"};return "Tempo estimado: "+f(t[0])+" a "+f(t[1])}
 function card(s,extra){
   var mao=s[6]?"<small>somente mão de obra — peça à parte</small>":"";
@@ -74,6 +78,11 @@ function renderOrcamento(){
   $("totalOrcamento").textContent=moeda(carrinho.reduce(function(a,it){return a+it.preco},0));
 }
 window.__addOrcamento=function(id,nome,precoItem){
+  var s=servicos.filter(function(x){return x[0]===id})[0];
+  if(s){nome=s[1];precoItem=preco(s)}
+  else if(id==="montagem-pc"){nome=String(nome||"Montagem de PC").slice(0,600);
+    precoItem=Math.max(0,Math.min(100000,Math.round(Number(precoItem))||0))}
+  else return;
   carrinho.push({id:id,nome:nome,preco:precoItem});renderOrcamento();
   if(window.__metrica)window.__metrica("servico",id);
 };
@@ -86,7 +95,7 @@ document.addEventListener("click",function(e){
   if(rem){carrinho.splice(Number(rem.dataset.remover),1);renderOrcamento();return}
   var pre=e.target.closest("[data-premontado]");
   if(pre&&window.__preencherMontador){window.__preencherMontador(pre.dataset.premontado);
-    document.getElementById("montar").scrollIntoView({behavior:"smooth"})}
+    location.hash="montar"}
 });
 document.querySelectorAll(".aba").forEach(function(b){b.addEventListener("click",function(){
   document.querySelectorAll(".aba").forEach(function(x){x.classList.remove("ativa")});
@@ -96,7 +105,7 @@ $("busca").addEventListener("input",renderServicos);
 $("ordem").addEventListener("change",renderServicos);
 $("limparOrcamento").addEventListener("click",function(){carrinho=[];renderOrcamento()});
 $("enviarWhats").addEventListener("click",function(){
-  var nome=$("nomeCliente").value.trim(),prob=$("problemaCliente").value.trim();
+  var nome=$("nomeCliente").value.trim().slice(0,80),prob=$("problemaCliente").value.trim().slice(0,600);
   var linhas=["Oi! Vi o site da InfoTec EF."];
   if(nome)linhas.push("Meu nome é "+nome+".");
   if(prob)linhas.push("Problema: "+prob);
@@ -138,7 +147,7 @@ window.__aplicarConfig=function(cfg){
   precosOverride=(cfg.precos&&typeof cfg.precos==="object")?cfg.precos:{};
   promosAtivas={};(Array.isArray(cfg.promos)?cfg.promos:[]).forEach(function(pr){if(pr&&pr.item)promosAtivas[pr.item]=pr});
   var extras=(Array.isArray(cfg.servicos)?cfg.servicos:[]).filter(function(x){return x&&x.id&&x.nome}).map(function(x){
-    return [x.id,x.nome,x.descricao||"",Number(x.preco)||0,x.categoria||"sistema","extra",!!x.maoDeObra,""]});
+    return [String(x.id).slice(0,60),String(x.nome).slice(0,80),String(x.descricao||"").slice(0,240),precoValido(x.preco)||0,x.categoria||"sistema","extra",!!x.maoDeObra,""]});
   servicos=servicosBase.concat(extras);
   maoObra=Math.round(+p.maoObraMontagem)>=1?Math.round(+p.maoObraMontagem):250;
   window.__maoObraMontagem=maoObra;
@@ -149,7 +158,7 @@ window.__aplicarConfig=function(cfg){
   // anúncio no topo e notícia
   var an=cfg.anuncio||{},topo=$("anuncioTopo");
   var mostraAn=!!(an.ativo&&an.texto);topo.hidden=!mostraAn;
-  topo.innerHTML=mostraAn?(an.link?'<a href="'+esc(an.link)+'" target="_blank" rel="noopener">'+esc(an.texto)+'</a>':esc(an.texto)):"";
+  var anLink=urlSegura(an.link);topo.innerHTML=mostraAn?(anLink?'<a href="'+esc(anLink)+'" target="_blank" rel="noopener noreferrer">'+esc(an.texto)+'</a>':esc(an.texto)):"";
   var no=cfg.noticia||{},card=$("noticiaCard");
   card.hidden=!(no.ativo&&(no.titulo||no.texto));
   $("noticiaTitulo").textContent=no.titulo||"";$("noticiaTexto").textContent=no.texto||"";
@@ -169,7 +178,7 @@ window.__aplicarConfig=function(cfg){
   else document.documentElement.style.removeProperty("--azul");
   var links=p.links||{};
   document.querySelectorAll("[data-link]").forEach(function(el){
-    el.href=links[el.dataset.link]||linksPadrao[el.dataset.link]});
+    el.href=urlSegura(links[el.dataset.link])||linksPadrao[el.dataset.link]});
   var secoes=p.secoes||{};
   (window.SECOES_ADMIN||[]).forEach(function(x){
     var id=x[0]==="depoimentos"?"avaliacoes":x[0];

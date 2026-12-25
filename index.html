@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseinstallations.googleapis.com https://gateway.pagamentoloja.workers.dev; frame-src https://infotec-ef-avaliacoes.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>InfoTec EF — Informática em Franca e Patrocínio Paulista | XD-Flavio</title>
 <meta name="description" content="Formatação, PC lento, upgrade SSD/memória, montagem de PC e limpeza com garantia de 90 dias em Franca e Patrocínio Paulista. Orçamento grátis no WhatsApp (16) 99433-5780, somente mensagens.">
 <meta name="theme-color" content="#0B0A10">
@@ -116,7 +118,7 @@
   <h2>Preço na tela, sem surpresa</h2>
   <p class="sub">Onde está escrito “somente mão de obra”, a peça é à parte — ninguém enfia a mão no seu bolso sem avisar o tamanho da conta antes.</p>
   <div class="filtros">
-    <input id="busca" type="search" placeholder="Buscar: formatação, SSD, Wi-Fi..." aria-label="Buscar serviço">
+    <input id="busca" type="search" maxlength="80" placeholder="Buscar: formatação, SSD, Wi-Fi..." aria-label="Buscar serviço">
     <select id="ordem" aria-label="Ordenar serviços">
       <option value="padrao">Ordem padrão</option>
       <option value="menor">Menor preço</option>
@@ -191,10 +193,10 @@
     <div id="itensOrcamento"><p class="nota">Nenhum serviço adicionado ainda. Escolhe na aba Serviços e preços ou chama direto no WhatsApp.</p></div>
     <p class="total">Total estimado: <strong id="totalOrcamento">R$ 0</strong></p>
     <label class="campo">Seu nome
-      <input id="nomeCliente" type="text" autocomplete="name" placeholder="Como te chamo?">
+      <input id="nomeCliente" type="text" maxlength="80" autocomplete="name" placeholder="Como te chamo?">
     </label>
     <label class="campo">O que seu PC/notebook tá fazendo?
-      <textarea id="problemaCliente" rows="3" placeholder="Ex.: demora 10 minutos pra ligar e trava no Chrome"></textarea>
+      <textarea id="problemaCliente" rows="3" maxlength="600" placeholder="Ex.: demora 10 minutos pra ligar e trava no Chrome"></textarea>
     </label>
     <div class="linha-botoes">
       <button id="enviarWhats" class="btn btn-azul" type="button">Enviar no WhatsApp</button>
