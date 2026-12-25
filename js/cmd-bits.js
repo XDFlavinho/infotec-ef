@@ -26,6 +26,9 @@ function tick(t){
  requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
+var st=document.createElement("style");
+st.textContent=".blob,.glow,.hero::before,.hero::after{display:none!important}.hero{background:none!important}body{background:#0B0A10!important}";
+document.head.appendChild(st);
 // conteúdo acima do canvas
 document.querySelectorAll("header,main,footer,section").forEach(function(el){
  if(getComputedStyle(el).position==="static")el.style.position="relative";
