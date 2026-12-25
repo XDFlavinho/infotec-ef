@@ -71,3 +71,44 @@ function tick(){
 }
 setTimeout(tick,600);
 })();
+// CMD moderno ao lado do robozinho
+(function(){
+"use strict";
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var robo=document.querySelector(".robo");if(!robo||document.querySelector(".cmd-term"))return;
+var st=document.createElement("style");
+st.textContent=".cmd-linha{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:28px}.cmd-linha .robo{margin:0}"+
+".cmd-term{flex:1;min-width:300px;max-width:560px;background:rgba(5,4,10,.9);border:1px solid #2c2742;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);animation:sobeRobo .8s .25s both}"+
+".cmd-bar{display:flex;align-items:center;gap:7px;background:#16131f;padding:10px 14px}.cmd-bar span{width:11px;height:11px;border-radius:50%;background:#9D6BFF}.cmd-bar span:nth-child(2){background:#5b2ee5}.cmd-bar span:nth-child(3){background:#d0b3ff}.cmd-bar b{color:#b9b2d6;font-size:13px;margin-left:8px;font-family:Consolas,monospace;font-weight:600}"+
+".cmd-body{margin:0;padding:16px 18px;font-family:Consolas,monospace;font-size:14px;line-height:1.7;color:#c9f7d4;min-height:196px;white-space:pre-wrap}"+
+".cmd-body .roxo{color:#c4a8ff}.cmd-cur{display:inline-block;width:9px;height:16px;background:#c9f7d4;vertical-align:-2px;animation:piscaCur .8s steps(1) infinite}";
+document.head.appendChild(st);
+var wrap=document.createElement("div");wrap.className="cmd-linha";
+robo.parentNode.insertBefore(wrap,robo);wrap.appendChild(robo);
+var term=document.createElement("div");term.className="cmd-term";
+term.innerHTML='<div class="cmd-bar"><span></span><span></span><span></span><b>cmd — InfoTec EF</b></div><pre class="cmd-body"></pre>';
+wrap.appendChild(term);
+var linhas=[
+ "C:\\InfoTecEF> diagnostico --pc-lento",
+ "  [OK] vírus removidos ......... 100%",
+ "  [OK] poeira limpa ............ temperatura -18°C",
+ "  [OK] SSD instalado ........... boot em 12s",
+ "C:\\InfoTecEF> formatacao --com-backup",
+ "  [OK] arquivos salvos ......... nada perdido",
+ "C:\\InfoTecEF> garantia --ativar",
+ "  garantia de 90 dias ATIVA ✓"
+];
+var body=term.querySelector(".cmd-body"),li=0,ci=0,txt="";
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function marca(t){return esc(t).replace(/(C:\\InfoTecEF&gt;)/,'<span class="roxo">$1</span>')}
+function digita(){
+ if(li>=linhas.length){body.innerHTML=txt+'<span class="cmd-cur"></span>';
+  setTimeout(function(){li=0;ci=0;txt="";digita()},7000);return}
+ var linha=linhas[li];
+ if(ci<=linha.length){
+  body.innerHTML=txt+marca(linha.slice(0,ci))+'<span class="cmd-cur"></span>';
+  ci++;setTimeout(digita,linha.indexOf("C:")===0?30:10);
+ }else{txt+=marca(linha)+"\n";li++;ci=0;setTimeout(digita,300)}
+}
+setTimeout(digita,700);
+})();
