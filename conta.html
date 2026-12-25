@@ -1,13 +1,39 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Minha conta — XD-Flavio</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
-<style>body{margin:0;background:#0B0A10;color:#fff;font-family:Inter,Arial,sans-serif;padding:20px}main{max-width:820px;margin:auto}h1 span{color:#9D6BFF}.card{background:#16131f;border:1px solid #2c2742;border-radius:18px;padding:18px;margin:14px 0}.muted{color:#b9b2d6}.row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #2c2742;padding:12px 0}.row:first-of-type{border:0}.ok{color:#7ee2a8;font-weight:700}.venc{color:#ff9c9c;font-weight:700}.btn{display:inline-block;background:#9D6BFF;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;text-decoration:none}.btn.claro{background:#fff;color:#111}input{width:100%;box-sizing:border-box;background:#0B0A10;border:1px solid #2c2742;border-radius:12px;color:#fff;padding:12px;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}a{color:#c4a8ff}</style></head>
+<style>body{margin:0;background:#0B0A10;color:#fff;font-family:Inter,Arial,sans-serif;padding:20px}main{max-width:820px;margin:auto}h1 span{color:#9D6BFF}.card{background:#16131f;border:1px solid #2c2742;border-radius:18px;padding:18px;margin:14px 0}.muted{color:#b9b2d6}.row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #2c2742;padding:12px 0}.row:first-of-type{border:0}.ok{color:#7ee2a8;font-weight:700}.venc{color:#ff9c9c;font-weight:700}.btn{display:inline-block;background:#9D6BFF;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;text-decoration:none}.btn.claro{background:#fff;color:#111}input{width:100%;box-sizing:border-box;background:#0B0A10;border:1px solid #2c2742;border-radius:12px;color:#fff;padding:12px;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}a{color:#c4a8ff}
+body{overflow-x:hidden}body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:-1;animation:flutua 9s ease-in-out infinite alternate}
+body::before{width:420px;height:420px;background:#9D6BFF;top:-140px;right:-100px}
+body::after{width:340px;height:340px;background:#5b2ee5;bottom:-120px;left:-90px;animation-delay:-4s}
+@keyframes flutua{from{transform:translateY(0) scale(1)}to{transform:translateY(46px) scale(1.12)}}
+main{animation:sobe .7s cubic-bezier(.2,.9,.25,1) both}.card{animation:sobe .7s cubic-bezier(.2,.9,.25,1) both;backdrop-filter:blur(8px);background:rgba(22,19,31,.86)}
+.card:nth-of-type(2){animation-delay:.08s}.grid .card:nth-child(1){animation-delay:.16s}.grid .card:nth-child(2){animation-delay:.24s}
+@keyframes sobe{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+h1 span{background:linear-gradient(90deg,#9D6BFF,#d0b3ff,#9D6BFF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 3s linear infinite}
+@keyframes brilho{to{background-position:200% 0}}
+.abas{display:flex;gap:8px;background:#0B0A10;border:1px solid #2c2742;border-radius:14px;padding:6px;margin-bottom:14px}
+.abas button{flex:1;background:transparent;color:#b9b2d6;border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer;transition:.25s}
+.abas button.on{background:#9D6BFF;color:#fff;box-shadow:0 6px 22px rgba(157,107,255,.45)}
+.painel{display:none}.painel.on{display:block;animation:sobe .45s both}
+.btn{transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(157,107,255,.4)}
+input{transition:.2s}input:focus{outline:none;border-color:#9D6BFF;box-shadow:0 0 0 3px rgba(157,107,255,.25)}
+.row{transition:.2s}.row:hover{background:rgba(157,107,255,.08);border-radius:10px;padding-left:8px}
+</style></head>
 <body><main>
 <h1>Minha conta <span>XD-Flavio</span></h1>
 <p class="muted">Itens salvos do Achadinhos, histórico de serviços da InfoTec EF, comprovante e garantia — tudo num lugar só.</p>
-<section class="card" id="loginBox"><h2>Entrar / criar conta</h2>
+<section class="card" id="loginBox">
+<div class="abas"><button id="abaEntrar" class="on">Entrar</button><button id="abaCriar">Criar conta</button></div>
+<div class="painel on" id="painelEntrar"><h2>Bem-vindo de volta 👋</h2>
 <input id="email" type="email" placeholder="Seu e-mail" autocomplete="email">
-<input id="senha" type="password" placeholder="Senha (mín. 6 caracteres)" autocomplete="current-password">
-<p><button class="btn" id="entrar">Entrar</button> <button class="btn claro" id="criar">Criar conta</button> <button class="btn claro" id="google">Entrar com Google</button></p>
+<input id="senha" type="password" placeholder="Sua senha" autocomplete="current-password">
+<p><button class="btn" id="entrar" style="width:100%">Entrar na minha conta</button></p></div>
+<div class="painel" id="painelCriar"><h2>Criar conta grátis 🚀</h2>
+<p class="muted">Salva favoritos, acompanha serviços, comprovante e garantia.</p>
+<input id="emailNovo" type="email" placeholder="Seu e-mail" autocomplete="email">
+<input id="senhaNova" type="password" placeholder="Crie uma senha (mín. 6 caracteres)" autocomplete="new-password">
+<p><button class="btn" id="criar" style="width:100%">Criar minha conta</button></p></div>
+<p style="text-align:center" class="muted">— ou —</p>
+<p><button class="btn claro" id="google" style="width:100%">Entrar com Google</button></p>
 <p class="muted" id="msg"></p></section>
 <section class="card" id="userBox" hidden><p>Logado como <b id="quem"></b> <button class="btn" id="sair">Sair</button></p></section>
 <div class="grid">
@@ -25,8 +51,9 @@ const app=initializeApp(window.FIREBASE_CONFIG),auth=getAuth(app),db=getFirestor
 const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('entrar').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('senha').value)}catch(e){msg('Não consegui entrar. Confere e-mail e senha.')}};
-$('criar').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('email').value.trim(),$('senha').value)}catch(e){msg('Não consegui criar. E-mail já usado ou senha curta.')}};
-$('google').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){msg('Login com Google cancelado.')}};
+$('abaEntrar').onclick=()=>trocarAba(true);$('abaCriar').onclick=()=>trocarAba(false);function trocarAba(entrar){$('abaEntrar').classList.toggle('on',entrar);$('abaCriar').classList.toggle('on',!entrar);$('painelEntrar').classList.toggle('on',entrar);$('painelCriar').classList.toggle('on',!entrar)}
+$('criar').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('emailNovo').value.trim(),$('senhaNova').value)}catch(e){msg('Não consegui criar. E-mail já usado ou senha curta.')}};
+$('google').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){msg('Google não abriu: '+e.code+' — tenta de novo ou entra com e-mail.')}};
 $('sair').onclick=()=>signOut(auth);
 window.comprovante=function(s){
  const w=window.open('','_blank');
