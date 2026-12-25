@@ -30,8 +30,9 @@ var st=document.createElement("style");
 st.textContent=".blob,.glow,.hero::before,.hero::after{display:none!important}.hero{background:none!important}body{background:#0B0A10!important}";
 document.head.appendChild(st);
 // conteúdo acima do canvas
-document.querySelectorAll("header,main,footer,section").forEach(function(el){
+document.querySelectorAll("main,footer").forEach(function(el){
  if(getComputedStyle(el).position==="static")el.style.position="relative";
  el.style.zIndex="1";
 });
+var hd=document.querySelector("header");if(hd){hd.style.zIndex="60";}
 })();
