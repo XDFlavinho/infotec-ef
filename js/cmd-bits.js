@@ -42,7 +42,7 @@ var hd=document.querySelector("header");if(hd){hd.style.zIndex="60";}
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var hero=document.querySelector(".hero");if(!hero||document.querySelector(".robo"))return;
 var st=document.createElement("style");
-st.textContent=".robo{display:flex;align-items:center;gap:14px;max-width:560px;margin:28px 0 0;animation:sobeRobo .8s .15s both;cursor:pointer;text-decoration:none}"+
+st.textContent=".robo{display:flex;align-items:center;gap:14px;max-width:560px;margin:28px 0 0;opacity:1!important;cursor:pointer;text-decoration:none}"+
 "@keyframes sobeRobo{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}"+
 ".robo svg{width:104px;height:104px;flex:none;filter:drop-shadow(0 14px 30px rgba(123,63,242,.5));animation:flutuaRobo 3s ease-in-out infinite}"+
 "@keyframes flutuaRobo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}"+
@@ -78,7 +78,7 @@ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var robo=document.querySelector(".robo");if(!robo||document.querySelector(".cmd-term"))return;
 var st=document.createElement("style");
 st.textContent=".cmd-linha{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:28px}.cmd-linha .robo{margin:0}"+
-".cmd-term{flex:1;min-width:300px;max-width:560px;background:rgba(5,4,10,.9);border:1px solid #2c2742;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);animation:sobeRobo .8s .25s both}"+
+".cmd-term{flex:1;min-width:300px;max-width:560px;background:rgba(5,4,10,.9);border:1px solid #2c2742;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);opacity:1!important}"+
 ".cmd-bar{display:flex;align-items:center;gap:7px;background:#16131f;padding:10px 14px}.cmd-bar span{width:11px;height:11px;border-radius:50%;background:#9D6BFF}.cmd-bar span:nth-child(2){background:#5b2ee5}.cmd-bar span:nth-child(3){background:#d0b3ff}.cmd-bar b{color:#b9b2d6;font-size:13px;margin-left:8px;font-family:Consolas,monospace;font-weight:600}"+
 ".cmd-body{margin:0;padding:16px 18px;font-family:Consolas,monospace;font-size:14px;line-height:1.7;color:#c9f7d4;min-height:196px;white-space:pre-wrap}"+
 ".cmd-body .roxo{color:#c4a8ff}.cmd-cur{display:inline-block;width:9px;height:16px;background:#c9f7d4;vertical-align:-2px;animation:piscaCur .8s steps(1) infinite}";
