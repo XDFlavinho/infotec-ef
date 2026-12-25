@@ -4,7 +4,7 @@
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 // --- chuva de bits ---
 var cv=document.createElement("canvas");cv.id="bitsRain";
-cv.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55";
+cv.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9";
 document.body.prepend(cv);
 var ctx=cv.getContext("2d"),cols=[],W,H,rodando=true;
 function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
@@ -16,9 +16,9 @@ function tick(t){
  if(!rodando)return;
  if(t-ultimo>50){ultimo=t;
   ctx.fillStyle="rgba(11,10,16,.16)";ctx.fillRect(0,0,W,H);
-  ctx.font="15px monospace";
+  ctx.font="bold 17px monospace";
   cols.forEach(function(c,i){
-   ctx.fillStyle=Math.random()<.12?"#d0b3ff":"rgba(157,107,255,.75)";
+   ctx.fillStyle=Math.random()<.12?"#d0b3ff":"rgba(176,132,255,.95)";
    ctx.fillText(Math.random()<.5?"0":"1",i*26,c.y);
    c.y+=c.v*.05;if(c.y>H+20){c.y=-20;c.v=40+Math.random()*90}
   });
@@ -43,7 +43,7 @@ st.textContent=".cmd-term{max-width:560px;margin:26px auto 0;background:rgba(5,4
 ".cmd-body{margin:0;padding:16px;font-family:Consolas,monospace;font-size:14px;line-height:1.65;color:#c9f7d4;min-height:118px;white-space:pre-wrap}"+
 ".cmd-body .roxo{color:#c4a8ff}.cmd-cursor{display:inline-block;width:9px;height:16px;background:#c9f7d4;vertical-align:-2px;animation:pisca .8s steps(1) infinite}@keyframes pisca{50%{opacity:0}}";
 document.head.appendChild(st);
-hero.appendChild(term);
+var botoes=hero.querySelector(".hero-botoes");if(botoes)botoes.after(term);else hero.appendChild(term);
 var linhas=[
  "C:\\InfoTecEF> diagnostico --pc-lento",
  "  [OK] vírus removidos ......... 100%",
