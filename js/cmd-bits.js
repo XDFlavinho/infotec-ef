@@ -77,3 +77,25 @@ function digita(){
 }
 setTimeout(digita,700);
 })();
+// Menu III no celular com os atalhos do topo
+(function(){
+"use strict";
+var header=document.querySelector("header.topo");if(!header||document.querySelector(".btn-iii"))return;
+var nav=header.querySelector("nav.menu");if(!nav)return;
+var st=document.createElement("style");
+st.textContent=".btn-iii{display:none;background:#16131f;color:#fff;border:1px solid #3a3160;border-radius:12px;width:46px;height:46px;font-size:20px;font-weight:900;cursor:pointer;letter-spacing:2px}"+
+"@media(max-width:860px){.btn-iii{display:block}header.topo{flex-wrap:wrap}header.topo nav.menu{display:none;width:100%;flex-direction:column;gap:4px;background:rgba(22,19,31,.97);border:1px solid #2c2742;border-radius:16px;padding:10px;margin-top:10px}header.topo nav.menu.aberto{display:flex}header.topo nav.menu a{padding:13px 14px;border-radius:10px;color:#f2efff;text-decoration:none;font-weight:700}header.topo nav.menu a:active{background:#9D6BFF}}";
+document.head.appendChild(st);
+var btn=document.createElement("button");btn.className="btn-iii";btn.type="button";
+btn.textContent="III";btn.setAttribute("aria-label","Abrir menu de atalhos");btn.setAttribute("aria-expanded","false");
+var whats=header.querySelector(".btn-topo");
+if(whats)header.insertBefore(btn,whats);else header.appendChild(btn);
+btn.onclick=function(){
+ var aberto=nav.classList.toggle("aberto");
+ btn.setAttribute("aria-expanded",aberto?"true":"false");
+ btn.textContent=aberto?"✕":"III";
+};
+nav.addEventListener("click",function(e){
+ if(e.target.tagName==="A"){nav.classList.remove("aberto");btn.textContent="III";btn.setAttribute("aria-expanded","false")}
+});
+})();
