@@ -8,7 +8,7 @@ cv.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.
 document.body.prepend(cv);
 var ctx=cv.getContext("2d"),cols=[],W,H,rodando=true;
 function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
- var n=Math.floor(W/15);cols=Array.from({length:n},function(){return{y:Math.random()*H,v:70+Math.random()*140}});}
+ var n=Math.floor(W/10);cols=Array.from({length:n},function(){return{y:Math.random()*H,v:70+Math.random()*140}});}
 resize();addEventListener("resize",resize);
 document.addEventListener("visibilitychange",function(){rodando=!document.hidden;if(rodando)requestAnimationFrame(tick)});
 var ultimo=0;
@@ -19,7 +19,7 @@ function tick(t){
   ctx.font="bold 17px monospace";
   cols.forEach(function(c,i){
    ctx.fillStyle=Math.random()<.12?"#d0b3ff":"rgba(176,132,255,.95)";
-   ctx.fillText(Math.random()<.5?"0":"1",i*15,c.y);
+   ctx.fillText(Math.random()<.5?"0":"1",i*10,c.y);
    c.y+=c.v*.05;if(c.y>H+20){c.y=-20;c.v=70+Math.random()*140}
   });
  }
@@ -36,14 +36,14 @@ var hero=document.querySelector(".hero");if(!hero)return;
 var term=document.createElement("div");
 term.className="cmd-term";
 var wrap=document.createElement("div");wrap.className="cmd-wrap";
-wrap.innerHTML='<div class="carinha" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="42" cy="34" r="20" fill="#f2c49b"/><path d="M22 30a20 20 0 0 1 40 0z" fill="#241a12"/><circle cx="35" cy="34" r="3" fill="#111"/><circle cx="49" cy="34" r="3" fill="#111"/><path d="M35 44q7 6 14 0" stroke="#111" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="20" y="56" width="44" height="34" rx="10" fill="#9D6BFF"/><g class="braco"><rect x="58" y="62" width="34" height="11" rx="5" fill="#f2c49b"/></g><rect x="82" y="48" width="34" height="44" rx="5" fill="#16131f" stroke="#9D6BFF" stroke-width="3"/><circle cx="99" cy="70" r="10" fill="none" stroke="#c4a8ff" stroke-width="3"/><g class="fan"><path d="M99 60v20M89 70h20M92 63l14 14M106 63L92 77" stroke="#c4a8ff" stroke-width="3"/></g></svg><small>consertando seu PC…</small></div>';
+wrap.innerHTML='<div class="carinha" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4a8ff"/><stop offset="1" stop-color="#7b3ff2"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2342"/><stop offset="1" stop-color="#120e20"/></linearGradient></defs><ellipse cx="80" cy="142" rx="42" ry="8" fill="rgba(157,107,255,.25)"/><rect x="34" y="30" width="92" height="76" rx="30" fill="url(#g2)" stroke="url(#g1)" stroke-width="3"/><rect x="46" y="46" width="68" height="42" rx="20" fill="#08060f"/><circle class="olho" cx="66" cy="67" r="7" fill="#c4a8ff"/><circle class="olho" cx="94" cy="67" r="7" fill="#c4a8ff"/><path d="M68 80q12 8 24 0" stroke="#c4a8ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 58a46 40 0 0 1 92 0" fill="none" stroke="url(#g1)" stroke-width="7" stroke-linecap="round"/><rect x="24" y="54" width="16" height="30" rx="8" fill="url(#g1)"/><rect x="120" y="54" width="16" height="30" rx="8" fill="url(#g1)"/><path d="M128 84q0 20-30 22" fill="none" stroke="#c4a8ff" stroke-width="4" stroke-linecap="round"/><circle cx="96" cy="106" r="5" fill="#c4a8ff"/><rect x="58" y="110" width="44" height="24" rx="12" fill="url(#g1)"/><circle cx="80" cy="122" r="6" fill="#fff" opacity=".9"/></svg><small>InfoTec EF online</small></div>';
 term.innerHTML='<div class="cmd-bar"><span></span><span></span><span></span><b>cmd — InfoTec EF</b></div><pre class="cmd-body"></pre>';
 var st=document.createElement("style");
 st.textContent=".cmd-wrap{display:flex;gap:18px;align-items:center;justify-content:center;max-width:820px;margin:26px auto 0;flex-wrap:wrap}"+
-".carinha{text-align:center;color:#b9b2d6;font-size:13px;animation:balanca 2.4s ease-in-out infinite}.carinha svg{width:150px;height:150px;display:block}"+
+".carinha{text-align:center;color:#b9b2d6;font-size:13px;animation:balanca 2.4s ease-in-out infinite}.carinha svg{width:170px;height:170px;filter:drop-shadow(0 14px 30px rgba(123,63,242,.45));display:block}"+
 "@keyframes balanca{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}"+
-".carinha .braco{transform-origin:60px 67px;animation:mexe .7s ease-in-out infinite alternate}@keyframes mexe{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}"+
-".carinha .fan{transform-origin:99px 70px;animation:gira 1.1s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}"+
+".carinha .olho{animation:piscaOlho 3.6s infinite;transform-origin:center}@keyframes piscaOlho{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}"+
+
 ".cmd-term{flex:1;min-width:290px;margin:0;background:rgba(5,4,10,.88);border:1px solid #2c2742;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.5);animation:sobeCmd .8s .2s both}"+
 "@keyframes sobeCmd{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}"+
 ".cmd-bar{display:flex;align-items:center;gap:7px;background:#16131f;padding:10px 14px}.cmd-bar span{width:11px;height:11px;border-radius:50%;background:#9D6BFF}.cmd-bar span:nth-child(2){background:#5b2ee5}.cmd-bar span:nth-child(3){background:#d0b3ff}.cmd-bar b{color:#b9b2d6;font-size:13px;margin-left:8px;font-family:monospace}"+
