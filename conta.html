@@ -26,7 +26,7 @@ input{transition:.2s}input:focus{outline:none;border-color:#9D6BFF;box-shadow:0 
 <div class="painel on" id="painelEntrar"><h2>Bem-vindo de volta 👋</h2>
 <input id="email" type="email" placeholder="Seu e-mail" autocomplete="email">
 <input id="senha" type="password" placeholder="Sua senha" autocomplete="current-password">
-<p><button class="btn" id="entrar" style="width:100%">Entrar na minha conta</button></p></div>
+<p><button class="btn" id="entrar" style="width:100%">Entrar na minha conta</button></p><p style="text-align:center"><a href="#" id="recuperar" style="color:#c4a8ff;font-weight:700">Esqueci minha senha</a></p></div>
 <div class="painel" id="painelCriar"><h2>Criar conta grátis 🚀</h2>
 <p class="muted">Salva favoritos, acompanha serviços, comprovante e garantia.</p>
 <input id="emailNovo" type="email" placeholder="Seu e-mail" autocomplete="email">
@@ -45,11 +45,12 @@ input{transition:.2s}input:focus{outline:none;border-color:#9D6BFF;box-shadow:0 
 <script src="dados/firebase-config.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const app=initializeApp(window.FIREBASE_CONFIG),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('recuperar').onclick=async(e)=>{e.preventDefault();const em=$('email').value.trim();if(!em){msg('Digita teu e-mail ali em cima primeiro, depois toca em Esqueci minha senha.');return}try{await sendPasswordResetEmail(auth,em);msg('Te mandei um e-mail pra criar senha nova. Confere a caixa de entrada e o spam.')}catch(err){msg('Não consegui mandar. Confere se o e-mail tá certinho.')}};
 $('entrar').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('senha').value)}catch(e){msg('Não consegui entrar. Confere e-mail e senha.')}};
 $('abaEntrar').onclick=()=>trocarAba(true);$('abaCriar').onclick=()=>trocarAba(false);function trocarAba(entrar){$('abaEntrar').classList.toggle('on',entrar);$('abaCriar').classList.toggle('on',!entrar);$('painelEntrar').classList.toggle('on',entrar);$('painelCriar').classList.toggle('on',!entrar)}
 $('criar').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('emailNovo').value.trim(),$('senhaNova').value)}catch(e){msg('Não consegui criar. E-mail já usado ou senha curta.')}};
