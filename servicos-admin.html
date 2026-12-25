@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registrar serviço — InfoTec EF</title>
+<style>body{margin:0;background:#0B0A10;color:#fff;font-family:Inter,Arial,sans-serif;padding:20px}main{max-width:640px;margin:auto}.card{background:#16131f;border:1px solid #2c2742;border-radius:18px;padding:18px;margin:14px 0}input,select{width:100%;box-sizing:border-box;background:#0B0A10;border:1px solid #2c2742;border-radius:12px;color:#fff;padding:12px;margin:6px 0}.btn{background:#9D6BFF;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer}.muted{color:#b9b2d6}</style></head>
+<body><main><h1>Registrar serviço</h1>
+<section class="card"><h2>Login do dono</h2><input id="email" type="email" placeholder="E-mail admin"><input id="senha" type="password" placeholder="Senha"><p><button class="btn" id="entrar">Entrar</button></p><p class="muted" id="msg"></p></section>
+<section class="card" id="form" hidden><h2>Novo serviço</h2>
+<input id="clienteEmail" type="email" placeholder="E-mail da conta do cliente">
+<input id="servico" placeholder="Serviço (ex.: Formatação completa)">
+<input id="valor" placeholder="Valor (ex.: R$ 180)">
+<label class="muted">Data do serviço</label><input id="data" type="date">
+<label class="muted">Garantia até</label><input id="garantiaAte" type="date">
+<select id="status"><option>concluído</option><option>em andamento</option><option>aguardando peça</option></select>
+<p><button class="btn" id="salvar">Salvar na conta do cliente</button></p><p class="muted" id="msg2"></p></section>
+</main><script src="dados/firebase-config.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, query, where, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const app=initializeApp(window.FIREBASE_CONFIG),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+$('entrar').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('senha').value)}catch(e){$('msg').textContent='Login falhou.'}};
+onAuthStateChanged(auth,u=>{$('form').hidden=!u;if(u)$('msg').textContent='Logado: '+u.email});
+$('salvar').onclick=async()=>{
+ const email=$('clienteEmail').value.trim().toLowerCase();
+ const q=query(collection(db,'usuarios'),where('email','==',email));
+ const docs=await getDocs(q).catch(()=>({docs:[]}));
+ if(!docs.docs.length){$('msg2').textContent='Cliente sem conta ou nunca favoritou nada. Pede pra ele criar a conta e favoritar um item, ou me passa o UID.';return}
+ await addDoc(collection(db,'servicos'),{clienteUid:docs.docs[0].id,clienteEmail:email,servico:$('servico').value,valor:$('valor').value,data:$('data').value,garantiaAte:$('garantiaAte').value,status:$('status').value});
+ $('msg2').textContent='Serviço salvo! Já aparece na conta do cliente.';
+};
+</script></body></html>

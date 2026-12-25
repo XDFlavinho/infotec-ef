@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minha conta — XD-Flavio</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>body{margin:0;background:#0B0A10;color:#fff;font-family:Inter,Arial,sans-serif;padding:20px}main{max-width:820px;margin:auto}h1 span{color:#9D6BFF}.card{background:#16131f;border:1px solid #2c2742;border-radius:18px;padding:18px;margin:14px 0}.muted{color:#b9b2d6}.row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #2c2742;padding:12px 0}.row:first-of-type{border:0}.ok{color:#7ee2a8;font-weight:700}.venc{color:#ff9c9c;font-weight:700}.btn{display:inline-block;background:#9D6BFF;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;text-decoration:none}.btn.claro{background:#fff;color:#111}input{width:100%;box-sizing:border-box;background:#0B0A10;border:1px solid #2c2742;border-radius:12px;color:#fff;padding:12px;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}a{color:#c4a8ff}</style></head>
+<body><main>
+<h1>Minha conta <span>XD-Flavio</span></h1>
+<p class="muted">Itens salvos do Achadinhos, histórico de serviços da InfoTec EF, comprovante e garantia — tudo num lugar só.</p>
+<section class="card" id="loginBox"><h2>Entrar / criar conta</h2>
+<input id="email" type="email" placeholder="Seu e-mail" autocomplete="email">
+<input id="senha" type="password" placeholder="Senha (mín. 6 caracteres)" autocomplete="current-password">
+<p><button class="btn" id="entrar">Entrar</button> <button class="btn claro" id="criar">Criar conta</button> <button class="btn claro" id="google">Entrar com Google</button></p>
+<p class="muted" id="msg"></p></section>
+<section class="card" id="userBox" hidden><p>Logado como <b id="quem"></b> <button class="btn" id="sair">Sair</button></p></section>
+<div class="grid">
+<section class="card"><h2>♥ Itens salvos</h2><div id="favs"><p class="muted">Entre pra ver seus itens salvos.</p></div></section>
+<section class="card"><h2>🛠 Meus serviços</h2><div id="servicos"><p class="muted">Entre pra ver seu histórico.</p></div></section>
+</div>
+<p class="muted"><a href="https://achadinhos-xdflavio.pages.dev/">Achadinhos</a> · <a href="https://infotec-ef.pages.dev/">InfoTec EF — orçamento</a></p>
+</main>
+<script src="dados/firebase-config.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const app=initializeApp(window.FIREBASE_CONFIG),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('entrar').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('senha').value)}catch(e){msg('Não consegui entrar. Confere e-mail e senha.')}};
+$('criar').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('email').value.trim(),$('senha').value)}catch(e){msg('Não consegui criar. E-mail já usado ou senha curta.')}};
+$('google').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){msg('Login com Google cancelado.')}};
+$('sair').onclick=()=>signOut(auth);
+window.comprovante=function(s){
+ const w=window.open('','_blank');
+ w.document.write(`<title>Comprovante InfoTec EF</title><body style="font-family:Arial;padding:30px"><h1>InfoTec EF</h1><p>Serviço: <b>${esc(s.servico)}</b></p><p>Valor: <b>${esc(s.valor)}</b></p><p>Data: ${esc(s.data)}</p><p>Garantia até: ${esc(s.garantiaAte||'-')}</p><p>Franca e Patrocínio Paulista · WhatsApp (16) 99433-5780 (somente mensagens)</p><script>print()<\/script></body>`);
+};
+onAuthStateChanged(auth,async user=>{
+ $('loginBox').hidden=!!user;$('userBox').hidden=!user;
+ if(!user)return;
+ $('quem').textContent=user.email;
+ const snap=await getDoc(doc(db,'usuarios',user.uid)).catch(()=>null);
+ const favs=(snap&&snap.exists()&&snap.data().favoritos)||[];
+ $('favs').innerHTML=favs.length?favs.map(f=>`<div class="row"><a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.title)}</a><b>${esc(f.price)}</b></div>`).join(''):'<p class="muted">Nenhum item salvo ainda. Toca no ♡ num produto do Achadinhos.</p>';
+ const q=query(collection(db,'servicos'),where('clienteUid','==',user.uid));
+ const docs=await getDocs(q).catch(()=>({docs:[]}));
+ const hoje=new Date().toISOString().slice(0,10);
+ $('servicos').innerHTML=docs.docs.length?docs.docs.map(d=>{const s=d.data();const valida=s.garantiaAte&&s.garantiaAte>=hoje;
+  return `<div class="row"><span><b>${esc(s.servico)}</b><br><small class="muted">${esc(s.data)} · ${esc(s.status||'concluído')}</small><br>Garantia: <span class="${valida?'ok':'venc'}">${valida?'válida até '+esc(s.garantiaAte):'vencida'}</span></span><span><b>${esc(s.valor)}</b><br><button class="btn" onclick='comprovante(${JSON.stringify(s).replace(/'/g,"&#39;")})'>Comprovante</button></span></div>`}).join('')
+  :'<p class="muted">Nenhum serviço registrado ainda. Depois do conserto, ele aparece aqui com comprovante e garantia.</p>';
+});
+</script></body></html>
