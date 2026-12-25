@@ -103,7 +103,7 @@ $("enviarWhats").addEventListener("click",function(){
   if(carrinho.length){linhas.push("Orçamento que montei no site:");
     carrinho.forEach(function(it){linhas.push("- "+it.nome+": "+moeda(it.preco))});
     linhas.push("Total estimado: "+moeda(carrinho.reduce(function(a,it){return a+it.preco},0)))}
-  linhas.push("Quanto fica pra arrumar?");
+  linhas.push(carrinho.length?"Esse valor tá certo? Como faço pra agendar?":"Quanto fica pra arrumar?");
   if(window.__metrica)window.__metrica("orcamento","whatsapp");
   window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(linhas.join("\n")),"_blank");
 });
