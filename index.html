@@ -7,9 +7,12 @@
 <meta name="description" content="Formatação, PC lento, upgrade SSD/memória, montagem de PC e limpeza com garantia de 90 dias em Franca e Patrocínio Paulista. Orçamento grátis no WhatsApp (16) 99433-5780, somente mensagens.">
 <meta name="theme-color" content="#0B0A10">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=20261224-reflex">
 <link rel="stylesheet" href="css/abertura.css?v=20261224">
+<link rel="stylesheet" href="css/abas.css?v=20261225-abas">
 </head>
 <body>
 <div class="abertura" id="abertura" aria-hidden="true">
@@ -43,15 +46,14 @@
 <div id="anuncioTopo" class="anuncio-topo" hidden></div>
 <header class="topo">
   <a class="logo" href="#inicio"><span class="logo-chip">EF</span> InfoTec EF</a>
-  <nav class="menu" aria-label="Seções">
-    <a href="#servicos">Serviços</a><a href="#precos">Preços</a><a href="#montar">Montar PC</a>
-    <a href="#como-funciona">Como funciona</a><a href="pagamentos.html">Pagamentos</a><a href="conta.html">Minha conta</a><a href="#duvidas">FAQ</a>
+  <nav class="abas-topo" aria-label="Seções do site">
+    <a href="#inicio" data-aba-link="inicio">Início</a><a href="#servicos" data-aba-link="servicos">Serviços e preços</a><a href="#montar" data-aba-link="montar">Montar PC</a><a href="#orcamento" data-aba-link="orcamento">Orçamento</a><a href="#avaliacoes" data-aba-link="avaliacoes">Avaliações</a><a href="#duvidas" data-aba-link="duvidas">Dúvidas</a><a href="pagamentos.html">Pagamentos</a><a href="conta.html">Minha conta</a>
   </nav>
   <a class="btn btn-azul btn-topo" href="https://wa.me/5516994335780" target="_blank" rel="noopener">WhatsApp</a>
 </header>
 
-<main id="inicio">
-<section class="hero">
+<main>
+<section class="hero" data-grupo="inicio">
   <p class="kicker"><span data-cidades>FRANCA · PATROCÍNIO PAULISTA</span> · GARANTIA DE <span data-garantia>90</span> DIAS</p>
   <h1 id="heroTitulo">Seu PC rápido de novo, <span class="azul">sem sair de casa.</span></h1>
   <p class="lead" id="heroTexto">Formatação, PC lento, vírus, upgrade e montagem em Franca e Patrocínio Paulista: preço fechado antes, busca e entrega e garantia de <span data-garantia>90</span> dias na mão de obra.</p>
@@ -75,7 +77,7 @@
   </div>
 </section>
 
-<section id="precos" class="secao">
+<section id="precos" class="secao" data-grupo="inicio">
   <p class="kicker">PREÇOS EM DESTAQUE</p>
   <h2>Preço na frente, sem surpresa</h2>
   <p class="sub">Os serviços mais pedidos, com o valor fechado antes de começar. O catálogo completo tá logo abaixo.</p>
@@ -102,14 +104,14 @@
   </div>
 </section>
 
-<section id="noticiaCard" class="secao faixa noticia" hidden>
+<section id="noticiaCard" class="secao faixa noticia" hidden data-grupo="inicio">
   <p class="kicker">NOVIDADE</p>
   <h2 id="noticiaTitulo"></h2>
   <p id="noticiaTexto"></p>
   <p class="nota" id="noticiaData"></p>
 </section>
 
-<section id="servicos" class="secao">
+<section id="servicos" class="secao" data-grupo="servicos">
   <p class="kicker">01 — SERVIÇOS E PREÇOS</p>
   <h2>Preço na tela, sem surpresa</h2>
   <p class="sub">Onde está escrito “somente mão de obra”, a peça é à parte — ninguém enfia a mão no seu bolso sem avisar o tamanho da conta antes.</p>
@@ -131,21 +133,21 @@
   <p id="semResultado" class="nota" hidden>Nenhum serviço achado com essa busca. Chama no WhatsApp que eu te passo o preço.</p>
 </section>
 
-<section id="combos" class="secao">
+<section id="combos" class="secao" data-grupo="servicos">
   <p class="kicker">02 — COMBOS</p>
   <h2>Junto sai mais barato</h2>
   <p class="sub">Os mesmos serviços, lado a lado. No combo você paga menos e resolve tudo de uma vez só.</p>
   <div id="listaCombos" class="grade"></div>
 </section>
 
-<section id="recomendacoes" class="secao">
+<section id="recomendacoes" class="secao" data-grupo="montar">
   <p class="kicker">03 — PCS RECOMENDADOS</p>
   <h2>PCs que eu recomendo</h2>
   <p class="sub">Pré-montados que preenchem o montador sozinhos. Preços das peças são estimativas de 18/12/2026 — conferir na loja antes de fechar.</p>
   <div id="listaPremontados" class="grade"></div>
 </section>
 
-<section id="montar" class="secao">
+<section id="montar" class="secao" data-grupo="montar">
   <p class="kicker">04 — CONFIGURADOR</p>
   <h2>Monte seu PC peça por peça</h2>
   <p class="sub">Peça incompatível fica bloqueada com o motivo — socket, memória, fonte, gabinete e cooler conferidos em qualquer ordem. Mão de obra de montagem de R$ 200 a R$ 250, conforme o conjunto (no orçamento entra o valor do admin, hoje <span data-mao-obra>R$ 250</span>).</p>
@@ -166,7 +168,7 @@
   </div>
 </section>
 
-<section id="como-funciona" class="secao">
+<section id="como-funciona" class="secao" data-grupo="inicio">
   <p class="kicker">05 — COMO FUNCIONA</p>
   <h2>Simples, do jeito que tem que ser</h2>
   <ol class="passos">
@@ -177,16 +179,16 @@
   </ol>
 </section>
 
-<section id="garantia" class="secao faixa">
+<section id="garantia" class="secao faixa" data-grupo="inicio">
   <h2>Garantia de <span data-garantia>90</span> dias na mão de obra</h2>
   <p>Serviço feito, testado na sua frente e com garantia. Atendo <span data-cidades>Franca e Patrocínio Paulista</span>: <span data-horarios-texto>segunda a sexta após as 17h, sábado a partir das 13h e domingo a partir das 8h</span>.</p>
 </section>
 
-<section id="orcamento" class="secao">
+<section id="orcamento" class="secao" data-grupo="orcamento">
   <p class="kicker">06 — ORÇAMENTO</p>
   <h2>Seu orçamento</h2>
   <div class="card">
-    <div id="itensOrcamento"><p class="nota">Nenhum serviço adicionado ainda. Escolhe nos preços acima ou chama direto no WhatsApp.</p></div>
+    <div id="itensOrcamento"><p class="nota">Nenhum serviço adicionado ainda. Escolhe na aba Serviços e preços ou chama direto no WhatsApp.</p></div>
     <p class="total">Total estimado: <strong id="totalOrcamento">R$ 0</strong></p>
     <label class="campo">Seu nome
       <input id="nomeCliente" type="text" autocomplete="name" placeholder="Como te chamo?">
@@ -202,7 +204,7 @@
   </div>
 </section>
 
-<section id="avaliacoes" class="secao">
+<section id="avaliacoes" class="secao" data-grupo="avaliacoes">
   <p class="kicker">07 — AVALIAÇÕES</p>
   <h2>Quem já chamou, avaliou</h2>
   <p class="sub"><span id="reviewsAvgStars" aria-hidden="true"></span> <strong id="reviewsAvg"></strong> <span id="reviewsTotal"></span>
@@ -226,13 +228,13 @@
   </form>
 </section>
 
-<section id="achadinhos" class="secao faixa">
+<section id="achadinhos" class="secao faixa" data-grupo="inicio">
   <h2>Achadinhos XD-Flavio</h2>
   <p>Promoções de peças e acessórios garimpadas todo dia no site de ofertas do canal.</p>
   <a class="btn" href="https://achadinhos-xdflavio.pages.dev/" target="_blank" rel="noopener">Ver ofertas</a>
 </section>
 
-<section id="duvidas" class="secao">
+<section id="duvidas" class="secao" data-grupo="duvidas">
   <p class="kicker">08 — DÚVIDAS</p>
   <h2>Perguntas frequentes</h2>
   <details><summary>Você atende em quais horários?</summary><p><span data-horarios-texto>Segunda a sexta após as 17h, sábado a partir das 13h e domingo a partir das 8h</span>, em <span data-cidades>Franca e Patrocínio Paulista</span>.</p></details>
@@ -245,7 +247,7 @@
   <details><summary>Quanto tempo demora?</summary><p>Depende do serviço e do estado do PC. No orçamento pelo WhatsApp eu já te passo o prazo estimado antes de fechar, sem surpresa depois.</p></details>
 </section>
 
-<section class="faixa" aria-label="Pedir orçamento">
+<section class="faixa" aria-label="Pedir orçamento" data-grupo="inicio">
   <p class="kicker">FRANCA · PATROCÍNIO PAULISTA</p>
   <h2>Seu PC rápido de novo, sem sair de casa.</h2>
   <p>Conta o que ele tá fazendo e recebe o orçamento com preço fechado. WhatsApp (16) 99433-5780, somente mensagens.</p>
@@ -390,5 +392,6 @@
 <script type="module" src="js/admin.js"></script>
 <script src="js/efeitos.js" defer></script>
 <script src="js/cmd-bits.js?v=menu1" defer></script>
+<script src="js/abas.js?v=20261225-abas"></script>
 </body>
 </html>

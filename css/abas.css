@@ -1,0 +1,56 @@
+/* InfoTec EF — navegação por abas (pedido do Flavio 25/12):
+   nada de página infinita; clicou, mostra só aquela seção.
+   Roxo+preto Reflex mantido. Leve: só esconde/mostra, sem recarregar. */
+
+/* Barra de abas: segunda linha do topo fixo, rolável no dedo no celular */
+header.topo{flex-wrap:wrap;row-gap:0;padding-bottom:0}
+.abas-topo{display:flex;gap:8px;flex:1 1 100%;order:3;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 2px 12px;margin:0 -2px}
+.abas-topo::-webkit-scrollbar{display:none}
+.abas-topo a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:48px;
+  padding:10px 18px;border:1.5px solid var(--linha);border-radius:999px;
+  background:#17141F;color:#F4F1FA;text-decoration:none;font-weight:800;font-size:15.5px;
+  white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.abas-topo a:active{transform:scale(.97)}
+.abas-topo a.ativa{background:#9D6BFF;border-color:#9D6BFF;color:#fff}
+
+/* Só a seção da aba ativa aparece (admin e notícia oculta seguem com [hidden]) */
+body[data-aba] main>[data-grupo]{display:none}
+body[data-aba="inicio"] main>[data-grupo="inicio"],
+body[data-aba="servicos"] main>[data-grupo="servicos"],
+body[data-aba="montar"] main>[data-grupo="montar"],
+body[data-aba="orcamento"] main>[data-grupo="orcamento"],
+body[data-aba="avaliacoes"] main>[data-grupo="avaliacoes"],
+body[data-aba="duvidas"] main>[data-grupo="duvidas"]{display:block}
+body[data-aba] main>[data-grupo][hidden]{display:none!important}
+main>[data-grupo]{animation:abaEntra .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes abaEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){main>[data-grupo]{animation:none}}
+
+/* Celular de verdade (360–430px): sem rolagem horizontal, toque grande */
+@media(max-width:640px){
+  header.topo{padding:10px 14px 0;gap:10px}
+  .logo{font-size:19px}
+  .btn-topo{margin-left:auto;min-height:48px;padding:10px 16px;font-size:15px}
+  main{padding:0 16px 90px}
+  .hero{padding-top:30px}
+  .secao{padding-top:34px;scroll-margin-top:150px}
+  .faixa{margin-top:34px}
+  .grade,.montador,.planos{grid-template-columns:1fr}
+  .filtros{grid-template-columns:1fr}
+  .aba{min-height:48px;padding:12px 18px;font-size:15px}
+  .btn{min-height:54px}
+  .linha-botoes .btn{flex:1 1 100%}
+  .peca select{min-height:52px;font-size:16px}
+  .compra label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+  .compra input{width:24px;height:24px;flex:0 0 auto;margin-top:2px}
+  summary{padding:6px 0;min-height:48px;display:flex;align-items:center}
+  .star-pick label{padding:6px 8px}
+  .remover{min-height:44px;padding:10px 14px}
+  .hero-fatos strong{font-size:30px}
+  .cmd-body{font-size:12.5px;padding:14px}
+  img{max-width:100%;height:auto}
+}
+
+/* chuva de bits leve atrás do texto (leitura no celular) */
+#bitsRain{opacity:.32!important}
