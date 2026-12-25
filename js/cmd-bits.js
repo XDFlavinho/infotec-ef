@@ -8,7 +8,7 @@ cv.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.
 document.body.prepend(cv);
 var ctx=cv.getContext("2d"),cols=[],W,H,rodando=true;
 function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
- var n=Math.floor(W/26);cols=Array.from({length:n},function(){return{y:Math.random()*H,v:40+Math.random()*90}});}
+ var n=Math.floor(W/15);cols=Array.from({length:n},function(){return{y:Math.random()*H,v:70+Math.random()*140}});}
 resize();addEventListener("resize",resize);
 document.addEventListener("visibilitychange",function(){rodando=!document.hidden;if(rodando)requestAnimationFrame(tick)});
 var ultimo=0;
@@ -19,8 +19,8 @@ function tick(t){
   ctx.font="bold 17px monospace";
   cols.forEach(function(c,i){
    ctx.fillStyle=Math.random()<.12?"#d0b3ff":"rgba(176,132,255,.95)";
-   ctx.fillText(Math.random()<.5?"0":"1",i*26,c.y);
-   c.y+=c.v*.05;if(c.y>H+20){c.y=-20;c.v=40+Math.random()*90}
+   ctx.fillText(Math.random()<.5?"0":"1",i*15,c.y);
+   c.y+=c.v*.05;if(c.y>H+20){c.y=-20;c.v=70+Math.random()*140}
   });
  }
  requestAnimationFrame(tick);
@@ -35,25 +35,42 @@ document.querySelectorAll("header,main,footer,section").forEach(function(el){
 var hero=document.querySelector(".hero");if(!hero)return;
 var term=document.createElement("div");
 term.className="cmd-term";
+var wrap=document.createElement("div");wrap.className="cmd-wrap";
+wrap.innerHTML='<div class="carinha" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="42" cy="34" r="20" fill="#f2c49b"/><path d="M22 30a20 20 0 0 1 40 0z" fill="#241a12"/><circle cx="35" cy="34" r="3" fill="#111"/><circle cx="49" cy="34" r="3" fill="#111"/><path d="M35 44q7 6 14 0" stroke="#111" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="20" y="56" width="44" height="34" rx="10" fill="#9D6BFF"/><g class="braco"><rect x="58" y="62" width="34" height="11" rx="5" fill="#f2c49b"/></g><rect x="82" y="48" width="34" height="44" rx="5" fill="#16131f" stroke="#9D6BFF" stroke-width="3"/><circle cx="99" cy="70" r="10" fill="none" stroke="#c4a8ff" stroke-width="3"/><g class="fan"><path d="M99 60v20M89 70h20M92 63l14 14M106 63L92 77" stroke="#c4a8ff" stroke-width="3"/></g></svg><small>consertando seu PC…</small></div>';
 term.innerHTML='<div class="cmd-bar"><span></span><span></span><span></span><b>cmd — InfoTec EF</b></div><pre class="cmd-body"></pre>';
 var st=document.createElement("style");
-st.textContent=".cmd-term{max-width:560px;margin:26px auto 0;background:rgba(5,4,10,.88);border:1px solid #2c2742;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.5);animation:sobeCmd .8s .2s both}"+
+st.textContent=".cmd-wrap{display:flex;gap:18px;align-items:center;justify-content:center;max-width:820px;margin:26px auto 0;flex-wrap:wrap}"+
+".carinha{text-align:center;color:#b9b2d6;font-size:13px;animation:balanca 2.4s ease-in-out infinite}.carinha svg{width:150px;height:150px;display:block}"+
+"@keyframes balanca{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}"+
+".carinha .braco{transform-origin:60px 67px;animation:mexe .7s ease-in-out infinite alternate}@keyframes mexe{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}"+
+".carinha .fan{transform-origin:99px 70px;animation:gira 1.1s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}"+
+".cmd-term{flex:1;min-width:290px;margin:0;background:rgba(5,4,10,.88);border:1px solid #2c2742;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.5);animation:sobeCmd .8s .2s both}"+
 "@keyframes sobeCmd{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}"+
 ".cmd-bar{display:flex;align-items:center;gap:7px;background:#16131f;padding:10px 14px}.cmd-bar span{width:11px;height:11px;border-radius:50%;background:#9D6BFF}.cmd-bar span:nth-child(2){background:#5b2ee5}.cmd-bar span:nth-child(3){background:#d0b3ff}.cmd-bar b{color:#b9b2d6;font-size:13px;margin-left:8px;font-family:monospace}"+
-".cmd-body{margin:0;padding:16px;font-family:Consolas,monospace;font-size:14px;line-height:1.65;color:#c9f7d4;min-height:118px;white-space:pre-wrap}"+
+".cmd-body{margin:0;padding:16px;font-family:Consolas,monospace;font-size:14px;line-height:1.65;color:#c9f7d4;min-height:230px;white-space:pre-wrap}"+
 ".cmd-body .roxo{color:#c4a8ff}.cmd-cursor{display:inline-block;width:9px;height:16px;background:#c9f7d4;vertical-align:-2px;animation:pisca .8s steps(1) infinite}@keyframes pisca{50%{opacity:0}}";
+st.textContent+=".blob,.glow,.hero::before,.hero::after{display:none!important}.hero{background:none!important}body{background:#0B0A10!important}";
 document.head.appendChild(st);
-var botoes=hero.querySelector(".hero-botoes");if(botoes)botoes.after(term);else hero.appendChild(term);
+wrap.appendChild(term);
+var botoes=hero.querySelector(".hero-botoes");if(botoes)botoes.after(wrap);else hero.appendChild(wrap);
 var linhas=[
  "C:\\InfoTecEF> diagnostico --pc-lento",
  "  [OK] vírus removidos ......... 100%",
+ "  [OK] poeira limpa ............ temperatura -18°C",
  "  [OK] SSD instalado ........... boot em 12s",
+ "C:\\InfoTecEF> formatacao --com-backup",
+ "  [OK] arquivos salvos ......... nada perdido",
+ "  [OK] Windows limpo ........... drivers atualizados",
+ "C:\\InfoTecEF> orcamento --preco-fechado",
+ "  preço fechado antes de começar ✓",
  "C:\\InfoTecEF> garantia --ativar",
- "  garantia de 90 dias ATIVA ✓"
+ "  garantia de 90 dias ATIVA ✓",
+ "C:\\InfoTecEF> busca-e-entrega --franca",
+ "  buscando seu PC... entregue hoje ✓"
 ];
 var body=term.querySelector(".cmd-body"),li=0,ci=0,txt="";
 function digita(){
- if(li>=linhas.length){body.innerHTML=txt+'<span class="cmd-cursor"></span>';return}
+ if(li>=linhas.length){body.innerHTML=txt+'<span class="cmd-cursor"></span>';setTimeout(function(){li=0;ci=0;txt="";digita()},6000);return}
  var linha=linhas[li];
  if(ci<=linha.length){
   body.innerHTML=txt+linha.slice(0,ci).replace(/(C:\\\\InfoTecEF>)/,'<span class="roxo">$1</span>')+'<span class="cmd-cursor"></span>';
