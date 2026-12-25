@@ -27,7 +27,7 @@ function tick(t){
 }
 requestAnimationFrame(tick);
 var st=document.createElement("style");
-st.textContent=".blob,.glow,.hero::before,.hero::after{display:none!important}.hero{background:none!important}body{background:#0B0A10!important}";
+st.textContent=".blob,.glow,.hero::before,.hero::after{display:none!important}.hero{background:none!important}body{background:#0B0A10!important}header{background:rgba(11,10,16,.92)!important;backdrop-filter:blur(10px)}.hero{padding-top:44px!important}.kicker{margin-top:10px!important;position:relative;z-index:1}";
 document.head.appendChild(st);
 // conteúdo acima do canvas
 document.querySelectorAll("main,footer").forEach(function(el){
