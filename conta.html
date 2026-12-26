@@ -60,7 +60,8 @@ $('google').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvi
 $('sair').onclick=()=>signOut(auth);
 window.comprovante=function(s){
  const w=window.open('','_blank');
- w.document.write(`<title>Comprovante InfoTec EF</title><body style="font-family:Arial;padding:30px"><h1>InfoTec EF</h1><p>Serviço: <b>${esc(s.servico)}</b></p><p>Valor: <b>${esc(s.valor)}</b></p><p>Data: ${esc(s.data)}</p><p>Garantia até: ${esc(s.garantiaAte||'-')}</p><p>Franca e Patrocínio Paulista · WhatsApp (16) 99433-5780 (somente mensagens)</p><script>print()<\/script></body>`);
+ w.document.write(`<title>Comprovante InfoTec EF</title><body style="font-family:Arial;padding:30px"><h1>InfoTec EF</h1><p>Serviço: <b>${esc(s.servico)}</b></p><p>Valor: <b>${esc(s.valor)}</b></p><p>Data: ${esc(s.data)}</p><p>Garantia até: ${esc(s.garantiaAte||'-')}</p><p>Franca e Patrocínio Paulista · WhatsApp (16) 99433-5780 (somente mensagens)</p><script>print()<\/script><script src="js/aviso-cookies.js" defer></script>
+</body>`);
 };
 onAuthStateChanged(auth,async user=>{
  $('loginBox').hidden=!!user;$('userBox').hidden=!user;
