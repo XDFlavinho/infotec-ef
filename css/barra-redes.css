@@ -2,6 +2,9 @@
    Fundo #14081f/#1b0b2e · roxo vibrante #8b3dff/#a855f7 · creme #fff3d6
    Texto secundário #d9c8f5 · bordas rgba(168,85,247,.35). Só visual. */
 
+/* Sem zoom de pinça no celular (rolagem e clique normais) */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
 /* Barra de redes sociais no topo, acima de tudo */
 .barra-redes{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:2px;
   background:#14081f;border-bottom:1px solid rgba(168,85,247,.35);
@@ -76,8 +79,11 @@ footer{color:#d9c8f5}
 .abas button.on{background:#8b3dff;color:#fff3d6;box-shadow:0 6px 22px rgba(139,61,255,.45)}
 .btn.claro{background:#fff3d6;color:#14081f}
 @media(max-width:480px){
-  .barra-redes{padding:5px 8px}
-  .barra-redes a{width:36px;height:36px}
+  .barra-redes{padding:5px 6px;gap:1px}
+  .barra-redes a{width:29px;height:36px}
+  .barra-redes svg{width:17px;height:17px}
+  .barra-redes .barra-sep{margin:0 3px}
+  .barra-redes .barra-rotulo{font-size:10px;letter-spacing:0}
   .logo-capivara{width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){.barra-redes a{transition:none}}
