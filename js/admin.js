@@ -23,10 +23,13 @@ $("adminLogin").addEventListener("submit",async e=>{
   if(btn)btn.disabled=false;
 });
 $("adminSair").addEventListener("click",()=>signOut(auth));
+const ADMINS=["flavincxzxxc@gmail.com","z270gaming8@gmail.com"];
 onAuthStateChanged(auth,user=>{
-  $("adminLogin").hidden=!!user;
-  $("adminPainel").hidden=!user;
-  if(user){carregarMetricas();carregarAvaliacoes();}
+  const ok=!!user&&ADMINS.includes((user.email||"").toLowerCase());
+  $("adminLogin").hidden=ok;
+  $("adminPainel").hidden=!ok;
+  if(user&&!ok){status("Este login não é o do dono. Painel fechado.",false);signOut(auth)}
+  if(ok){carregarMetricas();carregarAvaliacoes();}
 });
 function diasAtras(n){const d=new Date(new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"})+"T12:00:00");
   d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}

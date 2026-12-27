@@ -16,12 +16,13 @@
 </main><script src="dados/firebase-config.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, collection, query, where, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const app=initializeApp(window.FIREBASE_CONFIG),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-$('entrar').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('senha').value)}catch(e){$('msg').textContent='Login falhou.'}};
-onAuthStateChanged(auth,u=>{$('form').hidden=!u;if(u)$('msg').textContent='Logado: '+u.email});
+let falhas=0;$('entrar').onclick=async()=>{const b=$('entrar');b.disabled=true;try{await signInWithEmailAndPassword(auth,$('email').value.trim().slice(0,120),$('senha').value);falhas=0}catch(e){falhas++;const espera=Math.min(30,falhas*falhas*2);$('msg').textContent='Login falhou.'+(espera>2?' Espera '+espera+'s.':'');await new Promise(r=>setTimeout(r,espera*1000))}b.disabled=false};
+const ADMINS=['flavincxzxxc@gmail.com','z270gaming8@gmail.com'];
+onAuthStateChanged(auth,u=>{const ok=!!u&&ADMINS.includes((u.email||'').toLowerCase());$('form').hidden=!ok;if(u&&!ok){$('msg').textContent='Este login não é o do dono.';signOut(auth)}else if(ok)$('msg').textContent='Logado: '+u.email});
 $('salvar').onclick=async()=>{
  const email=$('clienteEmail').value.trim().toLowerCase();
  const q=query(collection(db,'usuarios'),where('email','==',email));

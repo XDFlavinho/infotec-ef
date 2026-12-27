@@ -53,7 +53,7 @@ const app=initializeApp(window.FIREBASE_CONFIG),auth=getAuth(app),db=getFirestor
 const $=id=>document.getElementById(id),msg=t=>$('msg').textContent=t;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('recuperar').onclick=async(e)=>{e.preventDefault();const em=$('email').value.trim();if(!em){msg('Digita teu e-mail ali em cima primeiro, depois toca em Esqueci minha senha.');return}try{await sendPasswordResetEmail(auth,em);msg('Te mandei um e-mail pra criar senha nova. Confere a caixa de entrada e o spam.')}catch(err){msg('Não consegui mandar. Confere se o e-mail tá certinho.')}};
-$('entrar').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('senha').value)}catch(e){msg('Não consegui entrar. Confere e-mail e senha.')}};
+let falhasLogin=0;$('entrar').onclick=async()=>{const b=$('entrar');b.disabled=true;try{await signInWithEmailAndPassword(auth,$('email').value.trim().slice(0,120),$('senha').value);falhasLogin=0}catch(e){falhasLogin++;const espera=Math.min(30,falhasLogin*falhasLogin*2);msg('Não consegui entrar. Confere e-mail e senha.'+(espera>2?' Espera '+espera+'s pra tentar de novo.':''));await new Promise(r=>setTimeout(r,espera*1000))}b.disabled=false};
 $('abaEntrar').onclick=()=>trocarAba(true);$('abaCriar').onclick=()=>trocarAba(false);function trocarAba(entrar){$('abaEntrar').classList.toggle('on',entrar);$('abaCriar').classList.toggle('on',!entrar);$('painelEntrar').classList.toggle('on',entrar);$('painelCriar').classList.toggle('on',!entrar)}
 $('criar').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('emailNovo').value.trim(),$('senhaNova').value)}catch(e){msg('Não consegui criar. E-mail já usado ou senha curta.')}};
 $('google').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){msg('Google não abriu: '+e.code+' — tenta de novo ou entra com e-mail.')}};
@@ -69,7 +69,7 @@ onAuthStateChanged(auth,async user=>{
  $('quem').textContent=user.email;
  const snap=await getDoc(doc(db,'usuarios',user.uid)).catch(()=>null);
  const favs=(snap&&snap.exists()&&snap.data().favoritos)||[];
- $('favs').innerHTML=favs.length?favs.map(f=>`<div class="row"><a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.title)}</a><b>${esc(f.price)}</b></div>`).join(''):'<p class="muted">Nenhum item salvo ainda. Toca no ♡ num produto do Achadinhos.</p>';
+ $('favs').innerHTML=favs.length?favs.map(f=>`<div class="row"><a href="${esc(/^https:\/\//.test(f.link||'')?f.link:'#')}" target="_blank" rel="noopener">${esc(f.title)}</a><b>${esc(f.price)}</b></div>`).join(''):'<p class="muted">Nenhum item salvo ainda. Toca no ♡ num produto do Achadinhos.</p>';
  const q=query(collection(db,'servicos'),where('clienteUid','==',user.uid));
  const docs=await getDocs(q).catch(()=>({docs:[]}));
  const hoje=new Date().toISOString().slice(0,10);
