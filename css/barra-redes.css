@@ -1,89 +1,90 @@
-/* InfoTec EF — capivara + barra de redes + cores do banner XD-Flavio (27/12/2026)
-   Fundo #14081f/#1b0b2e · roxo vibrante #8b3dff/#a855f7 · creme #fff3d6
-   Texto secundário #d9c8f5 · bordas rgba(168,85,247,.35). Só visual. */
+/* InfoTec EF — barra de redes (padrão aprovado XD-Flavio / InfoTec EF + Fato Documentado)
+   e cores-base das páginas que carregam só este CSS (conta, pagamentos, privacidade).
+   Paleta 28/12/2026: fundo #0B0614 · superfícies #120A24/#1A0F33 · roxos #3B1470/#4C1D95/#6D28D9/#8B5CF6
+   creme #FFF3D6 · neon único #B26BFF · texto #F4F0FF/#C9BEE6/#9A8CC4. Só visual. */
 
 /* Sem zoom de pinça no celular (rolagem e clique normais) */
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Barra de redes sociais no topo, acima de tudo */
 .barra-redes{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:2px;
-  background:#14081f;border-bottom:1px solid rgba(168,85,247,.35);
-  padding:5px 12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  background:#0B0614;border-bottom:1px solid rgba(139,92,246,.28);
+  padding:4px 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
   -webkit-overflow-scrolling:touch}
 .barra-redes::-webkit-scrollbar{display:none}
 .barra-redes a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;border-radius:50%;color:#fff3d6;text-decoration:none;
-  transition:background .2s ease,color .2s ease,transform .2s ease}
-.barra-redes a:hover,.barra-redes a:focus-visible{background:#8b3dff;color:#fff;transform:translateY(-1px)}
-.barra-redes svg{width:19px;height:19px;display:block}
-.barra-redes .barra-sep{flex:0 0 auto;width:1px;height:20px;margin:0 6px;background:rgba(168,85,247,.45)}
-.barra-redes .barra-rotulo{flex:0 0 auto;color:#d9c8f5;font-size:12px;font-weight:700;
-  letter-spacing:.04em;margin-right:2px;white-space:nowrap}
+  width:44px;height:44px;border-radius:50%;color:#F5E6C4;text-decoration:none;
+  transition:background-color .16s ease,color .16s ease,transform .16s ease}
+.barra-redes a:hover,.barra-redes a:focus-visible{background:#4C1D95;color:#FFF3D6;transform:translateY(-1px)}
+.barra-redes svg{width:20px;height:20px;display:block}
+.barra-redes .barra-sep{flex:0 0 auto;width:1px;height:22px;margin:0 8px;background:rgba(139,92,246,.4)}
+.barra-redes .barra-rotulo{flex:0 0 auto;color:#C9BEE6;font-size:13px;font-weight:600;
+  letter-spacing:.03em;margin:0 6px 0 4px;white-space:nowrap}
 .barra-redes--conta{margin:-20px -20px 16px}
-/* Header fixo do site desce pra baixo da barra (34px + padding + borda) */
-header.topo{top:45px}
+/* Header fixo do site (index) desce pra baixo da barra (52px) */
+header.topo{top:52px}
 
 /* Logo capivara redonda ao lado do nome */
 .logo-capivara{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 auto;
-  border:2px solid rgba(168,85,247,.6);background:#1b0b2e;vertical-align:middle}
+  border:2px solid rgba(139,92,246,.6);background:#1A0F33;vertical-align:middle}
 .logo{gap:10px}
 h1 .logo-capivara{width:52px;height:52px;margin-right:10px}
 
-/* Cores do banner */
-body{background:#14081f;color:#fff3d6}
-.topo,header.topo{background:rgba(20,8,31,.94);border-bottom-color:rgba(168,85,247,.35)}
-.logo{color:#fff3d6}
-.logo span{color:#a855f7}
-.menu a,.abas-topo a{color:#d9c8f5}
-.menu a:hover,.abas-topo a:hover{color:#fff3d6}
-.abas-topo a.ativa{background:#8b3dff;border-color:#8b3dff;color:#fff3d6}
-.kicker{background:rgba(139,61,255,.14);color:#fff3d6;border-color:rgba(168,85,247,.6)}
-.azul,.hero h1 .azul{color:#a855f7}
-.lead,.sub,.nota,.muted{color:#d9c8f5}
-.btn{background:#1b0b2e;color:#fff3d6;border-color:rgba(168,85,247,.5)}
-.btn-azul{background:#8b3dff;border-color:#8b3dff;color:#fff}
-.btn-azul:hover{background:#a855f7;border-color:#a855f7}
-.card,.item,.plano,.peca,details{background:#1b0b2e;border-color:rgba(168,85,247,.35);color:#fff3d6}
-.plano.destaque{background:#1b0b2e;border-color:#a855f7;color:#fff3d6}
-.plano.destaque p{color:#d9c8f5}
-.plano .selo{background:#8b3dff;color:#fff3d6}
-.plano p{color:#d9c8f5}
-input,select,textarea{background:#14081f;color:#fff3d6;border-color:rgba(168,85,247,.35)}
-input:focus,select:focus,textarea:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.28)}
-.aba{background:#1b0b2e;color:#fff3d6;border-color:rgba(168,85,247,.35)}
-.aba.ativa{background:#8b3dff;border-color:#8b3dff;color:#fff3d6}
-.faixa{background:#1b0b2e;border:1px solid rgba(168,85,247,.35);color:#fff3d6}
-.faixa p,.faixa .nota{color:#d9c8f5}
-.anuncio-topo{background:#8b3dff;color:#fff3d6}
-.abertura{background:#14081f}
-.rodape{color:#d9c8f5}
-.rodape a{color:#fff3d6}
-.rodape a:hover{color:#a855f7}
-.fato-rodape{margin-top:10px;color:#d9c8f5}
-.fato-rodape a{color:#fff3d6;font-weight:700}
-.fato-rodape a:hover{color:#a855f7}
-::selection{background:#8b3dff;color:#fff3d6}
-:focus-visible{outline-color:#a855f7}
+/* Cores-base (páginas com estilo próprio) */
+body{background:#0B0614;color:#F4F0FF}
+.topo,header.topo{background:rgba(11,6,20,.94);border-bottom-color:rgba(139,92,246,.3)}
+.logo{color:#FFF3D6}
+.logo span{color:#B26BFF}
+.menu a,.abas-topo a{color:#C9BEE6}
+.menu a:hover,.abas-topo a:hover{color:#FFF3D6}
+.abas-topo a.ativa{background:#B26BFF;border-color:#B26BFF;color:#160826}
+.kicker{background:rgba(59,20,112,.38);color:#FFF3D6;border-color:rgba(178,107,255,.48)}
+.azul,.hero h1 .azul{color:#B26BFF}
+.lead,.sub,.nota,.muted{color:#C9BEE6}
+.btn{background:#4C1D95;color:#F4F0FF;border-color:rgba(178,107,255,.5)}
+.btn:hover{background:#3B1470;border-color:#8B5CF6}
+.btn-azul{background:#B26BFF;border-color:#B26BFF;color:#160826}
+.btn-azul:hover{background:#C38BFF;border-color:#C38BFF;color:#160826}
+.card,.item,.plano,.peca,details{background:#120A24;border-color:rgba(139,92,246,.22);color:#F4F0FF}
+.plano.destaque{background:#FFF3D6;border-color:#F5E6C4;color:#1A0F33}
+.plano.destaque p{color:#3F315F}
+.plano .selo{background:#4C1D95;color:#fff}
+.plano p{color:#C9BEE6}
+input,select,textarea{background:#120A24;color:#F4F0FF;border-color:rgba(139,92,246,.22)}
+input::placeholder,textarea::placeholder{color:#9A8CC4}
+input:focus,select:focus,textarea:focus{border-color:#B26BFF;box-shadow:0 0 0 3px rgba(178,107,255,.28)}
+.aba{background:#120A24;color:#C9BEE6;border-color:rgba(139,92,246,.22)}
+.aba.ativa{background:#B26BFF;border-color:#B26BFF;color:#160826}
+.faixa{background:#1A0F33;border:1px solid rgba(139,92,246,.3);color:#F4F0FF}
+.faixa p,.faixa .nota{color:#C9BEE6}
+.anuncio-topo{background:#FFF3D6;color:#1A0F33}
+.abertura{background:#0B0614}
+.rodape{color:#C9BEE6}
+.rodape a{color:#F4F0FF}
+.rodape a:hover{color:#B26BFF}
+.fato-rodape{margin-top:10px;color:#9A8CC4}
+.fato-rodape a{color:#F4F0FF;font-weight:700}
+.fato-rodape a:hover{color:#B26BFF}
+::selection{background:#B26BFF;color:#160826}
+:focus-visible{outline-color:#B26BFF}
 
 /* Páginas com estilo próprio (conta/pagamentos/privacidade) */
-h1 em{color:#a855f7}
-h1 span{color:#a855f7;background:none;-webkit-background-clip:initial;background-clip:initial}
-.teste{background:#8b3dff;color:#fff3d6}
-.valor{background:#1b0b2e;border-color:rgba(168,85,247,.35);color:#fff3d6}
-.valor.sel{border-color:#a855f7;background:#241040;color:#fff3d6}
-#resultado{background:#1b0b2e;border-color:rgba(168,85,247,.35)}
-#codigo{background:#14081f;border-color:rgba(168,85,247,.35)}
-.aviso{background:#1b0b2e;border-color:#a855f7;color:#fff3d6}
-footer{color:#d9c8f5}
-.abas button{color:#d9c8f5}
-.abas button.on{background:#8b3dff;color:#fff3d6;box-shadow:0 6px 22px rgba(139,61,255,.45)}
-.btn.claro{background:#fff3d6;color:#14081f}
+h1 em{color:#B26BFF}
+h1 span{color:#B26BFF;background:none;-webkit-background-clip:initial;background-clip:initial;animation:none}
+.teste{background:#B26BFF;color:#160826}
+.valor{background:#120A24;border-color:rgba(139,92,246,.22);color:#F4F0FF}
+.valor.sel{border-color:#B26BFF;background:#24103F;color:#FFF3D6}
+#resultado{background:#120A24;border-color:rgba(139,92,246,.22)}
+#codigo{background:#0B0614;border-color:rgba(139,92,246,.22)}
+.aviso{background:#120A24;border-color:#B26BFF;color:#F4F0FF}
+footer{color:#9A8CC4}
+.abas button{color:#C9BEE6}
+.abas button.on{background:#B26BFF;color:#160826;box-shadow:0 6px 22px rgba(109,40,217,.35)}
+.btn.claro{background:#FFF3D6;color:#1A0F33}
 @media(max-width:480px){
-  .barra-redes{padding:5px 6px;gap:1px}
-  .barra-redes a{width:29px;height:36px}
-  .barra-redes svg{width:17px;height:17px}
-  .barra-redes .barra-sep{margin:0 3px}
-  .barra-redes .barra-rotulo{font-size:10px;letter-spacing:0}
+  .barra-redes{padding:4px 6px;gap:1px}
+  .barra-redes .barra-sep{margin:0 4px}
+  .barra-redes .barra-rotulo{font-size:13px;letter-spacing:.01em;margin:0 4px 0 2px}
   .logo-capivara{width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){.barra-redes a{transition:none}}

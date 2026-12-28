@@ -132,6 +132,12 @@ function faixaHorario(a){return fmtHora(a[0])+" às "+fmtHora(a[1])}
 function horariosValidos(h){return h&&["segSex","sab","dom"].every(function(k){
   return Array.isArray(h[k])&&h[k].length===2&&isFinite(h[k][0])&&isFinite(h[k][1])&&h[k][1]>h[k][0]})}
 window.__horariosValidos=horariosValidos;
+// Valores antigos salvos no Firestore (horários 09–19 / 09–19 / 09–14 e cor azul #0047ff)
+// são tratados como "padrão de fábrica": valem os horários e o neon confirmados no HTML/CSS.
+function horariosLegados(h){return !!h&&Array.isArray(h.segSex)&&Array.isArray(h.sab)&&Array.isArray(h.dom)&&
+  h.segSex[0]===9&&h.segSex[1]===19&&h.sab[0]===9&&h.sab[1]===19&&h.dom[0]===9&&h.dom[1]===14}
+function corLegada(c){return String(c||"").toLowerCase()==="#0047ff"}
+window.__horariosLegados=horariosLegados;window.__corLegada=corLegada;
 function aplicarHorarios(h){
   document.querySelectorAll("[data-horario]").forEach(function(el){
     el.textContent=h?faixaHorario(h[el.dataset.horario]):el.dataset.padrao});
@@ -141,7 +147,7 @@ function aplicarHorarios(h){
     el.textContent=h?("Seg–sex "+faixaHorario(h.segSex)+" · Sáb "+faixaHorario(h.sab)+" · Dom "+faixaHorario(h.dom)):el.dataset.padrao});
 }
 try{var cacheH=JSON.parse(localStorage.getItem("infotecef-horarios")||"null");
-  if(horariosValidos(cacheH))aplicarHorarios(cacheH);}catch(e){}
+  if(horariosValidos(cacheH)&&!horariosLegados(cacheH))aplicarHorarios(cacheH);}catch(e){}
 window.__aplicarConfig=function(cfg){
   cfg=cfg||{};var p=cfg.personaliza||{};
   precosOverride=(cfg.precos&&typeof cfg.precos==="object")?cfg.precos:{};
@@ -164,7 +170,7 @@ window.__aplicarConfig=function(cfg){
   $("noticiaTitulo").textContent=no.titulo||"";$("noticiaTexto").textContent=no.texto||"";
   $("noticiaData").textContent=no.data?new Date(no.data+"T12:00:00").toLocaleDateString("pt-BR"):"";
   // horários
-  if(horariosValidos(cfg.horarios)){aplicarHorarios(cfg.horarios);
+  if(horariosValidos(cfg.horarios)&&!horariosLegados(cfg.horarios)){aplicarHorarios(cfg.horarios);
     try{localStorage.setItem("infotecef-horarios",JSON.stringify(cfg.horarios))}catch(e){}}
   else aplicarHorarios(null);
   // personalização
@@ -174,7 +180,7 @@ window.__aplicarConfig=function(cfg){
     el.textContent=p.cidades?(el.dataset.padrao===el.dataset.padrao.toUpperCase()?p.cidades.toUpperCase():p.cidades):el.dataset.padrao});
   var dias=Math.round(+p.garantiaDias);
   document.querySelectorAll("[data-garantia]").forEach(function(el){el.textContent=dias>0?dias:el.dataset.padrao});
-  if(p.cor&&/^#[0-9a-fA-F]{6}$/.test(p.cor))document.documentElement.style.setProperty("--azul",p.cor);
+  if(p.cor&&!corLegada(p.cor)&&/^#[0-9a-fA-F]{6}$/.test(p.cor))document.documentElement.style.setProperty("--azul",p.cor);
   else document.documentElement.style.removeProperty("--azul");
   var links=p.links||{};
   document.querySelectorAll("[data-link]").forEach(function(el){

@@ -144,7 +144,7 @@ function lerHorarios(){const v=id=>{const t=($(id).value||"").split(":");
     dom:[v("admDomAbre"),v("admDomFecha")]};}
 function fillAdmin(cfg){cfg=cfg||{};
   const a=cfg.anuncio||{},n=cfg.noticia||{},p=cfg.personaliza||{},lk=p.links||{};
-  if(cfg.horarios)preencherHorarios(cfg.horarios);
+  if(cfg.horarios&&!(window.__horariosLegados&&window.__horariosLegados(cfg.horarios)))preencherHorarios(cfg.horarios);
   $("admAnuncioAtivo").checked=!!a.ativo;$("admAnuncioTexto").value=a.texto||"";$("admAnuncioLink").value=a.link||"";
   $("admNoticiaAtivo").checked=!!n.ativo;$("admNoticiaTitulo").value=n.titulo||"";
   $("admNoticiaTexto").value=n.texto||"";$("admNoticiaData").value=n.data||"";
@@ -154,7 +154,7 @@ function fillAdmin(cfg){cfg=cfg||{};
   renderChecks();renderPromoSelect();renderPromoLista();renderPrecoLista();renderExtraLista();
   $("admHeroTitulo").value=p.heroTitulo||"";$("admHeroTexto").value=p.heroTexto||"";
   $("admCidades").value=p.cidades||"";$("admGarantiaDias").value=p.garantiaDias||"";
-  $("admMaoObra").value=p.maoObraMontagem||"";if(p.cor)$("admCor").value=p.cor;
+  $("admMaoObra").value=p.maoObraMontagem||"";if(p.cor&&!(window.__corLegada&&window.__corLegada(p.cor)))$("admCor").value=p.cor;
   $("admLinkInstagram").value=lk.instagram||"";$("admLinkTelegram").value=lk.telegram||"";
   $("admLinkFacebook").value=lk.facebook||"";$("admLinkTiktok").value=lk.tiktok||"";
   $("admLinkYoutube").value=lk.youtube||"";
@@ -203,7 +203,7 @@ $("admPadrao").onclick=()=>{preencherHorarios({segSex:[17,22],sab:[13,20],dom:[8
 $("admRestaurarPadrao").onclick=()=>{
   if(!confirm("Restaurar tudo pro padrão do site? Isso limpa anúncio, notícia, promoções, preços alterados, serviços extras e personalização na prévia. Pra valer pra todo mundo, depois toca em Salvar e publicar tudo."))return;
   fillAdmin({});preencherHorarios({segSex:[17,22],sab:[13,20],dom:[8,18]});
-  $("admCor").value="#0047ff";cfgSujo=true;prever(collectCfg());
+  $("admCor").value="#B26BFF";cfgSujo=true;prever(collectCfg());
   cfgStatus("Padrão restaurado na prévia. Toca em Salvar e publicar tudo pra valer pra todo visitante.",true)};
 $("admPromoAdd").onclick=()=>{const item=$("admPromoItem").value,tipo=$("admPromoTipo").value,
     valor=Math.round(+$("admPromoValor").value);

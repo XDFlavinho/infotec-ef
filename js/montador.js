@@ -74,9 +74,11 @@ function atualizar(){
   pecas.forEach(function(p,i){
     var s=sel(i);
     Array.prototype.forEach.call(s.options,function(o){
-      var m=motivo(i,o.value,vals);
-      o.disabled=!!m&&o.value!==vals[i];
-      o.textContent=o.value+(m&&o.value!==vals[i]?" — incompatível: "+m:"");
+      var base=o.dataset.base||(o.dataset.base=o.value);
+      var m=motivo(i,base,vals);
+      o.value=base;
+      o.disabled=!!m&&base!==vals[i];
+      o.textContent=base+(m&&base!==vals[i]?" — incompatível: "+m:"");
     });
     var pr=precos[vals[i]];
     document.getElementById("precoPeca"+i).textContent=escolhida(vals[i])?(pr?"~"+moeda(pr):"preço a conferir"):"";
