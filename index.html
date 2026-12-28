@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=20261228-bancada">
+<link rel="stylesheet" href="css/estilo.css?v=20261228-efeitos">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,6 +114,22 @@
       <a class="btn" href="#precos">Ver preços</a>
     </div>
     <p class="hero-nota"><strong>WhatsApp (16) 99433-5780</strong> — somente mensagens. Atendimento local, sem você precisar levar o PC pra lugar nenhum.</p>
+  </div>
+  <div class="hero-pc" aria-hidden="true">
+    <span class="pc-sombra"></span>
+    <div class="pc-palco">
+      <div class="pc-gira">
+        <div class="pc-face pc-tras"></div>
+        <div class="pc-face pc-dir"></div>
+        <div class="pc-face pc-base"></div>
+        <div class="pc-face pc-topo"></div>
+        <div class="pc-face pc-frente"></div>
+        <div class="pc-face pc-esq">
+          <span class="pc-fan pc-fan-1"></span>
+          <span class="pc-fan pc-fan-2"></span>
+        </div>
+      </div>
+    </div>
   </div>
   <aside class="hero-ficha papel" aria-label="Preços rápidos e horários de atendimento">
     <div class="ficha-topo"><span class="ficha-selo">Ordem de serviço</span><span class="ficha-num">Nº 090</span></div>
@@ -466,6 +482,7 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/motion.js" defer></script>
+<script src="js/efeitos.js" defer></script>
 <script src="js/abas.js"></script>
 <script src="js/aviso-cookies.js" defer></script>
 </body>

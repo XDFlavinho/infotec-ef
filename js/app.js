@@ -132,10 +132,11 @@ function faixaHorario(a){return fmtHora(a[0])+" às "+fmtHora(a[1])}
 function horariosValidos(h){return h&&["segSex","sab","dom"].every(function(k){
   return Array.isArray(h[k])&&h[k].length===2&&isFinite(h[k][0])&&isFinite(h[k][1])&&h[k][1]>h[k][0]})}
 window.__horariosValidos=horariosValidos;
-// Valores antigos salvos no Firestore (horários 09–19 / 09–19 / 09–14 e cor azul #0047ff)
+// Valores antigos salvos no Firestore (horários 09–19/09–19/09–14 ou 8–19/8–16/8–13 e cor azul #0047ff)
 // são tratados como "padrão de fábrica": valem os horários e o neon confirmados no HTML/CSS.
 function horariosLegados(h){return !!h&&Array.isArray(h.segSex)&&Array.isArray(h.sab)&&Array.isArray(h.dom)&&
-  h.segSex[0]===9&&h.segSex[1]===19&&h.sab[0]===9&&h.sab[1]===19&&h.dom[0]===9&&h.dom[1]===14}
+  ((h.segSex[0]===9&&h.segSex[1]===19&&h.sab[0]===9&&h.sab[1]===19&&h.dom[0]===9&&h.dom[1]===14)||
+   (h.segSex[0]===8&&h.segSex[1]===19&&h.sab[0]===8&&h.sab[1]===16&&h.dom[0]===8&&h.dom[1]===13))}
 function corLegada(c){return String(c||"").toLowerCase()==="#0047ff"}
 window.__horariosLegados=horariosLegados;window.__corLegada=corLegada;
 function aplicarHorarios(h){
