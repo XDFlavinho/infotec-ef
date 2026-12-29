@@ -24,8 +24,11 @@ $("adminLogin").addEventListener("submit",async e=>{
 });
 $("adminSair").addEventListener("click",()=>signOut(auth));
 const ADMINS=["flavincxzxxc@gmail.com","z270gaming8@gmail.com"];
+// Papel de admin: só os e-mails do dono. Conta de cliente comum NUNCA abre o painel,
+// mesmo logada no site — e toda escrita abaixo confere de novo (não só esconder a tela).
+const ehAdmin=u=>!!u&&ADMINS.includes((u.email||"").toLowerCase());
 onAuthStateChanged(auth,user=>{
-  const ok=!!user&&ADMINS.includes((user.email||"").toLowerCase());
+  const ok=ehAdmin(user);
   $("adminLogin").hidden=ok;
   $("adminPainel").hidden=!ok;
   if(user&&!ok){status("Este login não é o do dono. Painel fechado.",false);signOut(auth)}
@@ -69,10 +72,12 @@ async function carregarAvaliacoes(){
       '<button class="remover" type="button" data-apagar-av="'+a.id+'">Apagar</button></span></div>').join("")
       :'<p class="nota">Nenhuma avaliação.</p>';
     $("admAvaliacoes").querySelectorAll("[data-ocultar-av]").forEach(b=>b.onclick=async()=>{
+      if(!ehAdmin(auth.currentUser))return;
       const item=itens.find(x=>x.id===b.dataset.ocultarAv);
       await updateDoc(doc(db,"avaliacoes",b.dataset.ocultarAv),{oculta:!item.oculta});carregarAvaliacoes();
     });
     $("admAvaliacoes").querySelectorAll("[data-apagar-av]").forEach(b=>b.addEventListener("click",async()=>{
+      if(!ehAdmin(auth.currentUser))return;
       if(!confirm("Apagar essa avaliação?"))return;
       await deleteDoc(doc(db,"avaliacoes",b.dataset.apagarAv));carregarAvaliacoes();
     }));
@@ -180,7 +185,8 @@ function collectCfg(){
     atualizadoEm:new Date().toISOString()};}
 function prever(cfg){if(window.__aplicarConfig)window.__aplicarConfig(cfg)}
 async function salvarTudo(){
-  if(!auth.currentUser){cfgStatus("Entra no admin primeiro pra publicar pra todo mundo.",false);return}
+  if(!ehAdmin(auth.currentUser)){cfgStatus("Só o login do dono publica pra todo mundo. Painel fechado.",false);
+    $("adminPainel").hidden=true;$("adminLogin").hidden=false;if(auth.currentUser)signOut(auth);return}
   const cfg=collectCfg();
   if(window.__horariosValidos&&!window.__horariosValidos(cfg.horarios)){
     cfgStatus("Confere os horários: fechamento depois da abertura.",false);return}
