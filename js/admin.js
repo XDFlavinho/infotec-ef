@@ -11,27 +11,32 @@ const esc=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 function mostrarAdmin(){ $("admin").hidden = location.hash!=="#admin"; }
 addEventListener("hashchange",mostrarAdmin); mostrarAdmin();
 function status(msg,ok){const s=$("adminStatus");s.textContent=msg;s.className="review-status "+(ok?"ok":"err")}
+const ADMINS=["flavincxzxxc@gmail.com","z270gaming8@gmail.com"];
+// Papel de admin: só os e-mails do dono. Conta de cliente comum NUNCA abre o painel,
+// mesmo logada no site — e toda escrita abaixo confere de novo (não só esconder a tela).
+const ehAdmin=u=>!!u&&ADMINS.includes((u.email||"").toLowerCase());
 let falhasLogin=0;
 $("adminLogin").addEventListener("submit",async e=>{
   e.preventDefault();
   const btn=e.target.querySelector("button[type=submit],button");if(btn)btn.disabled=true;
-  try{await signInWithEmailAndPassword(auth,$("adminEmail").value.trim().slice(0,120),$("adminSenha").value);
-    falhasLogin=0;status("Entrou.",true)}
+  try{const cred=await signInWithEmailAndPassword(auth,$("adminEmail").value.trim().slice(0,120),$("adminSenha").value);
+    falhasLogin=0;
+    // "Entrou." só pro dono que realmente abre o painel. Conta comum é
+    // recusada aqui também (não só no onAuthStateChanged), senão esta
+    // mensagem de sucesso sobrescrevia o aviso de recusa.
+    if(ehAdmin(cred.user)){status("Entrou.",true)}
+    else{status("Este login não é o do dono. Admin fechado.",false);await signOut(auth)}}
   catch(err){falhasLogin++;const espera=Math.min(30,falhasLogin*falhasLogin*2);
     status("Login não aceito. Confere e-mail e senha."+(espera>2?" Espera "+espera+"s pra tentar de novo.":""),false);
     await new Promise(r=>setTimeout(r,espera*1000))}
   if(btn)btn.disabled=false;
 });
 $("adminSair").addEventListener("click",()=>signOut(auth));
-const ADMINS=["flavincxzxxc@gmail.com","z270gaming8@gmail.com"];
-// Papel de admin: só os e-mails do dono. Conta de cliente comum NUNCA abre o painel,
-// mesmo logada no site — e toda escrita abaixo confere de novo (não só esconder a tela).
-const ehAdmin=u=>!!u&&ADMINS.includes((u.email||"").toLowerCase());
 onAuthStateChanged(auth,user=>{
   const ok=ehAdmin(user);
   $("adminLogin").hidden=ok;
   $("adminPainel").hidden=!ok;
-  if(user&&!ok){status("Este login não é o do dono. Painel fechado.",false);signOut(auth)}
+  if(user&&!ok){status("Este login não é o do dono. Admin fechado.",false);signOut(auth)}
   if(ok){carregarMetricas();carregarAvaliacoes();}
 });
 function diasAtras(n){const d=new Date(new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"})+"T12:00:00");
